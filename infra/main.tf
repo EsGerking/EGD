@@ -75,8 +75,11 @@ resource "google_iam_workload_identity_pool_provider" "github" {
     "google.subject"       = "assertion.sub"
     "attribute.repository" = "assertion.repository"
     "attribute.ref"        = "assertion.ref"
+    "attribute.event_name" = "assertion.event_name"
   }
-  attribute_condition = "assertion.repository == \"${var.github_repository}\""
+  # Only push jobs on main of this repository may obtain deploy credentials;
+  # pull request jobs (even from the same repository) are rejected.
+  attribute_condition = "assertion.repository == \"${var.github_repository}\" && assertion.ref == \"refs/heads/main\" && assertion.event_name == \"push\""
   oidc {
     issuer_uri = "https://token.actions.githubusercontent.com"
   }

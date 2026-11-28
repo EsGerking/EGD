@@ -22,7 +22,7 @@ Alle Texte liegen in `src/data/site.ts` (Deutsch und Englisch nebeneinander). Se
 | `public/llms.txt`, `public/robots.txt` | Hinweise für KI-Crawler und Suchmaschinen |
 | `firebase.json` | Hosting, saubere URLs, 301-Weiterleitungen der alten Wix-URLs, Security-Header |
 | `infra/` | OpenTofu: Firebase-Projekt, Hosting-Site, Custom Domains, keyless Deploy aus GitHub |
-| `.github/workflows/` | Build und Prüfung bei jedem PR, Vorschau-Kanal pro PR, Live-Deploy bei Merge auf `main` |
+| `.github/workflows/` | Build und Prüfung bei jedem PR, Live-Deploy bei Merge auf `main` (nur `main` darf deployen) |
 
 ## Einmalige Einrichtung von Google Cloud (OpenTofu)
 
