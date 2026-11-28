@@ -31,6 +31,7 @@ const orgLd = {
       url: site,
       jobTitle: lang === 'de' ? 'Berater für Strategie und digitale Transformation' : 'Consultant for strategy and digital transformation',
       sameAs: [person.linkedin],
+      image: `${site}/img/portrait-800.webp`,
       knowsAbout: ['AI strategy', 'Data integration', 'Ontology', 'Cloud strategy', 'Enterprise architecture', 'Portfolio management', 'Lean Six Sigma', 'Design sprints', 'Manufacturing'],
       hasCredential: ['Lean Six Sigma Black Belt', 'M.A. Digital Management (Hyper Island)', 'Design Sprint Facilitator (AJ&Smart)'],
       worksFor: { '@id': `${site}/#business` },
@@ -78,8 +79,12 @@ const isActive = (u: string) => path === u;
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content={lang === 'de' ? 'de_DE' : 'en_US'} />
     <meta property="og:site_name" content={person.brand} />
+    <meta property="og:image" content={`${site}/img/og.jpg`} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#0f1f33" />
+    <meta name="theme-color" content="#EC604D" />
     {allLd.map((ld) => <script type="application/ld+json" set:html={JSON.stringify(ld)} />)}
   </head>
   <body>

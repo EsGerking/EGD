@@ -1,5 +1,7 @@
 ---
 import { person, type Lang } from '../data/site';
+import { images } from '../data/images';
+const stock = Object.values(images).filter((i) => i.source === 'unsplash');
 const { lang } = Astro.props as { lang: Lang };
 ---
 <section class="page-head"><div class="wrap"><h1>{lang === 'de' ? 'Impressum' : 'Legal notice'}</h1></div></section>
@@ -33,5 +35,10 @@ const { lang } = Astro.props as { lang: Lang };
         <p>The content and works on this website are subject to German copyright law. Reproduction, editing and distribution beyond the limits of copyright law require written consent.</p>
       </>
     )}
+    <h2>{lang === 'de' ? 'Bildnachweis' : 'Image credits'}</h2>
+    <p>{lang === 'de'
+      ? 'Porträt und Workshop-Fotos: Bestand Esbjörn Gerking Digital!. Weitere Fotos: Unsplash, genutzt unter der Unsplash-Lizenz (unsplash.com/license).'
+      : 'Portrait and workshop photos: Esbjörn Gerking Digital! archive. Other photos: Unsplash, used under the Unsplash License (unsplash.com/license).'}</p>
+    <ul>{stock.map((i) => <li><a href={i.url} rel="noopener">{i.alt[lang]}</a></li>)}</ul>
   </div>
 </section>

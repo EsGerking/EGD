@@ -1,11 +1,12 @@
 ---
 import CtaBand from './CtaBand.astro';
+import Photo from './Photo.astro';
 import { industry, services, href, type Lang } from '../data/site';
 const { lang } = Astro.props as { lang: Lang };
 const p = industry[lang];
 const links = ['ai', 'data', 'ea', 'delivery'].map((k) => services.find((s) => s.key === k)!);
 ---
-<section class="page-head"><div class="wrap"><h1>{p.title}</h1><p class="lead">{p.lead}</p></div></section>
+<section class="page-head has-media"><div class="wrap head-grid"><div><h1>{p.title}</h1><p class="lead">{p.lead}</p></div><Photo name="industry" lang={lang} eager class="head-photo" /></div></section>
 <section class="section">
   <div class="wrap">
     <div class="grid grid-2">

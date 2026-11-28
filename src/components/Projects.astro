@@ -1,10 +1,11 @@
 ---
 import CtaBand from './CtaBand.astro';
+import Photo from './Photo.astro';
 import { projects, type Lang } from '../data/site';
 const { lang } = Astro.props as { lang: Lang };
 const p = projects[lang];
 ---
-<section class="page-head"><div class="wrap"><h1>{p.title}</h1><p class="lead">{p.lead}</p></div></section>
+<section class="page-head has-media"><div class="wrap head-grid"><div><h1>{p.title}</h1><p class="lead">{p.lead}</p></div><Photo name="projects" lang={lang} eager class="head-photo" /></div></section>
 <section class="section">
   <div class="wrap grid grid-3">
     {p.items.map((i) => <div class="card"><h2 style="font-size:1.2rem">{i.t}</h2><p style="color:var(--ink-2)">{i.d}</p><div class="tags">{i.tags.map((tg) => <span class="tag">{tg}</span>)}</div></div>)}

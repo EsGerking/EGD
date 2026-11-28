@@ -1,5 +1,6 @@
 ---
 import CtaBand from './CtaBand.astro';
+import Photo from './Photo.astro';
 import { home, services, servicePillars, projects, qualifications, pages, href, ui, type Lang } from '../data/site';
 const { lang } = Astro.props as { lang: Lang };
 const h = home[lang];
@@ -9,21 +10,28 @@ const delivery = svc('delivery');
 const sprints = svc('sprints');
 ---
 <section class="hero">
-  <div class="wrap">
-    <p class="eyebrow">{h.eyebrow}</p>
-    <h1>{h.h1}</h1>
-    <p class="lead">{h.lead}</p>
-    <div class="hero-actions">
-      <a class="btn" href={href(lang, pages.contact[lang])}>{t.ctaLong}</a>
-      <a class="btn btn-ghost" href="#leistungen">{h.servicesTitle}</a>
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">{h.eyebrow}</p>
+      <h1>{h.h1}</h1>
+      <p class="lead">{h.lead}</p>
+      <div class="hero-actions">
+        <a class="btn" href={href(lang, pages.contact[lang])}>{t.ctaLong}</a>
+        <a class="btn btn-ghost" href="#leistungen">{h.servicesTitle}</a>
+      </div>
     </div>
+    <div class="hero-media"><Photo name="hero" lang={lang} eager /></div>
   </div>
 </section>
 
 <section class="section">
-  <div class="wrap">
-    <h2>{h.problemTitle}</h2>
-    <p class="section-lead">{h.problem}</p>
+  <div class="wrap split">
+    <div>
+      <h2>{h.problemTitle}</h2>
+      <p class="section-lead">{h.problem}</p>
+      <a class="arrow-link" href={href(lang, pages.industry[lang])}>{lang === 'de' ? 'Maschinenbau & Industrie' : 'Manufacturing & Industry'} →</a>
+    </div>
+    <Photo name="industry" lang={lang} class="framed" />
   </div>
 </section>
 
@@ -73,7 +81,8 @@ const sprints = svc('sprints');
 </section>
 
 <section class="section">
-  <div class="wrap grid grid-2" style="align-items:start">
+  <div class="wrap about-grid">
+    <Photo name="portrait" lang={lang} class="portrait" sizes="(max-width: 900px) 60vw, 280px" />
     <div>
       <h2>{h.aboutTitle}</h2>
       <p class="section-lead">{h.aboutText}</p>
