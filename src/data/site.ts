@@ -1,0 +1,543 @@
+// Central content for egerking.com (German and English).
+// Tone: factual, enterprise-grade, third person, no superlatives.
+
+export type Lang = 'de' | 'en';
+
+export interface Faq { q: string; a: string }
+
+export interface ServicePage {
+  key: string;
+  slug: Record<Lang, string>;
+  nav: Record<Lang, string>;
+  title: Record<Lang, string>;
+  description: Record<Lang, string>;
+  definition: Record<Lang, string>;
+  situation: Record<Lang, string[]>;
+  services: Record<Lang, string[]>;
+  results: Record<Lang, string[]>;
+  faq: Record<Lang, Faq[]>;
+}
+
+export const person = {
+  name: 'Esbjörn Gerking',
+  brand: 'Esbjörn Gerking Digital!',
+  short: 'EGD!',
+  email: 'hello@egerking.com',
+  phone: '+49 151 41641985',
+  phoneHref: '+4915141641985',
+  street: 'Aufderhöherstr. 178',
+  zip: '42699',
+  city: 'Solingen',
+  country: 'DE',
+  linkedin: 'https://www.linkedin.com/in/esbj%C3%B6rn-gerking-b0838215a/',
+  url: 'https://www.egerking.com',
+};
+
+export const qualifications: Record<Lang, string[]> = {
+  de: [
+    'M.A. Digital Management, Hyper Island (2020)',
+    'Studium der Volks- und Betriebswirtschaftslehre, Universität zu Köln',
+    'Lean Six Sigma Black Belt (2015)',
+    'Design Sprint Facilitator, AJ&Smart (2020)',
+    'Innovationsmanagement nach ISO 56002 (2021)',
+    'Coach nach DVNLP (2017), NLP Master (2018)',
+    'Design and Facilitating Learning Spaces, KAOSPILOT (2019)',
+  ],
+  en: [
+    'M.A. Digital Management, Hyper Island (2020)',
+    'Studies in economics and business administration, University of Cologne',
+    'Lean Six Sigma Black Belt (2015)',
+    'Design Sprint Facilitator, AJ&Smart (2020)',
+    'Innovation Management according to ISO 56002 (2021)',
+    'Certified coach (DVNLP, 2017), NLP Master (2018)',
+    'Design and Facilitating Learning Spaces, KAOSPILOT (2019)',
+  ],
+};
+
+export const ui = {
+  de: {
+    langName: 'Deutsch',
+    otherLang: 'English',
+    skip: 'Zum Inhalt springen',
+    menu: 'Menü',
+    services: 'Leistungen',
+    cta: 'Gespräch vereinbaren',
+    ctaLong: 'Unverbindliches Gespräch vereinbaren',
+    learnMore: 'Mehr erfahren',
+    situation: 'Typische Ausgangslage',
+    offer: 'Leistungen',
+    results: 'Ergebnisse',
+    faq: 'Häufige Fragen',
+    related: 'Weitere Leistungen',
+    contactTitle: 'Kontakt',
+    contactLead: 'Für ein unverbindliches Erstgespräch erreichen Sie Esbjörn Gerking per E-Mail oder Telefon.',
+    legal: 'Impressum',
+    privacy: 'Datenschutz',
+    copyright: 'Esbjörn Gerking Digital!',
+  },
+  en: {
+    langName: 'English',
+    otherLang: 'Deutsch',
+    skip: 'Skip to content',
+    menu: 'Menu',
+    services: 'Services',
+    cta: 'Get in touch',
+    ctaLong: 'Arrange an initial conversation',
+    learnMore: 'Learn more',
+    situation: 'Typical starting point',
+    offer: 'Services',
+    results: 'Results',
+    faq: 'Frequently asked questions',
+    related: 'Further services',
+    contactTitle: 'Contact',
+    contactLead: 'For an initial conversation, Esbjörn Gerking can be reached by email or phone.',
+    legal: 'Legal notice',
+    privacy: 'Privacy',
+    copyright: 'Esbjörn Gerking Digital!',
+  },
+};
+
+// Fixed pages and their slugs per language. '' = home.
+export const pages = {
+  home: { de: '', en: '' },
+  projects: { de: 'projekte', en: 'projects' },
+  about: { de: 'ueber-mich', en: 'about' },
+  insights: { de: 'insights', en: 'insights' },
+  industry: { de: 'maschinenbau-industrie', en: 'manufacturing-industry' },
+  contact: { de: 'kontakt', en: 'contact' },
+  legal: { de: 'impressum', en: 'legal-notice' },
+  privacy: { de: 'datenschutz', en: 'privacy' },
+} as const;
+
+export function href(lang: Lang, slug: string): string {
+  const base = lang === 'de' ? '' : '/en';
+  if (!slug) return base || '/';
+  return `${base}/${slug}`;
+}
+
+export const services: ServicePage[] = [
+  {
+    key: 'ai',
+    slug: { de: 'ki-strategie', en: 'ai-strategy' },
+    nav: { de: 'KI-Strategie', en: 'AI Strategy' },
+    title: { de: 'KI-Strategie für Industrieunternehmen', en: 'AI strategy for industrial companies' },
+    description: {
+      de: 'KI-Strategie entwickeln: Use Cases priorisieren, Business Cases bewerten, Governance festlegen und KI in Geschäftsprozesse überführen. Beratung für Maschinenbau und Industrie.',
+      en: 'Developing an AI strategy: prioritising use cases, assessing business cases, defining governance and bringing AI into business processes. Advisory for manufacturing and industry.',
+    },
+    definition: {
+      de: 'Eine KI-Strategie legt fest, wo künstliche Intelligenz im Unternehmen messbaren Nutzen stiftet, in welcher Reihenfolge Anwendungsfälle umgesetzt werden und welche Daten, Rollen und Regeln dafür nötig sind. Sie verbindet die Unternehmensstrategie mit konkreten, finanzierbaren Vorhaben.',
+      en: 'An AI strategy defines where artificial intelligence creates measurable value in a company, in which order use cases are implemented and which data, roles and rules are required. It links corporate strategy with concrete, fundable initiatives.',
+    },
+    situation: {
+      de: ['Mehrere KI-Piloten laufen parallel, ohne gemeinsames Zielbild.', 'Der Nutzen einzelner Anwendungsfälle ist schwer zu beziffern.', 'Datenqualität und Datenzugang bremsen die Umsetzung.', 'Fragen zu Datenschutz, EU AI Act und Verantwortlichkeiten sind offen.'],
+      en: ['Several AI pilots run in parallel without a shared target picture.', 'The value of individual use cases is hard to quantify.', 'Data quality and data access slow down implementation.', 'Questions on data protection, the EU AI Act and accountability remain open.'],
+    },
+    services: {
+      de: ['Standortbestimmung und KI-Reifegrad', 'Identifikation und Bewertung von Use Cases nach Nutzen, Aufwand und Risiko', 'Business Cases und Roadmap', 'KI-Governance, Rollen und Richtlinien', 'Einsatz von KI-Agenten in Prozessen wie Vertrieb, Service und Engineering', 'Begleitung der ersten Umsetzungen'],
+      en: ['Assessment of the current position and AI maturity', 'Identification and evaluation of use cases by value, effort and risk', 'Business cases and roadmap', 'AI governance, roles and policies', 'Use of AI agents in processes such as sales, service and engineering', 'Support for the first implementations'],
+    },
+    results: {
+      de: ['Priorisiertes Use-Case-Portfolio mit Business Cases', 'Umsetzungsroadmap mit Verantwortlichkeiten', 'Governance-Rahmen für den Einsatz von KI'],
+      en: ['Prioritised use case portfolio with business cases', 'Implementation roadmap with clear responsibilities', 'Governance framework for the use of AI'],
+    },
+    faq: {
+      de: [
+        { q: 'Wie startet man eine KI-Strategie?', a: 'Mit einer Standortbestimmung: Welche Ziele verfolgt das Unternehmen, welche Daten liegen vor und welche Prozesse haben das größte Potenzial? Daraus entsteht eine priorisierte Liste von Anwendungsfällen, die in eine Roadmap überführt wird.' },
+        { q: 'Wie lange dauert die Entwicklung einer KI-Strategie?', a: 'Je nach Größe und Ausgangslage in der Regel vier bis acht Wochen bis zu einer abgestimmten Roadmap.' },
+        { q: 'Welche Rolle spielen KI-Agenten?', a: 'KI-Agenten können wiederkehrende Aufgaben in Prozessen übernehmen, etwa im Vertrieb oder Service. Voraussetzung sind verlässliche Daten und klar definierte Regeln. Sie werden deshalb als Teil der KI-Strategie geplant, nicht isoliert.' },
+      ],
+      en: [
+        { q: 'How do you start an AI strategy?', a: 'With an assessment: what goals does the company pursue, what data is available and which processes offer the most potential? This results in a prioritised list of use cases that is turned into a roadmap.' },
+        { q: 'How long does it take to develop an AI strategy?', a: 'Depending on size and starting point, typically four to eight weeks until an agreed roadmap is in place.' },
+        { q: 'What role do AI agents play?', a: 'AI agents can take over recurring tasks in processes such as sales or service. They require reliable data and clearly defined rules, so they are planned as part of the AI strategy rather than in isolation.' },
+      ],
+    },
+  },
+  {
+    key: 'data',
+    slug: { de: 'datenintegration', en: 'data-integration' },
+    nav: { de: 'Datenintegration', en: 'Data Integration' },
+    title: { de: 'Datenintegration und Datenstrategie', en: 'Data integration and data strategy' },
+    description: {
+      de: 'Datenintegration für ERP, PDM, CRM und KI: Datenharmonisierung, Ontologien und eine Datenplattform als Grundlage für verlässliche digitale Lösungen.',
+      en: 'Data integration for ERP, PDM, CRM and AI: data harmonisation, ontologies and a data platform as the foundation for reliable digital solutions.',
+    },
+    definition: {
+      de: 'Datenintegration verbindet Daten aus unterschiedlichen Systemen wie ERP, PDM und CRM so, dass sie einheitlich verstanden und genutzt werden können. Eine gemeinsame Begriffswelt (Ontologie) sorgt dafür, dass Menschen, Anwendungen und KI dieselben Daten gleich interpretieren.',
+      en: 'Data integration connects data from different systems such as ERP, PDM and CRM so that it can be understood and used consistently. A shared vocabulary (ontology) ensures that people, applications and AI interpret the same data in the same way.',
+    },
+    situation: {
+      de: ['Stamm- und Produktdaten liegen in mehreren Systemen mit unterschiedlichen Definitionen.', 'Berichte widersprechen sich je nach Quelle.', 'KI-Vorhaben scheitern an fehlenden oder uneinheitlichen Daten.'],
+      en: ['Master and product data sit in several systems with different definitions.', 'Reports contradict each other depending on the source.', 'AI initiatives stall due to missing or inconsistent data.'],
+    },
+    services: {
+      de: ['Analyse der Datenlandschaft und Datenflüsse', 'Datenstrategie und Zielbild einer Datenplattform', 'Datenharmonisierung und Ontologie-Entwicklung', 'Integrationsarchitektur für ERP, PDM, CRM und CDP', 'Data Governance und Verantwortlichkeiten'],
+      en: ['Analysis of the data landscape and data flows', 'Data strategy and target picture of a data platform', 'Data harmonisation and ontology development', 'Integration architecture for ERP, PDM, CRM and CDP', 'Data governance and ownership'],
+    },
+    results: {
+      de: ['Transparenz über Datenquellen, Qualität und Verantwortliche', 'Zielarchitektur für Datenintegration', 'Gemeinsames Datenmodell als Grundlage für Analytics und KI'],
+      en: ['Transparency on data sources, quality and owners', 'Target architecture for data integration', 'Shared data model as the basis for analytics and AI'],
+    },
+    faq: {
+      de: [
+        { q: 'Was ist eine Ontologie in der Datenintegration?', a: 'Eine Ontologie beschreibt die wichtigsten Begriffe eines Unternehmens, etwa Kunde, Produkt oder Auftrag, und wie sie zusammenhängen. Sie macht Daten aus verschiedenen Systemen vergleichbar und für KI nutzbar.' },
+        { q: 'Braucht jedes Unternehmen eine Datenplattform?', a: 'Nicht zwingend. Entscheidend ist, welche Fragen die Daten beantworten sollen. Daraus ergibt sich, ob eine zentrale Plattform, gezielte Schnittstellen oder eine Kombination sinnvoll ist.' },
+      ],
+      en: [
+        { q: 'What is an ontology in data integration?', a: 'An ontology describes a company’s key concepts, such as customer, product or order, and how they relate. It makes data from different systems comparable and usable for AI.' },
+        { q: 'Does every company need a data platform?', a: 'Not necessarily. What matters is which questions the data should answer. That determines whether a central platform, targeted interfaces or a combination makes sense.' },
+      ],
+    },
+  },
+  {
+    key: 'cloud',
+    slug: { de: 'cloud-strategie', en: 'cloud-strategy' },
+    nav: { de: 'Cloud-Strategie', en: 'Cloud Strategy' },
+    title: { de: 'Cloud-Strategie und Migrationspfad', en: 'Cloud strategy and migration path' },
+    description: {
+      de: 'Cloud-Strategie entwickeln: Zielbild, Betriebsmodell, Kosten und Migrationspfad für eine gewachsene IT-Landschaft.',
+      en: 'Developing a cloud strategy: target picture, operating model, costs and migration path for an evolved IT landscape.',
+    },
+    definition: {
+      de: 'Eine Cloud-Strategie beschreibt, welche Anwendungen und Daten in welcher Form in der Cloud betrieben werden, nach welchen Kriterien entschieden wird und in welchen Schritten die Migration erfolgt. Sie berücksichtigt Kosten, Sicherheit, Compliance und vorhandene Kompetenzen.',
+      en: 'A cloud strategy describes which applications and data are operated in the cloud and in what form, by which criteria decisions are made and in which steps migration takes place. It takes costs, security, compliance and existing skills into account.',
+    },
+    situation: {
+      de: ['Die IT-Landschaft ist über Jahre gewachsen und schwer zu überblicken.', 'Cloud-Kosten steigen ohne klare Steuerung.', 'Entscheidungen werden projektweise statt nach einheitlichen Kriterien getroffen.'],
+      en: ['The IT landscape has grown over years and is hard to oversee.', 'Cloud costs are rising without clear control.', 'Decisions are made project by project rather than by shared criteria.'],
+    },
+    services: {
+      de: ['Bestandsaufnahme von Anwendungen und Infrastruktur', 'Entscheidungskriterien und Zielbild (Public, Private, Hybrid)', 'Betriebsmodell und Kostensteuerung', 'Migrationspfad und Priorisierung', 'Infrastruktur als Code als Grundlage für reproduzierbaren Betrieb'],
+      en: ['Inventory of applications and infrastructure', 'Decision criteria and target picture (public, private, hybrid)', 'Operating model and cost control', 'Migration path and prioritisation', 'Infrastructure as code as the basis for reproducible operations'],
+    },
+    results: {
+      de: ['Abgestimmtes Cloud-Zielbild', 'Migrationsplan mit Reihenfolge und Aufwand', 'Transparenz über Kosten und Verantwortlichkeiten'],
+      en: ['Agreed cloud target picture', 'Migration plan with sequence and effort', 'Transparency on costs and responsibilities'],
+    },
+    faq: {
+      de: [{ q: 'Muss alles in die Cloud?', a: 'Nein. Eine Cloud-Strategie legt fest, was sinnvoll in die Cloud geht und was nicht. Entscheidend sind Nutzen, Kosten, Sicherheit und regulatorische Anforderungen.' }],
+      en: [{ q: 'Does everything have to move to the cloud?', a: 'No. A cloud strategy defines what makes sense to move to the cloud and what does not, based on value, cost, security and regulatory requirements.' }],
+    },
+  },
+  {
+    key: 'strategy',
+    slug: { de: 'strategieberatung', en: 'strategy-consulting' },
+    nav: { de: 'Strategie', en: 'Strategy' },
+    title: { de: 'Strategieberatung und Digitalstrategie', en: 'Strategy consulting and digital strategy' },
+    description: {
+      de: 'Strategieberatung für Maschinenbau und Industrie: Unternehmens- und Digitalstrategie, Standortbestimmung, Handlungsfelder und Roadmap.',
+      en: 'Strategy consulting for manufacturing and industry: corporate and digital strategy, assessment, fields of action and roadmap.',
+    },
+    definition: {
+      de: 'Eine Digitalstrategie übersetzt die Unternehmensstrategie in konkrete digitale Vorhaben. Sie beantwortet, welche Geschäftsmodelle, Prozesse und Systeme sich verändern müssen und in welcher Reihenfolge investiert wird.',
+      en: 'A digital strategy translates corporate strategy into concrete digital initiatives. It answers which business models, processes and systems need to change and in which order investments are made.',
+    },
+    situation: {
+      de: ['Es gibt viele Ideen und Initiativen, aber keine gemeinsame Richtung.', 'Bestehende Systeme wie ERP werden nicht voll genutzt.', 'Digitale Geschäftsmodelle und Services fehlen oder bleiben klein.'],
+      en: ['There are many ideas and initiatives but no shared direction.', 'Existing systems such as ERP are not used to their full potential.', 'Digital business models and services are missing or remain small.'],
+    },
+    services: {
+      de: ['Standortbestimmung und Reifegradanalyse', 'Ableitung von Handlungsfeldern aus der Unternehmensstrategie', 'Entwicklung digitaler Geschäftsmodelle und Services', 'Digitalisierung von Geschäftsprozessen (ERP, PDM, CRM)', 'Roadmap und Steuerungsmodell'],
+      en: ['Assessment and maturity analysis', 'Deriving fields of action from corporate strategy', 'Development of digital business models and services', 'Digitalisation of business processes (ERP, PDM, CRM)', 'Roadmap and governance model'],
+    },
+    results: {
+      de: ['Klare Handlungsfelder mit Zielen', 'Mehrjährige Roadmap', 'Entscheidungsgrundlage für Investitionen'],
+      en: ['Clear fields of action with goals', 'Multi-year roadmap', 'Basis for investment decisions'],
+    },
+    faq: {
+      de: [{ q: 'Was ist der Unterschied zwischen Unternehmens- und Digitalstrategie?', a: 'Die Unternehmensstrategie legt Ziele und Märkte fest. Die Digitalstrategie beschreibt, wie digitale Lösungen, Daten und Technologie diese Ziele unterstützen.' }],
+      en: [{ q: 'What is the difference between corporate and digital strategy?', a: 'Corporate strategy defines goals and markets. Digital strategy describes how digital solutions, data and technology support these goals.' }],
+    },
+  },
+  {
+    key: 'portfolio',
+    slug: { de: 'portfoliomanagement', en: 'portfolio-management' },
+    nav: { de: 'Portfoliomanagement', en: 'Portfolio Management' },
+    title: { de: 'Projekt- und IT-Portfoliomanagement', en: 'Project and IT portfolio management' },
+    description: {
+      de: 'Portfoliomanagement für digitale Vorhaben: Projekte nach Nutzen, Aufwand und Risiko priorisieren, Budgets steuern und Kapazitäten planen.',
+      en: 'Portfolio management for digital initiatives: prioritising projects by value, effort and risk, steering budgets and planning capacity.',
+    },
+    definition: {
+      de: 'Portfoliomanagement steuert die Gesamtheit aller Projekte und Vorhaben eines Unternehmens. Es stellt sicher, dass Budget und Kapazität in die Vorhaben fließen, die den größten Beitrag zur Strategie leisten.',
+      en: 'Portfolio management steers the entirety of a company’s projects and initiatives. It ensures that budget and capacity flow into the initiatives that contribute most to the strategy.',
+    },
+    situation: {
+      de: ['Zu viele Projekte laufen gleichzeitig.', 'Kapazitäten sind überbucht, Prioritäten wechseln häufig.', 'Der Beitrag einzelner Projekte zur Strategie ist unklar.'],
+      en: ['Too many projects run at the same time.', 'Capacity is overbooked and priorities change frequently.', 'The contribution of individual projects to the strategy is unclear.'],
+    },
+    services: {
+      de: ['Bestandsaufnahme aller laufenden und geplanten Vorhaben', 'Bewertungsmodell nach Nutzen, Aufwand und Risiko', 'Ressourcen- und Kapazitätsplanung', 'Einführung von Portfolio-Gremien und Entscheidungsprozessen', 'OKR und Kennzahlen zur Steuerung'],
+      en: ['Inventory of all running and planned initiatives', 'Evaluation model based on value, effort and risk', 'Resource and capacity planning', 'Introduction of portfolio boards and decision processes', 'OKRs and KPIs for steering'],
+    },
+    results: {
+      de: ['Priorisiertes Portfolio mit klaren Entscheidungen', 'Transparenz über Budget und Kapazität', 'Regelmäßiger, nachvollziehbarer Steuerungsprozess'],
+      en: ['Prioritised portfolio with clear decisions', 'Transparency on budget and capacity', 'Regular, traceable steering process'],
+    },
+    faq: {
+      de: [{ q: 'Wie viele Projekte sind zu viele?', a: 'Das hängt von der verfügbaren Kapazität ab. Ein Portfolio ist überlastet, wenn Projekte regelmäßig auf Ressourcen warten oder Prioritäten ständig wechseln.' }],
+      en: [{ q: 'How many projects are too many?', a: 'That depends on available capacity. A portfolio is overloaded when projects regularly wait for resources or priorities keep changing.' }],
+    },
+  },
+  {
+    key: 'ea',
+    slug: { de: 'enterprise-architecture', en: 'enterprise-architecture' },
+    nav: { de: 'Enterprise Architecture', en: 'Enterprise Architecture' },
+    title: { de: 'Enterprise Architecture als Steuerungsinstrument', en: 'Enterprise architecture as a steering instrument' },
+    description: {
+      de: 'Enterprise Architecture Beratung: Capability Maps, Zielarchitektur, Architektur-Governance und Make-or-Buy-Entscheidungen für eine IT-Landschaft, die zur Strategie passt.',
+      en: 'Enterprise architecture consulting: capability maps, target architecture, architecture governance and make-or-buy decisions for an IT landscape aligned with strategy.',
+    },
+    definition: {
+      de: 'Enterprise Architecture beschreibt, wie Geschäftsfähigkeiten, Prozesse, Anwendungen und Daten eines Unternehmens zusammenhängen. Sie dient als Grundlage, um Investitionen in die IT-Landschaft an der Strategie auszurichten.',
+      en: 'Enterprise architecture describes how a company’s business capabilities, processes, applications and data are related. It serves as the basis for aligning investments in the IT landscape with the strategy.',
+    },
+    situation: {
+      de: ['Systeme wurden über Jahre einzeln beschafft.', 'Doppelte Funktionen und Schnittstellen verursachen Kosten.', 'Architekturentscheidungen werden ohne gemeinsame Kriterien getroffen.'],
+      en: ['Systems have been procured individually over years.', 'Duplicate functions and interfaces cause costs.', 'Architecture decisions are made without shared criteria.'],
+    },
+    services: {
+      de: ['Capability Map und Anwendungslandschaft', 'Ist- und Zielarchitektur', 'Architekturprinzipien und Governance', 'Make-or-Buy- und Plattformentscheidungen', 'Aufbau eines Architektur-Boards'],
+      en: ['Capability map and application landscape', 'Current and target architecture', 'Architecture principles and governance', 'Make-or-buy and platform decisions', 'Setting up an architecture board'],
+    },
+    results: {
+      de: ['Transparente Anwendungslandschaft', 'Zielarchitektur mit Migrationsschritten', 'Nachvollziehbare Architekturentscheidungen'],
+      en: ['Transparent application landscape', 'Target architecture with migration steps', 'Traceable architecture decisions'],
+    },
+    faq: {
+      de: [{ q: 'Lohnt sich Enterprise Architecture auch für mittelständische Unternehmen?', a: 'Ja, in angepasster Form. Schon eine Capability Map und wenige klare Architekturprinzipien verbessern Investitionsentscheidungen spürbar.' }],
+      en: [{ q: 'Is enterprise architecture worthwhile for mid-sized companies?', a: 'Yes, in an adapted form. A capability map and a few clear architecture principles already improve investment decisions noticeably.' }],
+    },
+  },
+  {
+    key: 'delivery',
+    slug: { de: 'projektbegleitung-coaching', en: 'project-support-coaching' },
+    nav: { de: 'Projektbegleitung & Coaching', en: 'Project Support & Coaching' },
+    title: { de: 'Digitale Projekte zum Erfolg führen', en: 'Leading digital projects to success' },
+    description: {
+      de: 'Projektbegleitung und Coaching für digitale Projekte: Sparring für Projektverantwortliche, Lean Six Sigma, agile Methoden und Coaching von Führung und Teams.',
+      en: 'Project support and coaching for digital projects: sparring for project leads, Lean Six Sigma, agile methods and coaching for leaders and teams.',
+    },
+    definition: {
+      de: 'Projektbegleitung unterstützt Unternehmen dabei, digitale Vorhaben planbar umzusetzen. Sie verbindet Methodenkompetenz aus Lean Six Sigma und agilen Arbeitsweisen mit Coaching für Führungskräfte und Teams.',
+      en: 'Project support helps companies implement digital initiatives in a predictable way. It combines methodological expertise from Lean Six Sigma and agile ways of working with coaching for leaders and teams.',
+    },
+    situation: {
+      de: ['Gute Konzepte werden nur teilweise umgesetzt.', 'Projekte verzögern sich, Ziele verschieben sich.', 'Teams arbeiten mit neuen Methoden, ohne darin sicher zu sein.'],
+      en: ['Good concepts are only partially implemented.', 'Projects are delayed and goals shift.', 'Teams work with new methods without being confident in them.'],
+    },
+    services: {
+      de: ['Sparring für Projekt- und Programmverantwortliche', 'Projekt-Reviews und Neuausrichtung', 'Prozessoptimierung mit Lean Six Sigma', 'Einführung agiler Arbeitsweisen (Scrum, OKR)', 'Coaching von Führungskräften und Teams', 'Moderation von Workshops und Design Sprints'],
+      en: ['Sparring for project and programme leads', 'Project reviews and realignment', 'Process optimisation with Lean Six Sigma', 'Introduction of agile ways of working (Scrum, OKR)', 'Coaching for leaders and teams', 'Facilitation of workshops and design sprints'],
+    },
+    results: {
+      de: ['Klare Ziele, Meilensteine und Verantwortlichkeiten', 'Messbare Prozessverbesserungen', 'Teams, die neue Methoden sicher anwenden'],
+      en: ['Clear goals, milestones and responsibilities', 'Measurable process improvements', 'Teams that apply new methods confidently'],
+    },
+    faq: {
+      de: [{ q: 'Was bringt Lean Six Sigma in digitalen Projekten?', a: 'Lean Six Sigma schafft eine faktenbasierte Sicht auf Prozesse. So wird vor der Digitalisierung geklärt, welcher Prozess verbessert werden soll und woran der Erfolg gemessen wird.' }],
+      en: [{ q: 'What does Lean Six Sigma add to digital projects?', a: 'Lean Six Sigma creates a fact-based view of processes. This clarifies before digitalisation which process is to be improved and how success will be measured.' }],
+    },
+  },
+  {
+    key: 'sprints',
+    slug: { de: 'design-sprints', en: 'design-sprints' },
+    nav: { de: 'Design Sprints', en: 'Design Sprints' },
+    title: { de: 'Design Sprints und Konzept-Sprints', en: 'Design sprints and concept sprints' },
+    description: {
+      de: 'Design Sprint Moderation: in vier Tagen von der Fragestellung zum getesteten Prototyp für Produkte, Services und Prozesse.',
+      en: 'Design sprint facilitation: from question to tested prototype in four days for products, services and processes.',
+    },
+    definition: {
+      de: 'Ein Design Sprint ist ein strukturierter Workshop über vier Tage, in dem ein Team eine konkrete Fragestellung bearbeitet, einen Prototyp entwickelt und ihn mit echten Nutzern testet. Das Ergebnis ist eine fundierte Entscheidung über das weitere Vorgehen.',
+      en: 'A design sprint is a structured four-day workshop in which a team works on a specific question, develops a prototype and tests it with real users. The result is a well-founded decision on how to proceed.',
+    },
+    situation: {
+      de: ['Eine neue Idee soll geprüft werden, bevor Budget gebunden wird.', 'Abstimmungen ziehen sich über Wochen.', 'Unterschiedliche Bereiche haben unterschiedliche Vorstellungen von der Lösung.'],
+      en: ['A new idea needs to be validated before budget is committed.', 'Alignment drags on for weeks.', 'Different departments have different ideas of the solution.'],
+    },
+    services: {
+      de: ['Tag 1: Problem, Ziel und Rahmen definieren, Ideen sammeln', 'Tag 2: Lösung auswählen und Storyboard erstellen', 'Tag 3: Prototyp bauen und Tests vorbereiten', 'Tag 4: Test mit echten Nutzern und Ableitung der nächsten Schritte', 'Vorbereitung und Nachbereitung'],
+      en: ['Day 1: define problem, goal and scope, collect ideas', 'Day 2: select a solution and create a storyboard', 'Day 3: build the prototype and prepare tests', 'Day 4: test with real users and derive next steps', 'Preparation and follow-up'],
+    },
+    results: {
+      de: ['Getesteter Prototyp (Produkt, Service oder Prozess)', 'Erkenntnisse aus echten Nutzertests', 'Gemeinsame Entscheidung des Teams über das weitere Vorgehen'],
+      en: ['Tested prototype (product, service or process)', 'Insights from real user tests', 'Shared team decision on how to proceed'],
+    },
+    faq: {
+      de: [{ q: 'Für welche Themen eignet sich ein Design Sprint?', a: 'Für klar umrissene Fragen zu Produkten, Services, Prozessen oder digitalen Lösungen, bei denen schnell eine fundierte Entscheidung gebraucht wird.' }],
+      en: [{ q: 'Which topics are suitable for a design sprint?', a: 'Clearly defined questions about products, services, processes or digital solutions where a well-founded decision is needed quickly.' }],
+    },
+  },
+];
+
+export const servicePillars = {
+  de: [
+    { title: 'KI, Daten & Cloud', keys: ['ai', 'data', 'cloud'] },
+    { title: 'Strategie & Portfolio', keys: ['strategy', 'portfolio'] },
+    { title: 'Enterprise Architecture', keys: ['ea'] },
+  ],
+  en: [
+    { title: 'AI, Data & Cloud', keys: ['ai', 'data', 'cloud'] },
+    { title: 'Strategy & Portfolio', keys: ['strategy', 'portfolio'] },
+    { title: 'Enterprise Architecture', keys: ['ea'] },
+  ],
+};
+
+export const home = {
+  de: {
+    title: 'Strategie, KI und digitale Transformation für Maschinenbau und Industrie',
+    description: 'Esbjörn Gerking Digital! berät Unternehmen aus Maschinenbau und Industrie zu KI-Strategie, Datenintegration, Cloud, Portfoliomanagement und Enterprise Architecture und begleitet digitale Projekte bis zum Erfolg.',
+    eyebrow: 'Maschinenbau und Industrie',
+    h1: 'Strategie, die umgesetzt wird.',
+    lead: 'Esbjörn Gerking hilft Unternehmen aus Maschinenbau und Industrie, ihre Strategie in die richtigen digitalen Lösungen zu übersetzen und digitale Projekte zum Erfolg zu führen: mit klarer KI-, Daten- und Cloud-Strategie, einem fokussierten Portfolio und einer tragfähigen Architektur.',
+    problemTitle: 'Ausgangslage',
+    problem: 'Viele parallele Vorhaben, KI-Piloten ohne messbaren Nutzen, Daten, die nicht zusammenpassen: Häufig fehlt weniger die nächste Idee als eine klare Priorisierung und eine tragfähige Architektur.',
+    servicesTitle: 'Leistungen',
+    servicesLead: 'Drei Beratungsfelder auf einer gemeinsamen Basis: der Begleitung digitaler Projekte bis zur Umsetzung.',
+    deliveryTitle: 'Digitale Projekte zum Erfolg führen',
+    deliveryText: 'Projektbegleitung, Coaching, Design Sprints und Lean Six Sigma sorgen dafür, dass Strategie in der Umsetzung ankommt.',
+    approachTitle: 'Vorgehen',
+    approach: [
+      { t: 'Verstehen', d: 'Ziele, Ausgangslage, Daten und Systeme aufnehmen.' },
+      { t: 'Entscheiden', d: 'Vorhaben nach Nutzen, Aufwand und Risiko priorisieren.' },
+      { t: 'Umsetzen', d: 'Teams in der Umsetzung begleiten und Ergebnisse messen.' },
+      { t: 'Verankern', d: 'Steuerung, Rollen und Methoden in der Organisation etablieren.' },
+    ],
+    credTitle: 'Erfahrung und Qualifikation',
+    credText: 'Über 20 Jahre Erfahrung in Strategie, Digitalisierung und Projektumsetzung, unter anderem in Industrieunternehmen und in der ERP-Beratung.',
+    projectsTitle: 'Aktuelle Projekte',
+    aboutTitle: 'Über Esbjörn Gerking',
+    aboutText: 'Berater für Strategie und digitale Transformation mit Schwerpunkt Maschinenbau und Industrie. Lean Six Sigma Black Belt, M.A. Digital Management (Hyper Island), Design Sprint Facilitator.',
+  },
+  en: {
+    title: 'Strategy, AI and digital transformation for manufacturing and industry',
+    description: 'Esbjörn Gerking Digital! advises manufacturing and industrial companies on AI strategy, data integration, cloud, portfolio management and enterprise architecture, and supports digital projects through to success.',
+    eyebrow: 'Manufacturing and industry',
+    h1: 'Strategy that gets implemented.',
+    lead: 'Esbjörn Gerking helps manufacturing and industrial companies translate their strategy into the right digital solutions and lead digital projects to success: with a clear AI, data and cloud strategy, a focused portfolio and a sound architecture.',
+    problemTitle: 'Starting point',
+    problem: 'Many parallel initiatives, AI pilots without measurable value, data that does not fit together: what is often missing is not the next idea but clear prioritisation and a sound architecture.',
+    servicesTitle: 'Services',
+    servicesLead: 'Three advisory areas on a shared foundation: supporting digital projects through to implementation.',
+    deliveryTitle: 'Leading digital projects to success',
+    deliveryText: 'Project support, coaching, design sprints and Lean Six Sigma ensure that strategy is put into practice.',
+    approachTitle: 'Approach',
+    approach: [
+      { t: 'Understand', d: 'Capture goals, starting point, data and systems.' },
+      { t: 'Decide', d: 'Prioritise initiatives by value, effort and risk.' },
+      { t: 'Implement', d: 'Support teams during implementation and measure results.' },
+      { t: 'Embed', d: 'Establish governance, roles and methods in the organisation.' },
+    ],
+    credTitle: 'Experience and qualifications',
+    credText: 'More than 20 years of experience in strategy, digitalisation and project delivery, including industrial companies and ERP consulting.',
+    projectsTitle: 'Current projects',
+    aboutTitle: 'About Esbjörn Gerking',
+    aboutText: 'Consultant for strategy and digital transformation with a focus on manufacturing and industry. Lean Six Sigma Black Belt, M.A. Digital Management (Hyper Island), Design Sprint Facilitator.',
+  },
+};
+
+export const projects = {
+  de: {
+    title: 'Aktuelle Projekte',
+    description: 'Laufende Projekte von Esbjörn Gerking Digital!: KI-gestützte Lern-App, Knowledge Base für Technologie-Teams sowie Customer Data Platform und KI-gestütztes CRM.',
+    lead: 'Drei laufende Projekte zeigen die Verbindung von Beratung und Umsetzung.',
+    items: [
+      { t: 'Lern-App für Schülerinnen und Schüler', d: 'Eine KI-gestützte Lern-App, die gezielt Wissen abfragt und den Lernfortschritt sichtbar macht.', tags: ['KI-Anwendung', 'Produktentwicklung'] },
+      { t: 'Knowledge Base für Technologie-Teams', d: 'Aufbau einer Wissensbasis zu Cloud-Infrastruktur, Datenbanken, Softwareentwicklung und KI als gemeinsame Grundlage für Architektur- und Technologieentscheidungen.', tags: ['Cloud', 'Daten', 'Enterprise Architecture'] },
+      { t: 'Customer Data Platform und Agentic CRM', d: 'Aufbau einer Customer Data Platform als zentrale Kundendatenbasis und eines CRM, in dem KI-Agenten Vertriebs- und Serviceprozesse unterstützen.', tags: ['Datenintegration', 'KI im Kundenprozess'] },
+    ],
+  },
+  en: {
+    title: 'Current projects',
+    description: 'Current projects by Esbjörn Gerking Digital!: an AI-supported learning app, a knowledge base for technology teams, and a customer data platform with an AI-supported CRM.',
+    lead: 'Three current projects show how advisory work and implementation come together.',
+    items: [
+      { t: 'Learning app for school students', d: 'An AI-supported learning app that quizzes students on specific knowledge and makes learning progress visible.', tags: ['AI application', 'Product development'] },
+      { t: 'Knowledge base for technology teams', d: 'Building a knowledge base on cloud infrastructure, databases, software development and AI as a shared basis for architecture and technology decisions.', tags: ['Cloud', 'Data', 'Enterprise architecture'] },
+      { t: 'Customer data platform and agentic CRM', d: 'Building a customer data platform as the central customer data base and a CRM in which AI agents support sales and service processes.', tags: ['Data integration', 'AI in customer processes'] },
+    ],
+  },
+};
+
+export const industry = {
+  de: {
+    title: 'Digitalisierung und KI in Maschinenbau und Industrie',
+    description: 'Beratung zu Digitalisierung, KI, Datenintegration und Enterprise Architecture für Maschinen- und Anlagenbau sowie Industrieunternehmen.',
+    lead: 'Maschinen- und Anlagenbau sowie Industrieunternehmen stehen vor besonderen Anforderungen: variantenreiche Produkte, komplexe Auftragsabwicklung, gewachsene ERP- und PDM-Landschaften und ein wachsender Anteil an Service und Software.',
+    points: [
+      { t: 'Durchgängige Produkt- und Auftragsdaten', d: 'Integration von ERP, PDM und CRM, damit Konstruktion, Vertrieb, Fertigung und Service mit denselben Daten arbeiten.' },
+      { t: 'KI in Engineering, Vertrieb und Service', d: 'Priorisierte Anwendungsfälle, etwa bei Angebotserstellung, Variantenkonfiguration, Wissensmanagement oder Serviceeinsätzen.' },
+      { t: 'Service- und Software-Geschäft', d: 'Entwicklung digitaler Services und Geschäftsmodelle rund um Maschinen und Anlagen.' },
+      { t: 'Lean und Prozessqualität', d: 'Lean Six Sigma als Grundlage, um Prozesse vor der Digitalisierung zu verbessern und Erfolge messbar zu machen.' },
+    ],
+    exp: 'Die Erfahrung stammt aus Stationen im Projektmanagement und Lean-Management in Industrieunternehmen sowie aus der Beratung zur Einführung und Weiterentwicklung von ERP-Systemen im Mittelstand.',
+  },
+  en: {
+    title: 'Digitalisation and AI in manufacturing and industry',
+    description: 'Advisory on digitalisation, AI, data integration and enterprise architecture for machinery and plant engineering and industrial companies.',
+    lead: 'Machinery and plant engineering companies and industrial businesses face specific requirements: products with many variants, complex order processing, evolved ERP and PDM landscapes and a growing share of service and software.',
+    points: [
+      { t: 'Consistent product and order data', d: 'Integrating ERP, PDM and CRM so that engineering, sales, production and service work with the same data.' },
+      { t: 'AI in engineering, sales and service', d: 'Prioritised use cases, for example in quotation, variant configuration, knowledge management or field service.' },
+      { t: 'Service and software business', d: 'Developing digital services and business models around machines and plants.' },
+      { t: 'Lean and process quality', d: 'Lean Six Sigma as the basis for improving processes before digitalisation and making results measurable.' },
+    ],
+    exp: 'This experience comes from roles in project and lean management in industrial companies and from consulting on the introduction and development of ERP systems for mid-sized businesses.',
+  },
+};
+
+export const about = {
+  de: {
+    title: 'Über Esbjörn Gerking',
+    description: 'Esbjörn Gerking: Berater für Strategie, KI und digitale Transformation in Maschinenbau und Industrie. Lean Six Sigma Black Belt, M.A. Digital Management.',
+    lead: 'Esbjörn Gerking berät Unternehmen zu Strategie und digitaler Transformation, mit Schwerpunkt auf Maschinenbau und Industrie. Kernkompetenz ist KI in Verbindung mit Datenintegration, Cloud, Portfoliomanagement und Enterprise Architecture.',
+    body: [
+      'Seit 2005 begleitet er unter der Marke Esbjörn Gerking Digital! Unternehmen bei Strategie-, Digitalisierungs- und Innovationsvorhaben. Dazu kommen Stationen im Projektmanagement und Controlling sowie als Projektmanager und Lean-Koordinator in Industrieunternehmen, als Berater und Projektleiter für Digitalisierung in der ERP-Beratung und als Berater bei Lumen Partners.',
+      'In leitenden Rollen hat er Teams geführt, Projekte und Kunden verantwortet sowie die Entwicklung neuer Lösungen und Services gesteuert. Heute liegt der Schwerpunkt auf Digitalstrategie, Enterprise Architecture, KI-Einführung sowie Datenharmonisierung und Ontologien.',
+      'Als Lean Six Sigma Black Belt legt er Wert auf messbaren Nutzen und tragfähige Umsetzung.',
+    ],
+    stationsTitle: 'Berufliche Stationen (Auswahl)',
+    stations: [
+      'Esbjörn Gerking Digital!, Beratung für Strategie und digitale Transformation (seit 2005)',
+      'Lumen Partners, Consultant (2018 bis 2020)',
+      'abas ERP, Project Manager & Digital Transformation Consultant, zuvor Application Consultant (2016 bis 2020)',
+      'Robert Herder, Projektmanager und Lean-Koordinator (2013 bis 2016)',
+      'Wavetec Radar Solutions, Projektmanagement und Controlling (2009 bis 2013)',
+    ],
+    qualTitle: 'Ausbildung und Zertifizierungen',
+  },
+  en: {
+    title: 'About Esbjörn Gerking',
+    description: 'Esbjörn Gerking: consultant for strategy, AI and digital transformation in manufacturing and industry. Lean Six Sigma Black Belt, M.A. Digital Management.',
+    lead: 'Esbjörn Gerking advises companies on strategy and digital transformation, with a focus on manufacturing and industry. His core competence is AI combined with data integration, cloud, portfolio management and enterprise architecture.',
+    body: [
+      'Since 2005 he has supported companies with strategy, digitalisation and innovation initiatives under the Esbjörn Gerking Digital! brand. His career also includes roles in project management and controlling and as project manager and lean coordinator in industrial companies, as consultant and project manager for digital transformation in ERP consulting, and as a consultant at Lumen Partners.',
+      'In leadership roles he has managed teams, been responsible for projects and clients, and steered the development of new solutions and services. Today his focus is on digital strategy, enterprise architecture, AI adoption, and data harmonisation and ontologies.',
+      'As a Lean Six Sigma Black Belt, he places emphasis on measurable value and sound implementation.',
+    ],
+    stationsTitle: 'Career (selection)',
+    stations: [
+      'Esbjörn Gerking Digital!, advisory for strategy and digital transformation (since 2005)',
+      'Lumen Partners, Consultant (2018 to 2020)',
+      'abas ERP, Project Manager & Digital Transformation Consultant, previously Application Consultant (2016 to 2020)',
+      'Robert Herder, Project Manager and Lean Coordinator (2013 to 2016)',
+      'Wavetec Radar Solutions, Project Management and Controlling (2009 to 2013)',
+    ],
+    qualTitle: 'Education and certifications',
+  },
+};
+
+export const insights = {
+  de: {
+    title: 'Insights: Fragen zu KI, Daten und digitaler Transformation',
+    description: 'Antworten auf häufige Fragen zu KI-Strategie, Datenintegration, Cloud-Strategie, Portfoliomanagement und Enterprise Architecture.',
+    lead: 'Kurze Antworten auf Fragen, die in Projekten häufig gestellt werden.',
+  },
+  en: {
+    title: 'Insights: questions on AI, data and digital transformation',
+    description: 'Answers to common questions on AI strategy, data integration, cloud strategy, portfolio management and enterprise architecture.',
+    lead: 'Short answers to questions that frequently come up in projects.',
+  },
+};

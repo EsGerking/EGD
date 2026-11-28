@@ -1,0 +1,43 @@
+name: Deploy to Firebase Hosting
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+  id-token: write
+  pull-requests: write
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    # Runs only after the one-time OpenTofu setup has stored these repository variables.
+    if: vars.GCP_WIF_PROVIDER != '' && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOY_SA }}
+      - name: Deploy preview channel (pull request)
+        if: github.event_name == 'pull_request'
+        run: |
+          npx --yes firebase-tools@13 hosting:channel:deploy "pr-${{ github.event.number }}" \
+            --project "${{ vars.GCP_PROJECT_ID }}" --expires 7d --json > channel.json
+          URL=$(node -e "const r=require('./channel.json').result; console.log(Object.values(r)[0].url)")
+          echo "Preview: $URL" >> "$GITHUB_STEP_SUMMARY"
+      - name: Deploy live (main)
+        if: github.event_name == 'push'
+        run: npx --yes firebase-tools@13 deploy --only hosting --project "${{ vars.GCP_PROJECT_ID }}" --non-interactive

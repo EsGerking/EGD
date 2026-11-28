@@ -1,0 +1,37 @@
+---
+import { person, type Lang } from '../data/site';
+const { lang } = Astro.props as { lang: Lang };
+---
+<section class="page-head"><div class="wrap"><h1>{lang === 'de' ? 'Impressum' : 'Legal notice'}</h1></div></section>
+<section class="section">
+  <div class="wrap prose">
+    {lang === 'en' && <p class="note">This legal notice is provided in accordance with German law (§ 5 DDG).</p>}
+    <h2>{lang === 'de' ? 'Angaben gemäß § 5 DDG' : 'Information pursuant to § 5 DDG'}</h2>
+    <p>{person.name}<br />{person.brand}<br />{person.street}<br />{person.zip} {person.city}<br />{lang === 'de' ? 'Deutschland' : 'Germany'}</p>
+    <h2>{lang === 'de' ? 'Kontakt' : 'Contact'}</h2>
+    <p>{lang === 'de' ? 'Telefon' : 'Phone'}: {person.phone}<br />{lang === 'de' ? 'E-Mail' : 'Email'}: <a href={`mailto:${person.email}`}>{person.email}</a></p>
+    <h2>{lang === 'de' ? 'Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV' : 'Responsible for content pursuant to § 18 (2) MStV'}</h2>
+    <p>{person.name}, {lang === 'de' ? 'Anschrift wie oben' : 'address as above'}</p>
+    {lang === 'de' ? (
+      <>
+        <h2>Haftung für Inhalte</h2>
+        <p>Die Inhalte dieser Website wurden mit Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte wird jedoch keine Gewähr übernommen. Als Diensteanbieter ist der Betreiber für eigene Inhalte nach den allgemeinen Gesetzen verantwortlich, jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen.</p>
+        <h2>Haftung für Links</h2>
+        <p>Diese Website enthält Links zu externen Websites Dritter, auf deren Inhalte kein Einfluss besteht. Für diese fremden Inhalte ist stets der jeweilige Anbieter verantwortlich. Bei Bekanntwerden von Rechtsverletzungen werden entsprechende Links umgehend entfernt.</p>
+        <h2>Urheberrecht</h2>
+        <p>Die Inhalte und Werke auf dieser Website unterliegen dem deutschen Urheberrecht. Vervielfältigung, Bearbeitung und Verbreitung außerhalb der Grenzen des Urheberrechts bedürfen der schriftlichen Zustimmung.</p>
+        <h2>Verbraucherstreitbeilegung</h2>
+        <p>Es besteht keine Bereitschaft und keine Verpflichtung, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+      </>
+    ) : (
+      <>
+        <h2>Liability for content</h2>
+        <p>The content of this website has been prepared with care. However, no guarantee is given for its accuracy, completeness or timeliness.</p>
+        <h2>Liability for links</h2>
+        <p>This website contains links to external third-party websites whose content is outside our control. The respective provider is always responsible for such content.</p>
+        <h2>Copyright</h2>
+        <p>The content and works on this website are subject to German copyright law. Reproduction, editing and distribution beyond the limits of copyright law require written consent.</p>
+      </>
+    )}
+  </div>
+</section>

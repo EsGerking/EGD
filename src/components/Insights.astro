@@ -1,0 +1,18 @@
+---
+import CtaBand from './CtaBand.astro';
+import { insights, services, href, type Lang } from '../data/site';
+const { lang } = Astro.props as { lang: Lang };
+const p = insights[lang];
+---
+<section class="page-head"><div class="wrap"><h1>{p.title}</h1><p class="lead">{p.lead}</p></div></section>
+<section class="section">
+  <div class="wrap faq prose">
+    {services.map((s) => (
+      <div style="margin-bottom:36px">
+        <h2><a href={href(lang, s.slug[lang])} style="color:inherit;text-decoration:none">{s.nav[lang]}</a></h2>
+        {s.faq[lang].map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+      </div>
+    ))}
+  </div>
+</section>
+<CtaBand lang={lang} />

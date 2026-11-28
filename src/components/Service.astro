@@ -1,0 +1,36 @@
+---
+import CtaBand from './CtaBand.astro';
+import { services, ui, href, type Lang, type ServicePage } from '../data/site';
+const { lang, svc } = Astro.props as { lang: Lang; svc: ServicePage };
+const t = ui[lang];
+const others = services.filter((s) => s.key !== svc.key);
+---
+<section class="page-head">
+  <div class="wrap">
+    <p class="breadcrumb"><a href={href(lang, '')}>{lang === 'de' ? 'Start' : 'Home'}</a> / {t.services} / {svc.nav[lang]}</p>
+    <h1>{svc.title[lang]}</h1>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <p class="definition">{svc.definition[lang]}</p>
+    <div class="content-cols">
+      <div><h2 style="font-size:1.2rem">{t.situation}</h2><ul>{svc.situation[lang].map((x) => <li>{x}</li>)}</ul></div>
+      <div><h2 style="font-size:1.2rem">{t.offer}</h2><ul>{svc.services[lang].map((x) => <li>{x}</li>)}</ul></div>
+      <div><h2 style="font-size:1.2rem">{t.results}</h2><ul>{svc.results[lang].map((x) => <li>{x}</li>)}</ul></div>
+    </div>
+  </div>
+</section>
+<section class="section alt">
+  <div class="wrap faq prose">
+    <h2>{t.faq}</h2>
+    {svc.faq[lang].map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <h2 style="font-size:1.3rem">{t.related}</h2>
+    <div class="tags">{others.map((o) => <a class="tag" style="text-decoration:none;font-size:0.9rem;padding:6px 12px" href={href(lang, o.slug[lang])}>{o.nav[lang]}</a>)}</div>
+  </div>
+</section>
+<CtaBand lang={lang} />

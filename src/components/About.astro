@@ -1,0 +1,18 @@
+---
+import CtaBand from './CtaBand.astro';
+import { about, qualifications, person, type Lang } from '../data/site';
+const { lang } = Astro.props as { lang: Lang };
+const a = about[lang];
+---
+<section class="page-head"><div class="wrap"><h1>{a.title}</h1><p class="lead">{a.lead}</p></div></section>
+<section class="section">
+  <div class="wrap prose">
+    {a.body.map((p) => <p>{p}</p>)}
+    <h2>{a.stationsTitle}</h2>
+    <ul>{a.stations.map((s) => <li>{s}</li>)}</ul>
+    <h2>{a.qualTitle}</h2>
+    <ul class="creds">{qualifications[lang].map((q) => <li>{q}</li>)}</ul>
+    <p style="margin-top:24px"><a href={person.linkedin} rel="noopener">LinkedIn →</a></p>
+  </div>
+</section>
+<CtaBand lang={lang} />

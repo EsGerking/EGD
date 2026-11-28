@@ -1,0 +1,28 @@
+---
+import { person, ui, type Lang } from '../data/site';
+const { lang } = Astro.props as { lang: Lang };
+const t = ui[lang];
+const subject = encodeURIComponent(lang === 'de' ? 'Anfrage über egerking.com' : 'Enquiry via egerking.com');
+---
+<section class="page-head"><div class="wrap"><h1>{t.contactTitle}</h1><p class="lead">{t.contactLead}</p></div></section>
+<section class="section">
+  <div class="wrap contact-box">
+    <div class="card">
+      <dl>
+        <dt>{lang === 'de' ? 'E-Mail' : 'Email'}</dt><dd><a href={`mailto:${person.email}?subject=${subject}`}>{person.email}</a></dd>
+        <dt>{lang === 'de' ? 'Telefon' : 'Phone'}</dt><dd><a href={`tel:${person.phoneHref}`}>{person.phone}</a></dd>
+        <dt>LinkedIn</dt><dd><a href={person.linkedin} rel="noopener">Esbjörn Gerking</a></dd>
+      </dl>
+    </div>
+    <div class="card">
+      <dl>
+        <dt>{lang === 'de' ? 'Anschrift' : 'Address'}</dt>
+        <dd>{person.brand}<br />{person.name}<br />{person.street}<br />{person.zip} {person.city}<br />{lang === 'de' ? 'Deutschland' : 'Germany'}</dd>
+      </dl>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:28px">
+    <p class="note">{lang === 'de' ? 'Gespräche sind auf Deutsch und Englisch möglich, vor Ort oder per Video.' : 'Conversations are possible in German and English, on site or via video.'}</p>
+    <p style="margin-top:20px"><a class="btn" href={`mailto:${person.email}?subject=${subject}`}>{t.ctaLong}</a></p>
+  </div>
+</section>
