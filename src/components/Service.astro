@@ -19,6 +19,20 @@ const others = services.filter((s) => s.key !== svc.key);
 <section class="section">
   <div class="wrap">
     <p class="definition">{svc.definition[lang]}</p>
+    {svc.process && (
+      <figure class="process" aria-label={svc.process.title[lang]}>
+        <figcaption>{svc.process.title[lang]}</figcaption>
+        <ol>
+          {svc.process.steps[lang].map((s, i) => (
+            <li class={i === svc.process!.steps[lang].length - 1 ? 'is-goal' : ''}>
+              <span class="process-num">{i + 1}</span>
+              <strong>{s.t}</strong>
+              <span>{s.d}</span>
+            </li>
+          ))}
+        </ol>
+      </figure>
+    )}
     <div class="content-cols">
       <div><h2 style="font-size:1.2rem">{t.situation}</h2><ul>{svc.situation[lang].map((x) => <li>{x}</li>)}</ul></div>
       <div><h2 style="font-size:1.2rem">{t.offer}</h2><ul>{svc.services[lang].map((x) => <li>{x}</li>)}</ul></div>

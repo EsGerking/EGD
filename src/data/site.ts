@@ -16,6 +16,7 @@ export interface ServicePage {
   services: Record<Lang, string[]>;
   results: Record<Lang, string[]>;
   faq: Record<Lang, Faq[]>;
+  process?: { title: Record<Lang, string>; steps: Record<Lang, { t: string; d: string }[]> };
 }
 
 export const person = {
@@ -372,9 +373,28 @@ export const services: ServicePage[] = [
   },
   {
     key: 'prototypes',
+    process: {
+      title: { de: 'Vom Workshop zur Lösung', en: 'From workshop to solution' },
+      steps: {
+        de: [
+          { t: 'Workshop', d: 'Design Sprint, Bootcamp oder Workshop klärt Problem, Ziel und Lösungsidee.' },
+          { t: 'Prototyp', d: 'Ein greifbarer Prototyp entsteht und wird mit Nutzern getestet.' },
+          { t: 'Ausbau', d: 'Entwickler und Softwarearchitekten bauen ihn zur tragfähigen Lösung aus.' },
+          { t: 'Markteinführung', d: 'Die Lösung geht früh in den Einsatz bei Kunden und wird weiterentwickelt.' },
+          { t: 'Lösung', d: 'Ein digitales Produkt, das Prozesse optimiert und zum wirtschaftlichen Wachstum beiträgt.' },
+        ],
+        en: [
+          { t: 'Workshop', d: 'A design sprint, bootcamp or workshop clarifies the problem, goal and solution idea.' },
+          { t: 'Prototype', d: 'A tangible prototype is built and tested with users.' },
+          { t: 'Development', d: 'Developers and software architects turn it into a robust solution.' },
+          { t: 'Market launch', d: 'The solution goes into use with clients early and keeps evolving.' },
+          { t: 'Solution', d: 'A digital product that optimises processes and contributes to economic growth.' },
+        ],
+      },
+    },
     slug: { de: 'digitale-prototypen', en: 'digital-prototypes' },
     nav: { de: 'Digitale Prototypen', en: 'Digital prototypes' },
-    title: { de: 'Digitale Prototypen: vom Workshop zum digitalen Produkt', en: 'Digital prototypes: from workshop to digital product' },
+    title: { de: 'Digitale Prototypen: vom Workshop zur Lösung', en: 'Digital prototypes: from workshop to solution' },
     description: {
       de: 'Aus Workshops, Design Sprints und Bootcamps entstehen Prototypen, die gemeinsam mit Entwicklern und Softwarearchitekten zu marktfähigen digitalen Lösungen ausgebaut werden.',
       en: 'Workshops, design sprints and bootcamps produce prototypes that are developed into market-ready digital solutions together with developers and software architects.',
