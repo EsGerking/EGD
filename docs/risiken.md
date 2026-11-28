@@ -1,0 +1,16 @@
+# Risikoregister
+
+Stand: 2026-11-28. Überprüfung nach jedem abgeschlossenen Projektschritt und nach jedem Vorfall.
+
+| # | Risiko | Eintritt | Auswirkung | Maßnahme | Verantwortlich | Status |
+| --- | --- | --- | --- | --- | --- | --- |
+| R-01 | Sicherheitslücken in Astro oder Build-Abhängigkeiten | mittel | mittel (Build-Zeit; Laufzeit ist rein statisch) | `npm audit` blockiert ab hoch, Dependabot mit 7 Tagen Wartezeit, `npm ci --ignore-scripts` | Esbjörn Gerking | aktiv |
+| R-02 | Unberechtigtes Deployment aus Pull Requests oder Forks | niedrig | hoch (Website verändert) | WIF-Bedingung auf main, push und Umgebung `production`; Pflicht-Freigabe der Umgebung | Esbjörn Gerking | offen bis Umgebung eingerichtet |
+| R-03 | Geheimnisse im Repository | niedrig | hoch | keine Schlüssel nötig (OIDC), gitleaks in der Pipeline, Secret Scanning mit Push-Schutz in GitHub | Esbjörn Gerking | aktiv |
+| R-04 | Fehlkonfiguration der Infrastruktur | niedrig | mittel | `tofu validate`, Checkov in der Pipeline, Review durch Code Owner. Ausnahme: CKV_GCP_125 ist ein Fehlalarm (Prüfung kann `${var.github_repository}` im sub-Claim nicht auflösen), Bedingung manuell geprüft, Überprüfung bei jedem Checkov-Update | Esbjörn Gerking | aktiv |
+| R-05 | Kompromittierte GitHub Actions | niedrig | hoch | Actions per Commit-SHA gepinnt, Updates über Dependabot, minimale `permissions` | Esbjörn Gerking | aktiv |
+| R-06 | Rechtliche Mängel in Impressum oder Datenschutzerklärung | mittel | mittel (Abmahnung) | rechtliche Prüfung vor Go-live | Esbjörn Gerking | offen |
+| R-07 | Inhalte, die dem aktuellen Arbeitgeber schaden | niedrig | hoch | Regel in `CLAUDE.md`, Prüfung jeder Textänderung im Review | Esbjörn Gerking | aktiv |
+| R-08 | SEO-Verlust beim Umzug von Wix | mittel | mittel | 301-Weiterleitungen alter URLs, Sitemap, Prüfung nach DNS-Umstellung, Wix erst nach Go-live kündigen | Esbjörn Gerking | offen |
+| R-09 | Kosten in Google Cloud | niedrig | niedrig | Firebase Hosting im kostenfreien Rahmen; Budget-Alarm im Projekt einrichten | Esbjörn Gerking | offen |
+| R-10 | Agent ändert mehr als beauftragt | mittel | mittel | `.claude/settings.json` (Sperrliste, Rückfrage bei `infra/` und `.github/`), kein Merge-Recht, Review | Esbjörn Gerking | aktiv |
