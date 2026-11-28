@@ -17,7 +17,7 @@ Alle Texte liegen in `src/data/site.ts` (Deutsch und Englisch nebeneinander). Se
 | Pfad | Inhalt |
 | --- | --- |
 | `src/data/site.ts` | Alle Inhalte, Seiten-Slugs, Leistungen, FAQ |
-| `src/pages/[...path].astro` | Erzeugt alle 34 Seiten (16 je Sprache) |
+| `src/pages/[...path].astro` | Erzeugt alle 34 Seiten (17 je Sprache) |
 | `src/components/` | Seitentypen (Start, Leistung, Projekte, Über, Kontakt, Impressum, Datenschutz …) |
 | `public/llms.txt`, `public/robots.txt` | Hinweise für KI-Crawler und Suchmaschinen |
 | `firebase.json` | Hosting, saubere URLs, 301-Weiterleitungen der alten Wix-URLs, Security-Header |
