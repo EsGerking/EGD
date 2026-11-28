@@ -10,3 +10,4 @@ infra/terraform.tfvars
 .claude/settings.local.json
 .env
 .env.*
+infra/*.plan
