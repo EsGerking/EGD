@@ -21,7 +21,7 @@ Widerspricht eine Aufgabe einer höheren Ebene: anhalten und nachfragen.
 
 ```bash
 npm ci --ignore-scripts
-npm run build          # 32 Seiten nach dist/
+npm run build          # 34 Seiten nach dist/
 npm audit --omit=dev --audit-level=high
 cd infra && tofu fmt -check -recursive && tofu init -backend=false && tofu validate
 ```

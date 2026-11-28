@@ -8,6 +8,7 @@ const t = ui[lang];
 const svc = (k: string) => services.find((s) => s.key === k)!;
 const delivery = svc('delivery');
 const sprints = svc('sprints');
+const prototypes = svc('prototypes');
 ---
 <section class="hero">
   <div class="wrap hero-grid">
@@ -55,6 +56,7 @@ const sprints = svc('sprints');
       <div style="display:flex;gap:10px;flex-wrap:wrap">
         <a class="btn" href={href(lang, delivery.slug[lang])}>{delivery.nav[lang]}</a>
         <a class="btn" href={href(lang, sprints.slug[lang])}>{sprints.nav[lang]}</a>
+        <a class="btn" href={href(lang, prototypes.slug[lang])}>{prototypes.nav[lang]}</a>
       </div>
     </div>
   </div>

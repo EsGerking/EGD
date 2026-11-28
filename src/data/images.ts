@@ -24,9 +24,10 @@ export const images: Record<string, Img> = {
   projects: { file: 'projects', source: 'unsplash', url: unsplash('1521737604893-d14cc237f11d'), alt: { de: 'Projektteam arbeitet gemeinsam am Tisch', en: 'Project team working together at a table' } },
   delivery: { file: 'delivery', source: 'own', alt: { de: 'Workshop-Wand mit strukturierten Haftnotizen', en: 'Workshop wall with structured sticky notes' } },
   sprints: { file: 'sprints', source: 'own', alt: { de: 'Design Sprint: zwei Teilnehmer an der Ideenwand', en: 'Design sprint: two participants at the idea wall' } },
+  prototypes: { file: 'prototypes', source: 'own', alt: { de: 'Skizzen und Entwürfe für einen Prototyp auf dem Tisch', en: 'Sketches and drafts for a prototype on a table' } },
   portrait: { file: 'portrait', source: 'own', alt: { de: 'Esbjörn Gerking', en: 'Esbjörn Gerking' } },
 };
 
 export const serviceImage: Record<string, string> = {
-  ai: 'ai', data: 'data', cloud: 'cloud', strategy: 'strategy', portfolio: 'portfolio', ea: 'ea', delivery: 'delivery', sprints: 'sprints',
+  ai: 'ai', data: 'data', cloud: 'cloud', strategy: 'strategy', portfolio: 'portfolio', ea: 'ea', delivery: 'delivery', sprints: 'sprints', prototypes: 'prototypes',
 };

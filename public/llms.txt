@@ -11,6 +11,7 @@
 - [Enterprise architecture](https://www.egerking.com/en/enterprise-architecture): capability maps, target architecture, governance
 - [Project support and coaching](https://www.egerking.com/en/project-support-coaching): leading digital projects to success, Lean Six Sigma, agile methods
 - [Design sprints](https://www.egerking.com/en/design-sprints): four-day sprints with prototype and user test
+- [Digital prototypes](https://www.egerking.com/en/digital-prototypes): prototypes from workshops, design sprints and bootcamps, developed into market-ready digital products with developers and software architects
 
 ## About
 - [About Esbjörn Gerking](https://www.egerking.com/en/about): M.A. Digital Management (Hyper Island), Lean Six Sigma Black Belt, Design Sprint Facilitator (AJ&Smart), ISO 56002 innovation management, DVNLP coach. Own practice since 2005.

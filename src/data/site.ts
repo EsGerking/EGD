@@ -370,6 +370,36 @@ export const services: ServicePage[] = [
       en: [{ q: 'Which topics are suitable for a design sprint?', a: 'Clearly defined questions about products, services, processes or digital solutions where a well-founded decision is needed quickly.' }],
     },
   },
+  {
+    key: 'prototypes',
+    slug: { de: 'digitale-prototypen', en: 'digital-prototypes' },
+    nav: { de: 'Digitale Prototypen', en: 'Digital prototypes' },
+    title: { de: 'Digitale Prototypen: vom Workshop zum digitalen Produkt', en: 'Digital prototypes: from workshop to digital product' },
+    description: {
+      de: 'Aus Workshops, Design Sprints und Bootcamps entstehen Prototypen, die gemeinsam mit Entwicklern und Softwarearchitekten zu marktfähigen digitalen Lösungen ausgebaut werden.',
+      en: 'Workshops, design sprints and bootcamps produce prototypes that are developed into market-ready digital solutions together with developers and software architects.',
+    },
+    definition: {
+      de: 'Aus jedem Workshop, Design Sprint oder Bootcamp entsteht ein greifbarer Prototyp. Gemeinsam mit einem Team aus Entwicklern und Softwarearchitekten wird daraus zügig eine tragfähige Lösung, die Kunden früh im Markt einsetzen können. Viele dieser Prototypen sind inzwischen digitale Produkte, die Prozesse optimieren und zum wirtschaftlichen Wachstum von Organisationen beitragen.',
+      en: 'Every workshop, design sprint or bootcamp results in a tangible prototype. Together with a team of developers and software architects, it is quickly turned into a robust solution that clients can take to market early. Many of these prototypes have since become digital products that optimise processes and contribute to the economic growth of organisations.',
+    },
+    situation: {
+      de: ['Aus Workshops entstehen gute Ideen, die danach nicht weiterverfolgt werden.', 'Eine Lösung soll schnell im Markt oder im Betrieb erprobt werden.', 'Zwischen Fachkonzept und Entwicklung fehlt ein gemeinsames, greifbares Bild.'],
+      en: ['Workshops produce good ideas that are not followed up afterwards.', 'A solution needs to be tried out quickly in the market or in operations.', 'There is no shared, tangible picture between business concept and development.'],
+    },
+    services: {
+      de: ['Prototypen als festes Ergebnis von Workshops, Design Sprints und Bootcamps', 'Ausbau zur marktfähigen Lösung mit Entwicklern und Softwarearchitekten', 'Architektur, die vom Prototyp in den Betrieb trägt, inklusive Daten- und KI-Komponenten', 'Tests mit Nutzern und schrittweise Weiterentwicklung', 'Übergang in Betrieb und Weiterentwicklung beim Kunden'],
+      en: ['Prototypes as a fixed outcome of workshops, design sprints and bootcamps', 'Development into a market-ready solution with developers and software architects', 'An architecture that carries from prototype to operation, including data and AI components', 'User testing and step-by-step development', 'Transition to operation and further development at the client'],
+    },
+    results: {
+      de: ['Schneller Weg von der Idee zur nutzbaren Lösung', 'Digitale Produkte, die Prozesse optimieren', 'Messbarer Beitrag zum wirtschaftlichen Wachstum'],
+      en: ['A fast path from idea to usable solution', 'Digital products that optimise processes', 'A measurable contribution to economic growth'],
+    },
+    faq: {
+      de: [{ q: 'Was passiert nach dem Workshop mit dem Prototyp?', a: 'Der Prototyp wird mit Entwicklern und Softwarearchitekten Schritt für Schritt zu einer einsatzfähigen Lösung ausgebaut, getestet und in den Betrieb übergeben.' }, { q: 'Worin unterscheidet sich ein Prototyp von einem MVP?', a: 'Ein Prototyp dient dem Lernen und Entscheiden. Ein MVP ist bereits ein erstes nutzbares Produkt im Betrieb. Ein guter Prototyp verkürzt den Weg dorthin.' }],
+      en: [{ q: 'What happens to the prototype after the workshop?', a: 'Developers and software architects turn the prototype step by step into a production-ready solution, test it and hand it over to operations.' }, { q: 'How does a prototype differ from an MVP?', a: 'A prototype is for learning and deciding. An MVP is already a first usable product in operation. A good prototype shortens the path there.' }],
+    },
+  },
 ];
 
 export const servicePillars = {
@@ -397,7 +427,7 @@ export const home = {
     servicesTitle: 'Leistungen',
     servicesLead: 'Drei Beratungsfelder auf einer gemeinsamen Basis: der Begleitung digitaler Projekte bis zur Umsetzung.',
     deliveryTitle: 'Digitale Projekte zum Erfolg führen',
-    deliveryText: 'Projektbegleitung, Coaching, Design Sprints und Lean Six Sigma sorgen dafür, dass Strategie in der Umsetzung ankommt.',
+    deliveryText: 'Projektbegleitung, Coaching, Design Sprints, digitale Prototypen und Lean Six Sigma sorgen dafür, dass Strategie in der Umsetzung ankommt.',
     approachTitle: 'Vorgehen',
     approach: [
       { t: 'Verstehen', d: 'Ziele, Ausgangslage, Daten und Systeme aufnehmen.' },
@@ -422,7 +452,7 @@ export const home = {
     servicesTitle: 'Services',
     servicesLead: 'Three advisory areas on a shared foundation: supporting digital projects through to implementation.',
     deliveryTitle: 'Leading digital projects to success',
-    deliveryText: 'Project support, coaching, design sprints and Lean Six Sigma ensure that strategy is put into practice.',
+    deliveryText: 'Project support, coaching, design sprints, digital prototypes and Lean Six Sigma ensure that strategy is put into practice.',
     approachTitle: 'Approach',
     approach: [
       { t: 'Understand', d: 'Capture goals, starting point, data and systems.' },
