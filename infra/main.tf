@@ -67,19 +67,22 @@ resource "google_iam_workload_identity_pool" "github" {
 }
 
 resource "google_iam_workload_identity_pool_provider" "github" {
+  # checkov:skip=CKV_GCP_125:False positive. The check cannot resolve ${var.github_repository} inside the sub claim; the condition pins repo, environment, ref and event (see docs/risiken.md R-04).
   project                            = var.project_id
   workload_identity_pool_id          = google_iam_workload_identity_pool.github.workload_identity_pool_id
   workload_identity_pool_provider_id = "github-oidc"
   display_name                       = "GitHub OIDC"
   attribute_mapping = {
-    "google.subject"       = "assertion.sub"
-    "attribute.repository" = "assertion.repository"
-    "attribute.ref"        = "assertion.ref"
-    "attribute.event_name" = "assertion.event_name"
+    "google.subject"        = "assertion.sub"
+    "attribute.repository"  = "assertion.repository"
+    "attribute.ref"         = "assertion.ref"
+    "attribute.event_name"  = "assertion.event_name"
+    "attribute.environment" = "assertion.environment"
   }
-  # Only push jobs on main of this repository may obtain deploy credentials;
+  # Only push jobs on main of this repository that run in the GitHub environment
+  # "production" (human approval, see deploy.yml) may obtain deploy credentials;
   # pull request jobs (even from the same repository) are rejected.
-  attribute_condition = "assertion.repository == \"${var.github_repository}\" && assertion.ref == \"refs/heads/main\" && assertion.event_name == \"push\""
+  attribute_condition = "assertion.sub == 'repo:${var.github_repository}:environment:production' && assertion.ref == 'refs/heads/main' && assertion.event_name == 'push'"
   oidc {
     issuer_uri = "https://token.actions.githubusercontent.com"
   }
