@@ -13,7 +13,7 @@ Widerspricht eine Aufgabe einer höheren Ebene: anhalten und nachfragen.
 ## Inhaltliche Regeln
 
 - Alle Texte in `src/data/site.ts`, immer Deutsch und Englisch zusammen ändern.
-- Ton: sachlich, seriös, enterprise-tauglich, keine Übertreibungen, keine Ich-Form.
+- Ton: erfahrener Digital Leader, der Dinge erledigt bekommt (Momentum, Wirkung, echte Probleme schnell gelöst), dabei klar, besonnen und enterprise-tauglich; keine leeren Superlative, keine Ich-Form.
 - Nichts, was den aktuellen Arbeitgeber vor den Kopf stößt (keine Abgrenzung gegen Softwarehersteller, keine Interim- oder Vollzeit-Angebote).
 - Keine Cookies, kein Tracking, keine externen Schriften oder Skripte.
 

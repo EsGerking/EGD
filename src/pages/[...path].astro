@@ -66,7 +66,7 @@ switch (kind) {
     title = insights[lang].title; description = insights[lang].description;
     jsonld = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: services.flatMap((s) => s.faq[lang]).map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }];
     break;
-  case 'contact': title = lang === 'de' ? 'Kontakt' : 'Contact'; description = lang === 'de' ? 'Kontakt zu Esbjörn Gerking Digital! für ein unverbindliches Erstgespräch zu Strategie, KI und digitaler Transformation.' : 'Contact Esbjörn Gerking Digital! for an initial conversation on strategy, AI and digital transformation.'; break;
+  case 'contact': title = lang === 'de' ? 'Kontakt' : 'Contact'; description = lang === 'de' ? 'Kontakt zu Esbjörn Gerking Digital!: ein Gespräch, um zu klären, wo sich bei Strategie, KI und digitalen Projekten am schnellsten Wirkung erzielen lässt.' : 'Contact Esbjörn Gerking Digital!: one conversation to clarify where strategy, AI and digital projects can achieve impact fastest.'; break;
   case 'legal': title = lang === 'de' ? 'Impressum' : 'Legal notice'; description = title; noindex = true; break;
   case 'privacy': title = lang === 'de' ? 'Datenschutzerklärung' : 'Privacy policy'; description = title; noindex = true; break;
 }

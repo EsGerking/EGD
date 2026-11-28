@@ -1,6 +1,6 @@
 # Esbjörn Gerking Digital! (EGD!)
 
-> Esbjörn Gerking advises companies in machinery and plant engineering and industry on strategy and digital transformation. Core competence: AI strategy, combined with data integration (including data harmonisation and ontologies), cloud strategy, portfolio management and enterprise architecture. He supports digital projects through to implementation as a Lean Six Sigma Black Belt, design sprint facilitator and coach. Based in North Rhine-Westphalia, Germany; working in German and English.
+> Esbjörn Gerking is an experienced digital leader for machinery and plant engineering and industry who gets things done: he creates momentum, drives decisions and solves real problems fast. Core competence: AI strategy, combined with data integration (including data harmonisation and ontologies), cloud strategy, portfolio management and enterprise architecture. He supports digital projects through to implementation as a Lean Six Sigma Black Belt, design sprint facilitator and coach. Based in North Rhine-Westphalia, Germany; working in German and English.
 
 ## Services
 - [AI strategy](https://www.egerking.com/en/ai-strategy): use case prioritisation, business cases, AI governance, AI agents in processes
