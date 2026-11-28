@@ -1,0 +1,46 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(./**/*.pem)",
+      "Read(./**/*.key)",
+      "Read(./infra/terraform.tfvars)",
+      "Read(./infra/*.tfstate*)",
+      "Read(~/.config/gcloud/**)",
+      "Read(~/.ssh/**)",
+      "Bash(git push --force:*)",
+      "Bash(git push -f:*)",
+      "Bash(git push origin main:*)",
+      "Bash(git reset --hard:*)",
+      "Bash(rm -rf:*)",
+      "Bash(tofu apply:*)",
+      "Bash(tofu destroy:*)",
+      "Bash(terraform apply:*)",
+      "Bash(terraform destroy:*)",
+      "Bash(firebase deploy:*)",
+      "Bash(npx firebase-tools:*)",
+      "Bash(gcloud projects delete:*)",
+      "Bash(gcloud iam:*)",
+      "Bash(curl:*)",
+      "Bash(wget:*)"
+    ],
+    "ask": [
+      "Bash(npm install:*)",
+      "Bash(git push:*)",
+      "Edit(./.github/**)",
+      "Edit(./infra/**)"
+    ],
+    "allow": [
+      "Bash(npm ci:*)",
+      "Bash(npm run build)",
+      "Bash(npm audit:*)",
+      "Bash(tofu fmt:*)",
+      "Bash(tofu validate)",
+      "Bash(git status)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)"
+    ],
+    "disableBypassPermissionsMode": "disable"
+  }
+}

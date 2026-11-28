@@ -45,6 +45,16 @@ Das Skript legt einen State-Bucket an und führt `tofu apply` aus. Danach die Au
 
 Ab dann deployt GitHub Actions ohne gespeicherte Schlüssel. Falls die Site-ID `egerking` bei Firebase schon vergeben ist, in `infra/terraform.tfvars` und `firebase.json` eine andere wählen.
 
+## Regeln für Änderungen
+
+Das Repository folgt der Richtlinie für KI-gestützte Entwicklung: `CLAUDE.md` (Regeln für Agenten), `CONTRIBUTING.md` (Ablauf, Risikoklassen), `docs/adr/` (Entscheidungen), `docs/risiken.md` (Risikoregister), `.claude/settings.json` (Sperrliste für Agenten).
+
+Einmalig in GitHub einzurichten (nur durch den Inhaber, nicht durch einen Agenten):
+
+1. **Umgebung `production`**: Settings → Environments → New environment `production` → Required reviewers: `EsGerking`; Deployment branches: nur `main`. Ohne diesen Schritt läuft der Live-Deploy nach dem Merge ohne Freigabe.
+2. **Schutz von `main`**: Settings → Rules → Rulesets → New branch ruleset für `main`: Pull Request Pflicht, Status-Checks `build`, `infra`, `secrets`, `pr-title`, `analyze` Pflicht, Squash-Merge, kein Force-Push, kein Löschen, signierte Commits.
+3. **Security**: Settings → Code security → Secret scanning mit Push protection, Dependabot alerts.
+
 ## Domain-Umzug (Strato)
 
 1. Vorschau auf `https://<site_id>.web.app` prüfen.
