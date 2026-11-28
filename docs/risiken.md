@@ -12,5 +12,6 @@ Stand: 2026-11-28. Überprüfung nach jedem abgeschlossenen Projektschritt und n
 | R-06 | Rechtliche Mängel in Impressum oder Datenschutzerklärung | mittel | mittel (Abmahnung) | rechtliche Prüfung vor Go-live | Esbjörn Gerking | offen |
 | R-07 | Inhalte, die dem aktuellen Arbeitgeber schaden | niedrig | hoch | Regel in `CLAUDE.md`, Prüfung jeder Textänderung im Review | Esbjörn Gerking | aktiv |
 | R-08 | SEO-Verlust beim Umzug von Wix | mittel | mittel | 301-Weiterleitungen alter URLs, Sitemap, Prüfung nach DNS-Umstellung, Wix erst nach Go-live kündigen | Esbjörn Gerking | offen |
-| R-09 | Kosten in Google Cloud | niedrig | niedrig | Firebase Hosting im kostenfreien Rahmen; Budget-Alarm im Projekt einrichten | Esbjörn Gerking | offen |
+| R-09 | Kosten in Google Cloud | niedrig | niedrig | Firebase Hosting im kostenfreien Rahmen; Budget 10 €/Monat mit Alarm bei 50/90/100 % (`google_billing_budget`, aktiv sobald `billing_account` in terraform.tfvars gesetzt ist) | Esbjörn Gerking | offen bis tofu apply |
+| R-11 | Einschleusen fremder Skripte oder Einbettung der Seite (XSS, Clickjacking) | niedrig | mittel | Content-Security-Policy ohne Skripte (`script-src 'none'`), HSTS, `frame-ancestors 'none'` in `firebase.json`. Ausnahme: `style-src 'unsafe-inline'` für einzelne Inline-Styles, ohne Nutzereingaben vertretbar | Esbjörn Gerking | aktiv |
 | R-10 | Agent ändert mehr als beauftragt | mittel | mittel | `.claude/settings.json` (Sperrliste, Rückfrage bei `infra/` und `.github/`), kein Merge-Recht, Review | Esbjörn Gerking | aktiv |

@@ -26,3 +26,15 @@ variable "custom_domains" {
   type        = list(string)
   default     = []
 }
+
+variable "billing_account" {
+  description = "Billing account ID (XXXXXX-XXXXXX-XXXXXX) for the cost budget. Empty disables the budget."
+  type        = string
+  default     = ""
+}
+
+variable "monthly_budget_eur" {
+  description = "Monthly budget in EUR; alerts at 50, 90 and 100 percent."
+  type        = number
+  default     = 10
+}

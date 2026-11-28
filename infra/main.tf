@@ -7,6 +7,7 @@ locals {
     "sts.googleapis.com",
     "serviceusage.googleapis.com",
     "cloudresourcemanager.googleapis.com",
+    "billingbudgets.googleapis.com",
   ]
 }
 
@@ -92,4 +93,40 @@ resource "google_service_account_iam_member" "github_impersonation" {
   service_account_id = google_service_account.deployer.name
   role               = "roles/iam.workloadIdentityUser"
   member             = "principalSet://iam.googleapis.com/${google_iam_workload_identity_pool.github.name}/attribute.repository/${var.github_repository}"
+}
+
+data "google_project" "this" {
+  project_id = var.project_id
+}
+
+# Monthly budget with e-mail alerts to the billing account admins (risk R-09).
+# Created only when billing_account is set in terraform.tfvars.
+resource "google_billing_budget" "monthly" {
+  provider        = google-beta
+  count           = var.billing_account == "" ? 0 : 1
+  billing_account = var.billing_account
+  display_name    = "egerking-web monthly"
+
+  budget_filter {
+    projects = ["projects/${data.google_project.this.number}"]
+  }
+
+  amount {
+    specified_amount {
+      currency_code = "EUR"
+      units         = tostring(var.monthly_budget_eur)
+    }
+  }
+
+  threshold_rules {
+    threshold_percent = 0.5
+  }
+  threshold_rules {
+    threshold_percent = 0.9
+  }
+  threshold_rules {
+    threshold_percent = 1.0
+  }
+
+  depends_on = [google_project_service.apis]
 }
