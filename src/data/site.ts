@@ -531,8 +531,8 @@ export const about = {
     description: 'Esbjörn Gerking: erfahrener Digital Leader für Strategie, KI und Umsetzung. Lean Six Sigma Black Belt, M.A. Digital Management. Branchenschwerpunkt Maschinenbau und Industrie.',
     lead: 'Esbjörn Gerking ist ein erfahrener Leader in der digitalen Welt. Sein Anspruch: Dinge erledigt bekommen. Wo er einsteigt, entsteht Momentum, Entscheidungen fallen und echte Probleme werden schnell gelöst. Kernkompetenz ist KI in Verbindung mit Daten, Cloud, Portfolio und Architektur, mit Branchenschwerpunkt Maschinenbau und Industrie.',
     body: [
-      'Seit 2005 begleitet er unter der Marke Esbjörn Gerking Digital! Unternehmen bei Strategie-, Digitalisierungs- und Innovationsvorhaben. Dazu kommen Stationen im Projektmanagement und Controlling sowie als Projektmanager und Lean-Koordinator in Industrieunternehmen, als Berater und Projektleiter für Digitalisierung in der ERP-Beratung und als Berater bei Lumen Partners.',
-      'In leitenden Rollen hat er Teams geführt, Projekte und Kunden verantwortet sowie die Entwicklung neuer Lösungen und Services gesteuert. Heute liegt der Schwerpunkt auf Digitalstrategie, Enterprise Architecture, KI-Einführung sowie Datenharmonisierung und Ontologien.',
+      'Seit 2005 verantwortet Esbjörn Gerking digitale Vorhaben von der Strategie bis zum laufenden Betrieb. Im Mittelpunkt stehen Digitalstrategie und Portfoliomanagement, Enterprise Architecture, die Einführung von KI sowie Datenharmonisierung und Ontologien als Grundlage für verlässliche Daten über Systemgrenzen hinweg.',
+      'Dazu gehören die Führung von Teams, die Verantwortung für Projekte und Kunden, die Entwicklung neuer Lösungen und Services, die Einführung und Weiterentwicklung von ERP-Systemen, Innovationsvorhaben mit Design Sprints und Prototypen sowie Prozessverbesserung mit Lean-Methoden.',
       'Als Lean Six Sigma Black Belt misst er Erfolg an der Wirkung: an schnelleren Abläufen, besseren Entscheidungen und Lösungen, die im Betrieb laufen.',
     ],
     stationsTitle: 'Berufliche Stationen (Auswahl)',
@@ -550,8 +550,8 @@ export const about = {
     description: 'Esbjörn Gerking: experienced digital leader for strategy, AI and delivery. Lean Six Sigma Black Belt, M.A. Digital Management. Industry focus: manufacturing and industry.',
     lead: 'Esbjörn Gerking is an experienced leader in the digital world. His standard: getting things done. Where he steps in, momentum builds, decisions are made and real problems are solved fast. His core competence is AI combined with data, cloud, portfolio and architecture, with an industry focus on manufacturing and industry.',
     body: [
-      'Since 2005 he has supported companies with strategy, digitalisation and innovation initiatives under the Esbjörn Gerking Digital! brand. His career also includes roles in project management and controlling and as project manager and lean coordinator in industrial companies, as consultant and project manager for digital transformation in ERP consulting, and as a consultant at Lumen Partners.',
-      'In leadership roles he has managed teams, been responsible for projects and clients, and steered the development of new solutions and services. Today his focus is on digital strategy, enterprise architecture, AI adoption, and data harmonisation and ontologies.',
+      'Since 2005 Esbjörn Gerking has been responsible for digital initiatives from strategy to day-to-day operation. The focus is on digital strategy and portfolio management, enterprise architecture, the introduction of AI, and data harmonisation and ontologies as the basis for reliable data across system boundaries.',
+      'This includes leading teams, being responsible for projects and clients, developing new solutions and services, introducing and evolving ERP systems, innovation initiatives with design sprints and prototypes, and process improvement with lean methods.',
       'As a Lean Six Sigma Black Belt, he measures success by impact: faster processes, better decisions and solutions that run in operation.',
     ],
     stationsTitle: 'Career (selection)',
