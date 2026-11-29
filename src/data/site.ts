@@ -425,10 +425,10 @@ export const services: ServicePage[] = [
 export const home = {
   de: {
     title: 'Digital Leadership, KI und Umsetzung',
-    description: 'Esbjörn Gerking begleitet Unternehmen als Digital Leader von der Strategie bis zur Umsetzung: KI-Strategie, Datenintegration, Cloud, Portfoliomanagement und Enterprise Architecture, mit messbaren Ergebnissen im Betrieb.',
+    description: 'Esbjörn Gerking verbindet Digitalstrategie mit verlässlicher Umsetzung: KI-Strategie, Datenintegration, Portfoliomanagement und Enterprise Architecture, mit messbaren Ergebnissen.',
     eyebrow: 'Digital Leadership',
     h1: 'Aus Strategie wird Momentum.',
-    lead: 'Esbjörn Gerking begleitet Unternehmen als Digital Leader von der Strategie bis zur Umsetzung. Er verbindet Business und IT, setzt belastbare Prioritäten und steuert KI-, Daten- und Cloud-Vorhaben so, dass sie im Betrieb ankommen und nachweisbar wirken.',
+    lead: 'Esbjörn Gerking verbindet Digitalstrategie mit verlässlicher Umsetzung. Er schafft Klarheit über Prioritäten, führt Entscheidungen herbei und bringt Vorhaben in KI und Daten messbar ins Ziel.',
     problemTitle: 'Ausgangslage',
     problem: 'Viele parallele Vorhaben, KI-Piloten ohne messbaren Nutzen, Daten, die nicht zusammenpassen. Was fehlt, ist selten die nächste Idee, sondern jemand, der Prioritäten setzt, Entscheidungen herbeiführt und die Umsetzung in Gang bringt.',
     servicesTitle: 'Leistungen',
@@ -450,10 +450,10 @@ export const home = {
   },
   en: {
     title: 'Digital leadership, AI and delivery',
-    description: 'Esbjörn Gerking works with companies as a digital leader, from strategy to delivery: AI strategy, data integration, cloud, portfolio management and enterprise architecture, with measurable results in operations.',
+    description: 'Esbjörn Gerking connects digital strategy with reliable delivery: AI strategy, data integration, portfolio management and enterprise architecture, with measurable results.',
     eyebrow: 'Digital leadership',
     h1: 'Turning strategy into momentum.',
-    lead: 'Esbjörn Gerking works with companies as a digital leader, from strategy to delivery. He connects business and IT, sets robust priorities and steers AI, data and cloud initiatives so that they reach operations and show measurable impact.',
+    lead: 'Esbjörn Gerking connects digital strategy with reliable delivery. He brings clarity to priorities, drives decisions and takes AI and data initiatives to measurable results.',
     problemTitle: 'Starting point',
     problem: 'Many parallel initiatives, AI pilots without measurable value, data that does not fit together. What is missing is rarely the next idea, but someone who sets priorities, drives decisions and gets delivery going.',
     servicesTitle: 'Services',
