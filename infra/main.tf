@@ -77,7 +77,7 @@ resource "google_iam_workload_identity_pool_provider" "github" {
   workload_identity_pool_provider_id = "github-oidc"
   display_name                       = "GitHub OIDC"
   attribute_mapping = {
-    "google.subject"        = "assertion.sub"
+    "google.subject"          = "assertion.sub"
     "attribute.repository"    = "assertion.repository"
     "attribute.repository_id" = "assertion.repository_id"
     "attribute.ref"           = "assertion.ref"
