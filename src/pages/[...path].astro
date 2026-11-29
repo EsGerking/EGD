@@ -1,0 +1,84 @@
+---
+import Base from '../layouts/Base.astro';
+import Home from '../components/Home.astro';
+import Service from '../components/Service.astro';
+import Projects from '../components/Projects.astro';
+import Industry from '../components/Industry.astro';
+import About from '../components/About.astro';
+import Insights from '../components/Insights.astro';
+import Contact from '../components/Contact.astro';
+import Legal from '../components/Legal.astro';
+import Privacy from '../components/Privacy.astro';
+import { services, pages, href, home, projects, industry, about, insights, type Lang } from '../data/site';
+
+export function getStaticPaths() {
+  const out: any[] = [];
+  const langs: Lang[] = ['de', 'en'];
+  for (const lang of langs) {
+    const other: Lang = lang === 'de' ? 'en' : 'de';
+    const p = (slug: string) => href(lang, slug);
+    const alt = (slug: string) => href(other, slug);
+    const toParam = (u: string) => (u === '/' ? undefined : u.replace(/^\//, ''));
+    for (const [kind, slugs] of Object.entries(pages)) {
+      const s = (slugs as any)[lang];
+      out.push({ params: { path: toParam(p(s)) }, props: { lang, kind, path: p(s), altPath: alt((slugs as any)[other]) } });
+    }
+    for (const svc of services) {
+      out.push({ params: { path: toParam(p(svc.slug[lang])) }, props: { lang, kind: 'service', key: svc.key, path: p(svc.slug[lang]), altPath: alt(svc.slug[other]) } });
+    }
+  }
+  return out;
+}
+
+const { lang, kind, key, path, altPath } = Astro.props as { lang: Lang; kind: string; key?: string; path: string; altPath: string };
+const svc = services.find((s) => s.key === key);
+
+let title = '';
+let description = '';
+let jsonld: object[] = [];
+let noindex = false;
+const site = 'https://www.egerking.com';
+
+const crumb = (name: string) => ({
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: lang === 'de' ? 'Start' : 'Home', item: site + href(lang, '').replace(/^\/$/, '') },
+    { '@type': 'ListItem', position: 2, name, item: site + path },
+  ],
+});
+
+switch (kind) {
+  case 'home':
+    title = home[lang].title; description = home[lang].description; break;
+  case 'service':
+    title = svc!.title[lang]; description = svc!.description[lang];
+    jsonld = [
+      { '@context': 'https://schema.org', '@type': 'Service', name: svc!.nav[lang], description: svc!.definition[lang], provider: { '@id': `${site}/#business` }, areaServed: ['DE', 'AT', 'CH', 'EU'], url: site + path },
+      { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: svc!.faq[lang].map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+      crumb(svc!.nav[lang]),
+    ];
+    break;
+  case 'projects': title = projects[lang].title; description = projects[lang].description; jsonld = [crumb(title)]; break;
+  case 'industry': title = industry[lang].title; description = industry[lang].description; jsonld = [crumb(title)]; break;
+  case 'about': title = about[lang].title; description = about[lang].description; jsonld = [crumb(title)]; break;
+  case 'insights':
+    title = insights[lang].title; description = insights[lang].description;
+    jsonld = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: services.flatMap((s) => s.faq[lang]).map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }];
+    break;
+  case 'contact': title = lang === 'de' ? 'Kontakt' : 'Contact'; description = lang === 'de' ? 'Kontakt zu Esbjörn Gerking Digital!: ein Gespräch, um zu klären, wo sich bei Strategie, KI und digitalen Projekten am schnellsten Wirkung erzielen lässt.' : 'Contact Esbjörn Gerking Digital!: one conversation to clarify where strategy, AI and digital projects can achieve impact fastest.'; break;
+  case 'legal': title = lang === 'de' ? 'Impressum' : 'Legal notice'; description = title; noindex = true; break;
+  case 'privacy': title = lang === 'de' ? 'Datenschutzerklärung' : 'Privacy policy'; description = title; noindex = true; break;
+}
+---
+<Base lang={lang} title={title} description={description} path={path} altPath={altPath} jsonld={jsonld} noindex={noindex}>
+  {kind === 'home' && <Home lang={lang} />}
+  {kind === 'service' && <Service lang={lang} svc={svc!} />}
+  {kind === 'projects' && <Projects lang={lang} />}
+  {kind === 'industry' && <Industry lang={lang} />}
+  {kind === 'about' && <About lang={lang} />}
+  {kind === 'insights' && <Insights lang={lang} />}
+  {kind === 'contact' && <Contact lang={lang} />}
+  {kind === 'legal' && <Legal lang={lang} />}
+  {kind === 'privacy' && <Privacy lang={lang} />}
+</Base>

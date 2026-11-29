@@ -1,0 +1,5 @@
+project_id         = "YOUR-GCP-PROJECT-ID"
+site_id            = "egerking"
+custom_domains     = [] # later: ["www.egerking.com", "egerking.com"]
+billing_account    = "" # e.g. "XXXXXX-XXXXXX-XXXXXX" to enable the cost budget
+monthly_budget_eur = 10

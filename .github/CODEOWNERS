@@ -1,0 +1,7 @@
+# Kernbausteine: Review durch Code Owner Pflicht (Risikoklasse hoch)
+*                 @EsGerking
+/infra/           @EsGerking
+/.github/         @EsGerking
+/firebase.json    @EsGerking
+/CLAUDE.md        @EsGerking
+/.claude/         @EsGerking

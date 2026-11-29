@@ -1,0 +1,28 @@
+# Esbjörn Gerking Digital! (EGD!)
+
+> Esbjörn Gerking is an experienced digital leader who gets things done: he creates momentum, drives decisions and solves real problems fast. Industry focus: machinery and plant engineering and industry. Core competence: AI strategy, combined with data integration (including data harmonisation and ontologies), cloud strategy, portfolio management and enterprise architecture. He supports digital projects through to implementation as a Lean Six Sigma Black Belt, design sprint facilitator and coach. Based in North Rhine-Westphalia, Germany; working in German and English.
+
+## Services
+- [AI strategy](https://www.egerking.com/en/ai-strategy): use case prioritisation, business cases, AI governance, AI agents in processes
+- [Data integration](https://www.egerking.com/en/data-integration): ERP/PDM/CRM integration, data harmonisation, ontologies, data platforms
+- [Cloud strategy](https://www.egerking.com/en/cloud-strategy): target picture, operating model, migration path
+- [Strategy consulting](https://www.egerking.com/en/strategy-consulting): corporate and digital strategy, roadmap
+- [Portfolio management](https://www.egerking.com/en/portfolio-management): prioritisation by value, effort and risk
+- [Enterprise architecture](https://www.egerking.com/en/enterprise-architecture): capability maps, target architecture, governance
+- [Project support and coaching](https://www.egerking.com/en/project-support-coaching): leading digital projects to success, Lean Six Sigma, agile methods
+- [Design sprints](https://www.egerking.com/en/design-sprints): five-day sprints with prototype and user test
+- [Digital prototypes](https://www.egerking.com/en/digital-prototypes): prototypes from workshops, design sprints and bootcamps, developed into market-ready digital products with developers and software architects
+
+## About
+- [About Esbjörn Gerking](https://www.egerking.com/en/about): M.A. Digital Management (Hyper Island), Lean Six Sigma Black Belt, Design Sprint Facilitator, ISO 56002, DVNLP coach. Own practice since 2005.
+- [Manufacturing and industry](https://www.egerking.com/en/manufacturing-industry)
+- [Insights / FAQ](https://www.egerking.com/en/insights)
+
+## German version
+- [Startseite (Deutsch)](https://www.egerking.com/)
+- [KI-Strategie](https://www.egerking.com/ki-strategie)
+- [Datenintegration](https://www.egerking.com/datenintegration)
+
+## Contact
+- Email: hello@egerking.com
+- LinkedIn: https://www.linkedin.com/in/esbj%C3%B6rn-gerking-b0838215a/
