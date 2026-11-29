@@ -247,8 +247,8 @@ export const services: ServicePage[] = [
       en: ['Clear fields of action with goals', 'Multi-year roadmap', 'Basis for investment decisions'],
     },
     faq: {
-      de: [{ q: 'Was ist der Unterschied zwischen Unternehmens- und Digitalstrategie?', a: 'Die Unternehmensstrategie legt Ziele und Märkte fest. Die Digitalstrategie beschreibt, wie digitale Lösungen, Daten und Technologie diese Ziele unterstützen.' }, { q: 'Was ist ein Strategie-Check?', a: 'Eine Standortbestimmung in 2 Tagen: Ausgangslage, Portfolio-Sicht und die drei wichtigsten Handlungsfelder. Er ist ein schneller Einstieg, bevor größere Vorhaben beginnen.' }],
-      en: [{ q: 'What is the difference between corporate and digital strategy?', a: 'Corporate strategy defines goals and markets. Digital strategy describes how digital solutions, data and technology support these goals.' }, { q: 'What is a strategy check?', a: 'An assessment in 2 days: starting point, portfolio view and the three most important fields of action. It is a fast way in before larger initiatives start.' }],
+      de: [{ q: 'Was ist der Unterschied zwischen Unternehmens- und Digitalstrategie?', a: 'Die Unternehmensstrategie legt Ziele und Märkte fest. Die Digitalstrategie beschreibt, wie digitale Lösungen, Daten und Technologie diese Ziele unterstützen.' }, { q: 'Was ist eine Standortbestimmung?', a: 'Eine Analyse in 2 Tagen: Ausgangslage, Portfolio-Sicht und die drei wichtigsten Handlungsfelder. Er ist ein schneller Einstieg, bevor größere Vorhaben beginnen.' }],
+      en: [{ q: 'What is the difference between corporate and digital strategy?', a: 'Corporate strategy defines goals and markets. Digital strategy describes how digital solutions, data and technology support these goals.' }, { q: 'What is an assessment?', a: 'An analysis in 2 days: starting point, portfolio view and the three most important fields of action. It is a fast way in before larger initiatives start.' }],
     },
   },
   {
@@ -602,12 +602,12 @@ export const serviceFacts: Record<string, Record<Lang, Facts>> = {
     en: { audience: 'CIO, IT management, executive management', duration: '5 to 10 working days to target picture and migration path', format: 'Inventory, workshops, assessment of value, cost and risk', outcome: 'Cloud strategy, target picture and migration path' },
   },
   strategy: {
-    de: { audience: 'Geschäftsführung, Vorstand, Strategieverantwortliche', duration: 'Strategie-Check in 2 Tagen, Strategieentwicklung je nach Umfang', format: 'Workshops mit dem Management, Standortbestimmung', outcome: 'Klare Ziele, die drei wichtigsten Handlungsfelder und ein Umsetzungsplan' },
-    en: { audience: 'Executive management, board, strategy owners', duration: 'Strategy check in 2 days, strategy development depending on scope', format: 'Workshops with management, assessment of the current position', outcome: 'Clear goals, the three most important fields of action and an implementation plan' },
+    de: { audience: 'Geschäftsführung, Vorstand, Strategieverantwortliche', duration: 'Standortbestimmung in 2 Tagen, Strategieentwicklung je nach Umfang', format: 'Workshops mit dem Management, Standortbestimmung', outcome: 'Klare Ziele, die drei wichtigsten Handlungsfelder und ein Umsetzungsplan' },
+    en: { audience: 'Executive management, board, strategy owners', duration: 'Assessment in 2 days, strategy development depending on scope', format: 'Workshops with management, assessment of the current position', outcome: 'Clear goals, the three most important fields of action and an implementation plan' },
   },
   portfolio: {
-    de: { audience: 'Geschäftsführung, PMO, CIO', duration: 'Erste Portfolio-Sicht im Strategie-Check (2 Tage), Aufbau danach schrittweise', format: 'Bestandsaufnahme der Vorhaben, Bewertungsworkshops, Steuerungsrunden', outcome: 'Priorisiertes Portfolio mit klaren Entscheidungen und gezielter Budgetzuordnung' },
-    en: { audience: 'Executive management, PMO, CIO', duration: 'First portfolio view in the strategy check (2 days), then built up step by step', format: 'Inventory of initiatives, evaluation workshops, steering meetings', outcome: 'Prioritised portfolio with clear decisions and targeted budget allocation' },
+    de: { audience: 'Geschäftsführung, PMO, CIO', duration: 'Erste Portfolio-Sicht in der Standortbestimmung (2 Tage), Aufbau danach schrittweise', format: 'Bestandsaufnahme der Vorhaben, Bewertungsworkshops, Steuerungsrunden', outcome: 'Priorisiertes Portfolio mit klaren Entscheidungen und gezielter Budgetzuordnung' },
+    en: { audience: 'Executive management, PMO, CIO', duration: 'First portfolio view in the assessment (2 days), then built up step by step', format: 'Inventory of initiatives, evaluation workshops, steering meetings', outcome: 'Prioritised portfolio with clear decisions and targeted budget allocation' },
   },
   ea: {
     de: { audience: 'CIO, IT-Leitung, Architekturverantwortliche', duration: 'Start mit einer Capability Map, Ausbau schrittweise je nach Umfang', format: 'Workshops, Analyse der Systemlandschaft, Aufbau eines Architekturgremiums', outcome: 'Capability Map, Zielarchitektur und klare Architekturentscheidungen' },
@@ -635,8 +635,8 @@ export const homeExtra = {
     faq: [
       { q: 'Wofür steht Esbjörn Gerking Digital!?', a: 'Für Digital Leadership mit Umsetzung in fünf Bereichen: Strategie, Transformation, Digital Performance, Innovation und Umsetzung. Dazu gehören KI-, Daten- und Cloud-Strategie, Portfoliomanagement, Enterprise Architecture, Design Sprints und die Begleitung digitaler Projekte bis zur laufenden Lösung. Seit 2005.' },
       { q: 'Für welche Unternehmen arbeitet Esbjörn Gerking?', a: 'Für mittelständische und große Unternehmen, die Strategie und digitale Lösungen zusammenbringen wollen, im DACH-Raum und international. Branchenschwerpunkt sind Maschinenbau und Industrie.' },
-      { q: 'Wie schnell gibt es erste Ergebnisse?', a: 'Ein Strategie-Check dauert 2 Tage, eine KI-, Daten- oder Cloud-Strategie 5 bis 10 Arbeitstage und ein Design Sprint 5 Tage. Danach liegen Entscheidungen und ein Umsetzungsplan vor.' },
-      { q: 'Wie läuft die Zusammenarbeit ab?', a: 'In fünf Schritten: Erstgespräch, Strategie-Check in 2 Tagen, Strategie oder Design Sprint in 5 bis 10 Tagen, Umsetzung und Verankerung. Kunden arbeiten direkt mit Esbjörn Gerking, bei Bedarf ergänzt um Entwickler und Softwarearchitekten.' },
+      { q: 'Wie schnell gibt es erste Ergebnisse?', a: 'Eine Standortbestimmung dauert 2 Tage, eine KI-, Daten- oder Cloud-Strategie 5 bis 10 Arbeitstage und ein Design Sprint 5 Tage. Danach liegen Entscheidungen und ein Umsetzungsplan vor.' },
+      { q: 'Wie läuft die Zusammenarbeit ab?', a: 'In fünf Schritten: Erstgespräch, Standortbestimmung in 2 Tagen, Konzept und Prototyp in 5 bis 10 Tagen, Umsetzung und Verankerung. Kunden arbeiten direkt mit Esbjörn Gerking, bei Bedarf ergänzt um Entwickler und Softwarearchitekten.' },
       { q: 'Wie beginnt eine Zusammenarbeit?', a: 'Mit einem unverbindlichen Gespräch, angefragt per E-Mail oder über LinkedIn. Darin wird geklärt, wo sich am schnellsten Wirkung erzielen lässt.' },
     ],
   },
@@ -646,8 +646,8 @@ export const homeExtra = {
     faq: [
       { q: 'What does Esbjörn Gerking Digital! stand for?', a: 'Digital leadership with delivery in five areas: strategy, transformation, digital performance, innovation and delivery. This includes AI, data and cloud strategy, portfolio management, enterprise architecture, design sprints and support for digital projects through to a running solution. Since 2005.' },
       { q: 'Which companies does Esbjörn Gerking work for?', a: 'Mid-sized and large companies that want to bring strategy and digital solutions together, in the DACH region and internationally. The industry focus is manufacturing and industry.' },
-      { q: 'How quickly are first results available?', a: 'A strategy check takes 2 days, an AI, data or cloud strategy 5 to 10 working days and a design sprint 5 days. Decisions and an implementation plan are then in place.' },
-      { q: 'How does the collaboration work?', a: 'In five steps: initial conversation, 2-day strategy check, strategy or design sprint in 5 to 10 days, delivery and embedding. Clients work directly with Esbjörn Gerking, supplemented by developers and software architects where needed.' },
+      { q: 'How quickly are first results available?', a: 'An assessment takes 2 days, an AI, data or cloud strategy 5 to 10 working days and a design sprint 5 days. Decisions and an implementation plan are then in place.' },
+      { q: 'How does the collaboration work?', a: 'In five steps: initial conversation, 2-day assessment, concept and prototype in 5 to 10 days, delivery and embedding. Clients work directly with Esbjörn Gerking, supplemented by developers and software architects where needed.' },
       { q: 'How does a collaboration start?', a: 'With an initial conversation, requested by email or via LinkedIn, which clarifies where impact can be achieved fastest.' },
     ],
   },
@@ -669,7 +669,7 @@ export const industryExtra = {
     faq: [
       { q: 'Wo bringt KI im Maschinenbau den schnellsten Nutzen?', a: 'Häufig dort, wo viel Wissen in Dokumenten und Systemen steckt: bei Angebotserstellung, Variantenkonfiguration, technischer Dokumentation und Serviceeinsätzen. Voraussetzung sind verlässlich integrierte Daten aus ERP, PDM und CRM.' },
       { q: 'Warum ist Datenintegration in der Industrie so wichtig?', a: 'Weil Konstruktion, Vertrieb, Fertigung und Service oft mit unterschiedlichen Daten arbeiten. Erst ein gemeinsames Datenmodell macht Prozesse durchgängig und KI-Anwendungen zuverlässig.' },
-      { q: 'Wie startet ein Industrieunternehmen am besten?', a: 'Mit einem Strategie-Check in 2 Tagen oder einer KI-, Daten- oder Cloud-Strategie in 5 bis 10 Arbeitstagen. Danach liegen Prioritäten und ein Umsetzungsplan vor.' },
+      { q: 'Wie startet ein Industrieunternehmen am besten?', a: 'Mit einer Standortbestimmung in 2 Tagen oder einer KI-, Daten- oder Cloud-Strategie in 5 bis 10 Arbeitstagen. Danach liegen Prioritäten und ein Umsetzungsplan vor.' },
     ],
   },
   en: {
@@ -686,7 +686,7 @@ export const industryExtra = {
     faq: [
       { q: 'Where does AI deliver value fastest in manufacturing?', a: 'Often where a lot of knowledge sits in documents and systems: quotation, variant configuration, technical documentation and field service. This requires reliably integrated data from ERP, PDM and CRM.' },
       { q: 'Why is data integration so important in industry?', a: 'Because engineering, sales, production and service often work with different data. Only a shared data model makes processes consistent and AI applications reliable.' },
-      { q: 'What is the best way for an industrial company to start?', a: 'With a strategy check in 2 days or an AI, data or cloud strategy in 5 to 10 working days. Priorities and an implementation plan are then in place.' },
+      { q: 'What is the best way for an industrial company to start?', a: 'With an assessment in 2 days or an AI, data or cloud strategy in 5 to 10 working days. Priorities and an implementation plan are then in place.' },
     ],
   },
 };
