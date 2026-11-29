@@ -76,6 +76,8 @@ resource "google_iam_workload_identity_pool_provider" "github" {
   workload_identity_pool_id          = google_iam_workload_identity_pool.github.workload_identity_pool_id
   workload_identity_pool_provider_id = "github-oidc"
   display_name                       = "GitHub OIDC"
+  # attribute.workflow names the workflow on main that asks for credentials, so
+  # the deploy job and the infra job can each impersonate only their own account.
   attribute_mapping = {
     "google.subject"          = "assertion.sub"
     "attribute.repository"    = "assertion.repository"
@@ -83,6 +85,7 @@ resource "google_iam_workload_identity_pool_provider" "github" {
     "attribute.ref"           = "assertion.ref"
     "attribute.event_name"    = "assertion.event_name"
     "attribute.environment"   = "assertion.environment"
+    "attribute.workflow"      = "assertion.job_workflow_ref.endsWith('/.github/workflows/deploy.yml@refs/heads/main') ? 'deploy' : (assertion.job_workflow_ref.endsWith('/.github/workflows/infra.yml@refs/heads/main') ? 'infra' : 'other')"
   }
   # Only push jobs on main of this repository that run in the GitHub environment
   # "production" (human approval, see deploy.yml) may obtain deploy credentials;
@@ -98,7 +101,7 @@ resource "google_iam_workload_identity_pool_provider" "github" {
 resource "google_service_account_iam_member" "github_impersonation" {
   service_account_id = google_service_account.deployer.name
   role               = "roles/iam.workloadIdentityUser"
-  member             = "principalSet://iam.googleapis.com/${google_iam_workload_identity_pool.github.name}/attribute.repository_id/${var.github_repository_id}"
+  member             = "principalSet://iam.googleapis.com/${google_iam_workload_identity_pool.github.name}/attribute.workflow/deploy"
 }
 
 data "google_project" "this" {

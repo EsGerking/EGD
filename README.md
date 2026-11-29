@@ -24,26 +24,25 @@ Alle Texte liegen in `src/data/site.ts` (Deutsch und Englisch nebeneinander). Se
 | `infra/` | OpenTofu: Firebase-Projekt, Hosting-Site, Custom Domains, keyless Deploy aus GitHub |
 | `.github/workflows/` | Build und Prüfung bei jedem PR, Live-Deploy bei Merge auf `main` (nur `main` darf deployen) |
 
-## Einmalige Einrichtung von Google Cloud (OpenTofu)
+## Infrastruktur (OpenTofu über die Pipeline)
 
-Voraussetzung: bestehendes Google-Cloud-Projekt mit Abrechnung, lokal `gcloud` und `tofu` installiert.
+Änderungen an `infra/` laufen nur über Pull Requests (ADR 0003):
 
-```bash
-gcloud auth login
-gcloud auth application-default login
-cd infra
-./bootstrap.sh <gcp-project-id>
-```
+1. Pull Request: `infra.yml` führt `tofu plan` mit einem nur lesenden Konto aus; der Plan steht in der Zusammenfassung des Laufs.
+2. Merge auf `main`: `infra.yml` wartet auf die Freigabe der Umgebung `production` (Review deployments → Approve) und führt dann `tofu apply` aus.
 
-Das Skript legt einen State-Bucket an und führt `tofu apply` aus. Danach die Ausgaben als GitHub-Repository-Variablen setzen (Settings → Secrets and variables → Actions → Variables):
+GitHub-Repository-Variablen (Settings → Secrets and variables → Actions → Variables):
 
 | Variable | Wert |
 | --- | --- |
 | `GCP_PROJECT_ID` | die Projekt-ID |
 | `GCP_WIF_PROVIDER` | Ausgabe `workload_identity_provider` |
 | `GCP_DEPLOY_SA` | Ausgabe `deployer_service_account` |
+| `GCP_BILLING_ACCOUNT` | ID des Billing-Kontos (nur als Variable, nicht im Repository) |
 
-Ab dann deployt GitHub Actions ohne gespeicherte Schlüssel. Falls die Site-ID `egerking` bei Firebase schon vergeben ist, in `infra/terraform.tfvars` und `firebase.json` eine andere wählen.
+Nicht geheime Einstellungen (Site-ID, Domains) stehen in `infra/production.auto.tfvars`.
+
+Ersteinrichtung (einmalig, durch einen Menschen mit Projektrechten): State-Bucket und erste Ressourcen per `infra/bootstrap.sh <gcp-project-id>`. Danach die lokale Anmeldung widerrufen (`gcloud auth revoke --all`, `gcloud auth application-default revoke`); ab dann nur noch die Pipeline.
 
 ## Regeln für Änderungen
 
@@ -58,6 +57,6 @@ Einmalig in GitHub einzurichten (nur durch den Inhaber, nicht durch einen Agente
 ## Domain-Umzug (Strato)
 
 1. Vorschau auf `https://<site_id>.web.app` prüfen.
-2. In `infra/terraform.tfvars` `custom_domains = ["www.egerking.com", "egerking.com"]` setzen, `tofu apply`.
+2. Domains stehen in `infra/production.auto.tfvars` und sind angelegt (Pipeline bzw. Ersteinrichtung).
 3. Die Ausgabe `dns_records` bei Strato eintragen (A/TXT bzw. CNAME). Firebase stellt danach automatisch ein SSL-Zertifikat aus.
 4. Erst wenn die Seite unter egerking.com läuft, das Wix-Abo kündigen.
