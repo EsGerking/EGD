@@ -446,7 +446,7 @@ export const home = {
     credText: 'Über 20 Jahre in Strategie, Digitalisierung und Umsetzung: in Führungsrollen, in Industrieunternehmen und in der ERP-Beratung.',
     projectsTitle: 'Aktuelle Projekte',
     aboutTitle: 'Über Esbjörn Gerking',
-    aboutText: 'Erfahrener Digital Leader. Verbindet Strategie, Technologie und Umsetzung und bringt Vorhaben schnell zu messbaren Ergebnissen, mit Branchenschwerpunkt Maschinenbau und Industrie. Lean Six Sigma Black Belt, M.A. Digital Management (Hyper Island).',
+    aboutText: 'Erfahrener Digital Leader. Verbindet Strategie, Technologie und Umsetzung und bringt Vorhaben schnell zu messbaren Ergebnissen, mit Branchenschwerpunkt Maschinenbau und Industrie. M.A. Digital Management der Hyper Island, Lean Six Sigma Black Belt.',
   },
   en: {
     title: 'Digital leadership, AI and delivery',
@@ -471,7 +471,7 @@ export const home = {
     credText: 'More than 20 years in strategy, digitalisation and delivery: in leadership roles, in industrial companies and in ERP consulting.',
     projectsTitle: 'Current projects',
     aboutTitle: 'About Esbjörn Gerking',
-    aboutText: 'Experienced digital leader. Connects strategy, technology and delivery and brings initiatives to measurable results fast, with an industry focus on manufacturing and industry. Lean Six Sigma Black Belt, M.A. Digital Management (Hyper Island).',
+    aboutText: 'Experienced digital leader. Connects strategy, technology and delivery and brings initiatives to measurable results fast, with an industry focus on manufacturing and industry. M.A. in Digital Management from Hyper Island, Lean Six Sigma Black Belt.',
   },
 };
 
