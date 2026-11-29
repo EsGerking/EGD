@@ -13,7 +13,7 @@ Bisher lief `tofu apply` lokal auf dem Rechner des Inhabers. Der Inhaber möchte
 - Workflow `.github/workflows/infra.yml`:
   - Pull Request mit Änderungen an `infra/`: `tofu plan` mit dem nur lesenden Dienstkonto `github-infra-plan` über den eigenen Provider `github-oidc-plan`. Der Plan steht in der Zusammenfassung des Laufs und ist Teil des Reviews.
   - Push auf `main`: `tofu apply` mit dem Dienstkonto `github-infra`, nur in der Umgebung `production`, also erst nach Klick-Freigabe durch den Inhaber.
-- Vertrauen über unveränderliche IDs (`repository_id`, `repository_owner_id`) und den Workflow-Pfad (`job_workflow_ref`): Das Deploy-Konto ist nur für `deploy.yml`, das Infra-Konto nur für `infra.yml` auf `main` nutzbar.
+- Vertrauen über unveränderliche IDs (`repository_id`, `repository_owner_id`) und den Workflow-Pfad (`workflow_ref`): Das Deploy-Konto ist nur für `deploy.yml`, das Infra-Konto nur für `infra.yml` auf `main` nutzbar.
 - Nicht geheime Einstellungen in `infra/production.auto.tfvars`; Projekt-ID und Billing-Konto als GitHub-Repository-Variablen (`GCP_PROJECT_ID`, `GCP_BILLING_ACCOUNT`), nicht im öffentlichen Repository. Fehlt `GCP_BILLING_ACCOUNT`, bricht der Lauf ab, damit das Budget nicht entfernt wird.
 - Einmaliger Bootstrap: Die neuen Konten und Rechte muss einmal ein Mensch mit eigenen Rechten anlegen. Danach wird die lokale Google-Anmeldung widerrufen.
 

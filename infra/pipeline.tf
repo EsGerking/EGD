@@ -96,7 +96,7 @@ resource "google_iam_workload_identity_pool_provider" "github_plan" {
     "attribute.repository_id" = "assertion.repository_id"
     "attribute.job"           = "'plan'"
   }
-  attribute_condition = "assertion.repository_id == '${var.github_repository_id}' && assertion.repository_owner_id == '${var.github_repository_owner_id}' && assertion.event_name == 'pull_request'"
+  attribute_condition = "assertion.repository_id == '${var.github_repository_id}' && assertion.repository_owner_id == '${var.github_repository_owner_id}' && assertion.event_name == 'pull_request' && assertion.base_ref == 'main'"
   oidc {
     issuer_uri = "https://token.actions.githubusercontent.com"
   }

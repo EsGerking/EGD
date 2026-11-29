@@ -85,7 +85,7 @@ resource "google_iam_workload_identity_pool_provider" "github" {
     "attribute.ref"           = "assertion.ref"
     "attribute.event_name"    = "assertion.event_name"
     "attribute.environment"   = "assertion.environment"
-    "attribute.workflow"      = "assertion.job_workflow_ref.endsWith('/.github/workflows/deploy.yml@refs/heads/main') ? 'deploy' : (assertion.job_workflow_ref.endsWith('/.github/workflows/infra.yml@refs/heads/main') ? 'infra' : 'other')"
+    "attribute.workflow"      = "assertion.workflow_ref.endsWith('/.github/workflows/deploy.yml@refs/heads/main') ? 'deploy' : (assertion.workflow_ref.endsWith('/.github/workflows/infra.yml@refs/heads/main') ? 'infra' : 'other')"
   }
   # Only push jobs on main of this repository that run in the GitHub environment
   # "production" (human approval, see deploy.yml) may obtain deploy credentials;
