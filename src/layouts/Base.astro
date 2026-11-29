@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { ui, person, services, pages, href, type Lang } from '../data/site';
+import { areas, processPage } from '../data/areas';
 
 interface Props {
   lang: Lang;
@@ -101,14 +102,19 @@ const orgLd = {
   ],
 };
 const allLd = [orgLd, ...jsonld];
-const navServices = services.map((s) => ({ label: s.nav[lang], url: href(lang, s.slug[lang]) }));
-const navIndustries = [
-  { label: lang === 'de' ? 'Maschinenbau & Industrie' : 'Manufacturing & Industry', url: href(lang, pages.industry[lang]) },
-];
-const nav = [
+const svcBy = (k: string) => services.find((s) => s.key === k)!;
+const navAreas = areas.map((a) => ({
+  label: a.nav[lang],
+  url: href(lang, a.slug[lang]),
+  claim: a.claim[lang],
+  items: a.services.map((k) => ({ label: svcBy(k).nav[lang], url: href(lang, svcBy(k).slug[lang]) })),
+}));
+const navTop = [
+  { label: processPage[lang].nav, url: href(lang, processPage.slug[lang]) },
   { label: lang === 'de' ? 'Projekte' : 'Projects', url: href(lang, pages.projects[lang]) },
-  { label: lang === 'de' ? 'Über' : 'About', url: href(lang, pages.about[lang]) },
+  { label: lang === 'de' ? 'Branchen' : 'Industries', url: href(lang, pages.industry[lang]) },
   { label: 'Insights', url: href(lang, pages.insights[lang]) },
+  { label: lang === 'de' ? 'Über' : 'About', url: href(lang, pages.about[lang]) },
 ];
 const isActive = (u: string) => path === u;
 ---
@@ -141,6 +147,14 @@ const isActive = (u: string) => path === u;
   <body>
     <a class="skip" href="#main">{t.skip}</a>
     <header class="site-header">
+      <div class="topbar">
+        <div class="wrap topbar-inner">
+          <ul class="nav-top">
+            {navTop.map((n) => <li><a href={n.url} aria-current={isActive(n.url) ? 'page' : undefined}>{n.label}</a></li>)}
+          </ul>
+          <a class="lang" href={altPath} hreflang={other} lang={other}>{t.otherLang}</a>
+        </div>
+      </div>
       <div class="wrap header-inner">
         <a class="brand" href={href(lang, '')} aria-label={person.brand}>
           <span class="brand-mark">EGD!</span>
@@ -150,28 +164,22 @@ const isActive = (u: string) => path === u;
         <label for="nav-toggle" class="nav-burger">{t.menu}</label>
         <div class="menu">
           <nav aria-label={t.menu}>
-            <div class="nav-group">
-              <span class="nav-label">{t.services}</span>
-              <ul>
-                {navServices.map((n) => <li><a href={n.url} aria-current={isActive(n.url) ? 'page' : undefined}>{n.label}</a></li>)}
-              </ul>
-            </div>
-            <ul class="nav-main">
-              {nav.slice(0, 1).map((n) => <li><a href={n.url} aria-current={isActive(n.url) ? 'page' : undefined}>{n.label}</a></li>)}
+            <ul class="nav-areas">
+              {navAreas.map((n) => (
+                <li class="nav-group">
+                  <a class="nav-area" href={n.url} aria-current={isActive(n.url) ? 'page' : undefined}>{n.label}</a>
+                  <div class="mega">
+                    <p class="mega-claim">{n.claim}</p>
+                    <ul>{n.items.map((i) => <li><a href={i.url} aria-current={isActive(i.url) ? 'page' : undefined}>{i.label}</a></li>)}</ul>
+                  </div>
+                </li>
+              ))}
             </ul>
-            <div class="nav-group">
-              <span class="nav-label">{lang === 'de' ? 'Branchen' : 'Industries'}</span>
-              <ul>
-                {navIndustries.map((n) => <li><a href={n.url} aria-current={isActive(n.url) ? 'page' : undefined}>{n.label}</a></li>)}
-              </ul>
-            </div>
-            <ul class="nav-main">
-              {nav.slice(1).map((n) => <li><a href={n.url} aria-current={isActive(n.url) ? 'page' : undefined}>{n.label}</a></li>)}
+            <ul class="nav-top nav-top-mobile">
+              {navTop.map((n) => <li><a href={n.url}>{n.label}</a></li>)}
+              <li><a href={altPath} hreflang={other} lang={other}>{t.otherLang}</a></li>
             </ul>
-            <div class="nav-actions">
-              <a class="lang" href={altPath} hreflang={other} lang={other}>{t.otherLang}</a>
-              <a class="btn btn-small" href={href(lang, pages.contact[lang])}>{t.cta}</a>
-            </div>
+            <a class="btn btn-small" href={href(lang, pages.contact[lang])}>{t.cta}</a>
           </nav>
         </div>
       </div>
@@ -187,7 +195,11 @@ const isActive = (u: string) => path === u;
         </div>
         <div>
           <p class="footer-head">{t.services}</p>
-          <ul>{navServices.map((n) => <li><a href={n.url}>{n.label}</a></li>)}</ul>
+          <ul>{navAreas.map((n) => <li><a href={n.url}>{n.label}</a></li>)}</ul>
+        </div>
+        <div>
+          <p class="footer-head">EGD!</p>
+          <ul>{navTop.map((n) => <li><a href={n.url}>{n.label}</a></li>)}</ul>
         </div>
         <div>
           <p class="footer-head">{t.contactTitle}</p>

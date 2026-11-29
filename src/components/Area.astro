@@ -1,0 +1,73 @@
+---
+import CtaBand from './CtaBand.astro';
+import Photo from './Photo.astro';
+import ProcessGraphic from './ProcessGraphic.astro';
+import { areas, areaLabels, processPage, type Area } from '../data/areas';
+import { services, serviceFacts, factLabels, href, ui, type Lang } from '../data/site';
+const { lang, area } = Astro.props as { lang: Lang; area: Area };
+const t = ui[lang];
+const al = areaLabels[lang];
+const fl = factLabels[lang];
+const svcs = area.services.map((k) => services.find((s) => s.key === k)!);
+const others = areas.filter((a) => a.key !== area.key);
+---
+<section class="page-head has-media">
+  <div class="wrap head-grid">
+    <div>
+      <p class="breadcrumb"><a href={href(lang, '')}>{lang === 'de' ? 'Start' : 'Home'}</a> / {area.nav[lang]}</p>
+      <p class="eyebrow">{area.nav[lang]}</p>
+      <h1>{area.title[lang]}</h1>
+      <p class="claim">{area.claim[lang]}</p>
+    </div>
+    <Photo name={area.image} lang={lang} eager class="head-photo" />
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <p class="definition">{area.intro[lang]}</p>
+    <h2 style="margin-top:48px">{al.topics}</h2>
+    <div class="grid grid-2 topics" style="margin-top:20px">
+      {area.topics[lang].map((x) => <div class="topic"><h3>{x.t}</h3><p>{x.d}</p></div>)}
+    </div>
+  </div>
+</section>
+<section class="section alt">
+  <div class="wrap">
+    <h2>{al.services}</h2>
+    <div class="table-scroll">
+      <table class="overview">
+        <thead><tr><th scope="col">{fl.service}</th><th scope="col">{fl.audience}</th><th scope="col">{fl.duration}</th><th scope="col">{fl.outcome}</th></tr></thead>
+        <tbody>
+          {svcs.map((s) => (
+            <tr>
+              <th scope="row"><a href={href(lang, s.slug[lang])}>{s.nav[lang]}</a></th>
+              <td data-label={fl.audience}>{serviceFacts[s.key][lang].audience}</td>
+              <td data-label={fl.duration}>{serviceFacts[s.key][lang].duration}</td>
+              <td data-label={fl.outcome}>{serviceFacts[s.key][lang].outcome}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <h2>{processPage[lang].nav}</h2>
+    <ProcessGraphic lang={lang} caption={false} />
+    <p><a class="arrow-link" href={href(lang, processPage.slug[lang])}>{processPage[lang].h1} →</a></p>
+  </div>
+</section>
+<section class="section alt">
+  <div class="wrap faq prose">
+    <h2>{t.faq}</h2>
+    {area.faq[lang].map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <h2 style="font-size:1.3rem">{al.all}</h2>
+    <div class="tags">{others.map((o) => <a class="tag" style="text-decoration:none;font-size:0.9rem;padding:6px 12px" href={href(lang, o.slug[lang])}>{o.nav[lang]}</a>)}</div>
+  </div>
+</section>
+<CtaBand lang={lang} />

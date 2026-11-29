@@ -8,6 +8,7 @@ export interface Img {
   alt: Record<Lang, string>;
   source: 'own' | 'unsplash';
   url?: string; // original file on the Unsplash CDN
+  credit?: string; // photographer (Unsplash)
 }
 
 const unsplash = (id: string) => `https://images.unsplash.com/photo-${id}`;
@@ -26,6 +27,18 @@ export const images: Record<string, Img> = {
   sprints: { file: 'sprints', source: 'own', alt: { de: 'Design Sprint: zwei Teilnehmer an der Ideenwand', en: 'Design sprint: two participants at the idea wall' } },
   prototypes: { file: 'prototypes', source: 'own', alt: { de: 'Skizzen und Entwürfe für einen Prototyp auf dem Tisch', en: 'Sketches and drafts for a prototype on a table' } },
   portrait: { file: 'portrait', source: 'own', alt: { de: 'Esbjörn Gerking', en: 'Esbjörn Gerking' } },
+  // Aerial photos for area pages and photo bands (Unsplash, photographers in the legal notice).
+  road: { file: 'a-road', source: 'unsplash', url: unsplash('1758475006789-c599edb58e72'), credit: 'Stan Versluis', alt: { de: 'Kurvige Straße durch einen Wald von oben', en: 'Winding road through a forest from above' } },
+  areaStrategy: { file: 'a-strategy', source: 'unsplash', url: unsplash('1508916319692-80a99da75692'), credit: 'Deva Darshan', alt: { de: 'Autobahnkreuz von oben', en: 'Motorway interchange from above' } },
+  areaTransformation: { file: 'a-transformation', source: 'unsplash', url: unsplash('1508233620467-f79f1e317a05'), credit: 'Jack Anstey', alt: { de: 'Serpentinenstraße in einer Berglandschaft von oben', en: 'Switchback road in a mountain landscape from above' } },
+  areaPerformance: { file: 'a-performance', source: 'unsplash', url: unsplash('1724364552281-dbed323c4633'), credit: 'Logan Voss', alt: { de: 'Containerhafen mit Schiffen aus der Luft', en: 'Container port with ships from the air' } },
+  areaInnovation: { file: 'a-innovation', source: 'unsplash', url: unsplash('1562519990-50eb51e282b2'), credit: 'Thomas Réaubourg', alt: { de: 'Windräder in einer grünen Landschaft', en: 'Wind turbines in a green landscape' } },
+  areaDelivery: { file: 'a-delivery', source: 'unsplash', url: unsplash('1512187849-463fdb898f21'), credit: 'David Martin', alt: { de: 'Schrägseilbrücke über einen Fluss', en: 'Cable-stayed bridge over a river' } },
+  process: { file: 'a-process', source: 'unsplash', url: unsplash('1515674744565-0d7112cd179a'), credit: 'CHUTTERSNAP', alt: { de: 'Brücke über das Meer von oben', en: 'Bridge across the sea from above' } },
+  factory: { file: 'a-industry', source: 'unsplash', url: unsplash('1561471828-96e54774b225'), credit: 'Ümit Yıldırım', alt: { de: 'Industrieanlage von oben', en: 'Industrial plant from above' } },
+  forest: { file: 'a-forest', source: 'unsplash', url: unsplash('1534196355937-f3d8b0cae922'), credit: 'Peter Fogden', alt: { de: 'Straße zwischen Wald und Wasser von oben', en: 'Road between forest and water from above' } },
+  mountain: { file: 'a-mountain', source: 'unsplash', url: unsplash('1603799388146-6969ea39b839'), credit: 'Luke Stackpoole', alt: { de: 'Straße durch einen Nadelwald von oben', en: 'Road through a conifer forest from above' } },
+  fields: { file: 'a-fields', source: 'unsplash', url: unsplash('1619719826894-89d6c4fd5739'), credit: 'Red Zeppelin', alt: { de: 'Traktor zwischen Feldern von oben', en: 'Tractor between fields from above' } },
 };
 
 export const serviceImage: Record<string, string> = {
