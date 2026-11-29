@@ -173,18 +173,20 @@ export const areas: Area[] = [
     nav: { de: 'Umsetzung', en: 'Delivery' },
     claim: { de: 'Wenn es darauf ankommt, dass geliefert wird.', en: 'When delivery is what counts.' },
     title: { de: 'Umsetzung: Projektführung, Coaching und Begleitung digitaler Projekte', en: 'Delivery: project leadership, coaching and support for digital projects' },
-    description: { de: 'Digitale Projekte zum Erfolg führen: Projektführung, Sparring für Führungskräfte, Coaching von Teams und Lean Six Sigma, bis die Lösung im Betrieb läuft.', en: 'Leading digital projects to success: project leadership, sparring for leaders, team coaching and Lean Six Sigma until the solution runs in operation.' },
-    intro: { de: 'Umsetzung entscheidet über den Wert jeder Strategie. Die Begleitung reicht von der Projektführung über Sparring für Führungskräfte bis zum Coaching von Teams, mit dem Ziel, dass erste Ergebnisse früh sichtbar werden und die Lösung im Betrieb läuft.', en: 'Delivery determines the value of every strategy. Support ranges from project leadership and sparring for leaders to team coaching, so that first results become visible early and the solution runs in operation.' },
+    description: { de: 'Digitale Projekte zum Erfolg führen: agil, um schnell Wertschöpfung zu liefern. Projektführung, Sparring für Führungskräfte, Coaching von Teams und Lean Six Sigma, bis die Lösung im Betrieb läuft.', en: 'Leading digital projects to success: agile, to deliver value fast. Project leadership, sparring for leaders, team coaching and Lean Six Sigma until the solution runs in operation.' },
+    intro: { de: 'Umsetzung entscheidet über den Wert jeder Strategie. Digitale Projekte werden agil geführt, aber nicht um der Agilität willen: Es geht darum, schnell Wertschöpfung zu liefern. Die Begleitung reicht von der Projektführung über Sparring für Führungskräfte bis zum Coaching von Teams, damit erste Ergebnisse früh sichtbar werden und die Lösung im Betrieb läuft.', en: 'Delivery determines the value of every strategy. Digital projects are run in an agile way, but not for the sake of agility: the point is to deliver value fast. Support ranges from project leadership and sparring for leaders to team coaching, so that first results become visible early and the solution runs in operation.' },
     image: 'areaDelivery',
     services: ['delivery', 'prototypes'],
     topics: {
       de: [
+        { t: 'Digitale Projekte zum Erfolg führen', d: 'Agil, aber nicht um der Agilität willen: Es geht darum, schnell Wertschöpfung zu liefern, in kurzen Zyklen und mit Ergebnissen, die im Betrieb ankommen.' },
         { t: 'Projektführung', d: 'Ziele, Plan und Steuerung so setzen, dass Projekte liefern.' },
         { t: 'Sparring für Führungskräfte', d: 'Ein erfahrener Gegenpart für Entscheidungen in digitalen Vorhaben.' },
         { t: 'Coaching von Teams', d: 'Sicher arbeiten mit agilen und hybriden Methoden.' },
         { t: 'Lean Six Sigma', d: 'Wirkung messbar machen und Verbesserungen dauerhaft verankern.' },
       ],
       en: [
+        { t: 'Leading digital projects to success', d: 'Agile, but not for the sake of agility: the point is to deliver value fast, in short cycles and with results that reach operations.' },
         { t: 'Project leadership', d: 'Set goals, plan and governance so that projects deliver.' },
         { t: 'Sparring for leaders', d: 'An experienced counterpart for decisions in digital initiatives.' },
         { t: 'Team coaching', d: 'Working confidently with agile and hybrid methods.' },
@@ -195,11 +197,13 @@ export const areas: Area[] = [
       de: [
         { q: 'Wie sieht die Begleitung in der Umsetzung aus?', a: 'Je nach Bedarf als Projektführung, als regelmäßiges Sparring mit der Verantwortlichen oder dem Verantwortlichen oder als Coaching von Teams.' },
         { q: 'Wie lange dauert eine Begleitung?', a: 'Laufend und nach Bedarf, typischerweise über mehrere Wochen bis Monate, bis die Lösung im Betrieb läuft.' },
+        { q: 'Wird agil gearbeitet?', a: 'Ja, wo es Tempo bringt. Agilität ist dabei kein Selbstzweck, sondern Mittel, um schnell Wertschöpfung zu liefern: kurze Zyklen, früh sichtbare Ergebnisse und klare Entscheidungen. Wo ein hybrider oder klassischer Plan besser passt, wird er genutzt.' },
         { q: 'Woran wird Erfolg gemessen?', a: 'An vorher vereinbarten Zielen und Kennzahlen, etwa Termintreue, Durchlaufzeit oder Nutzung der neuen Lösung.' },
       ],
       en: [
         { q: 'What does support in delivery look like?', a: 'Depending on need, as project leadership, as regular sparring with the person responsible or as coaching of teams.' },
         { q: 'How long does support last?', a: 'Ongoing and as needed, typically over several weeks to months until the solution runs in operation.' },
+        { q: 'Is the work agile?', a: 'Yes, where it adds speed. Agility is not an end in itself but a means to deliver value fast: short cycles, results visible early and clear decisions. Where a hybrid or classic plan fits better, it is used.' },
         { q: 'How is success measured?', a: 'Against goals and metrics agreed in advance, such as schedule adherence, lead time or use of the new solution.' },
       ],
     },
