@@ -8,8 +8,8 @@ Gilt für Menschen und KI-Agenten gleichermaßen.
 2. Kleine, erklärte Commits nach [Conventional Commits](https://www.conventionalcommits.org/de/). KI-Beteiligung als Trailer (`Co-Authored-By`, Session-Link).
 3. Pull Request mit ausgefüllter Vorlage. Der PR-Titel ist ein Conventional Commit, weil per Squash gemergt wird.
 4. Alle Checks grün (Build, Abhängigkeits-Audit, OpenTofu, Checkov, Secret-Scan, CodeQL, PR-Titel).
-5. Menschliches Review, dann Squash-Merge durch einen Menschen.
-6. Deployment auf egerking.com startet nach dem Merge und wartet auf Freigabe in der GitHub-Umgebung `production`.
+5. Menschliches Review, dann Squash-Merge durch einen Menschen oder, nach seinem ausdrücklichen Go, durch den Agenten.
+6. Deployment auf egerking.com startet nach dem Merge ohne weiteren Klick (Umgebung `website`, ADR 0004). Infrastruktur (`infra.yml`) wartet weiter auf die Freigabe in der Umgebung `production` (ADR 0003).
 
 ## Risikoklassen
 

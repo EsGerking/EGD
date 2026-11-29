@@ -80,6 +80,10 @@ resource "google_iam_workload_identity_pool_provider" "github" {
   display_name                       = "GitHub OIDC"
   # attribute.workflow names the workflow on main that asks for credentials, so
   # the deploy job and the infra job can each impersonate only their own account.
+  # The infra job counts only in "production" (required reviewer, ADR 0003); the
+  # website deploy runs in "website" without a click, the owner's go before the
+  # merge is its approval (ADR 0004). "production" stays allowed for deploy.yml
+  # so the deploy that is still waiting there keeps working during the switch.
   attribute_mapping = {
     "google.subject"          = "assertion.sub"
     "attribute.repository"    = "assertion.repository"
@@ -87,14 +91,14 @@ resource "google_iam_workload_identity_pool_provider" "github" {
     "attribute.ref"           = "assertion.ref"
     "attribute.event_name"    = "assertion.event_name"
     "attribute.environment"   = "assertion.environment"
-    "attribute.workflow"      = "assertion.workflow_ref.endsWith('/.github/workflows/deploy.yml@refs/heads/main') ? 'deploy' : (assertion.workflow_ref.endsWith('/.github/workflows/infra.yml@refs/heads/main') ? 'infra' : 'other')"
+    "attribute.workflow"      = "(assertion.workflow_ref.endsWith('/.github/workflows/deploy.yml@refs/heads/main') && assertion.environment in ['website', 'production']) ? 'deploy' : ((assertion.workflow_ref.endsWith('/.github/workflows/infra.yml@refs/heads/main') && assertion.environment == 'production') ? 'infra' : 'other')"
   }
   # Only push jobs on main of this repository that run in the GitHub environment
-  # "production" (human approval, see deploy.yml) may obtain deploy credentials;
+  # "website" or "production" may obtain credentials;
   # pull request jobs (even from the same repository) are rejected. Trust is
   # pinned to the immutable repository and owner IDs instead of the sub string,
   # which depends on name casing and on the repository's OIDC sub template.
-  attribute_condition = "assertion.repository_id == '${var.github_repository_id}' && assertion.repository_owner_id == '${var.github_repository_owner_id}' && assertion.environment == 'production' && assertion.ref == 'refs/heads/main' && assertion.event_name == 'push'"
+  attribute_condition = "assertion.repository_id == '${var.github_repository_id}' && assertion.repository_owner_id == '${var.github_repository_owner_id}' && assertion.environment in ['website', 'production'] && assertion.ref == 'refs/heads/main' && assertion.event_name == 'push'"
   oidc {
     issuer_uri = "https://token.actions.githubusercontent.com"
   }

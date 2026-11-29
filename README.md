@@ -50,7 +50,7 @@ Das Repository folgt der Richtlinie für KI-gestützte Entwicklung: `CLAUDE.md` 
 
 Einmalig in GitHub einzurichten (nur durch den Inhaber, nicht durch einen Agenten):
 
-1. **Umgebung `production`**: Settings → Environments → New environment `production` → Required reviewers: `EsGerking`; Deployment branches: nur `main`. Ohne diesen Schritt läuft der Live-Deploy nach dem Merge ohne Freigabe.
+1. **Umgebung `production`** (nur Infrastruktur): Settings → Environments → New environment `production` → Required reviewers: `EsGerking`; Deployment branches: nur `main`. Ohne diesen Schritt läuft `tofu apply` nach dem Merge ohne Freigabe. Der Website-Deploy nutzt die Umgebung `website` ohne Pflicht-Freigabe (ADR 0004); empfohlen ist dort Deployment branches: nur `main`.
 2. **Schutz von `main`**: Settings → Rules → Rulesets → New branch ruleset für `main`: Pull Request Pflicht, Status-Checks `build`, `infra`, `secrets`, `pr-title`, `analyze` Pflicht, Squash-Merge, kein Force-Push, kein Löschen, signierte Commits.
 3. **Security**: Settings → Code security → Secret scanning mit Push protection, Dependabot alerts.
 

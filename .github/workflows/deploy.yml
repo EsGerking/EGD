@@ -16,11 +16,12 @@ jobs:
   deploy:
     # Runs only after the one-time OpenTofu setup has stored these repository variables.
     # Google Cloud only trusts push jobs on main (see infra/main.tf), so pull requests cannot deploy.
-    # The "production" environment requires a human approval before this job runs
-    # (Settings -> Environments -> production -> Required reviewers).
+    # Runs in the "website" environment without a required reviewer: the owner's
+    # go in chat before the merge is the approval, and main only accepts merges
+    # with green checks (ADR 0004). Infrastructure keeps the click in "production".
     if: vars.GCP_WIF_PROVIDER != ''
     environment:
-      name: production
+      name: website
       url: https://www.egerking.com
     runs-on: ubuntu-latest
     steps:
