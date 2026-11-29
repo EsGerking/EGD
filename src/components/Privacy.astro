@@ -8,13 +8,13 @@ const { lang } = Astro.props as { lang: Lang };
   {lang === 'de' ? (
     <>
       <h2>1. Verantwortlicher</h2>
-      <p>{person.name}, {person.brand}, {person.street}, {person.zip} {person.city}, E-Mail: <a href={`mailto:${person.email}`}>{person.email}</a>, Telefon: {person.phone}</p>
+      <p>{person.name}, {person.brand}, {person.street}, {person.zip} {person.city}, E-Mail: <a href={`mailto:${person.email}`}>{person.email}</a></p>
       <h2>2. Grundsätze</h2>
       <p>Diese Website verwendet keine Cookies, keine Analyse- oder Tracking-Werkzeuge und lädt keine Inhalte von Drittanbietern wie Schriftarten, Karten oder Videos. Personenbezogene Daten werden nur verarbeitet, soweit dies für den Betrieb der Website oder die Beantwortung Ihrer Anfrage erforderlich ist.</p>
       <h2>3. Hosting und Server-Logdateien</h2>
       <p>Die Website wird über Firebase Hosting der Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland, bereitgestellt. Beim Aufruf der Website verarbeitet der Hosting-Anbieter technisch notwendige Daten wie IP-Adresse, Datum und Uhrzeit des Zugriffs, aufgerufene Seite, Browsertyp und Betriebssystem. Die Verarbeitung erfolgt auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO; das berechtigte Interesse liegt in der sicheren und stabilen Bereitstellung der Website. Mit Google besteht ein Auftragsverarbeitungsvertrag. Eine Übermittlung in Drittländer, insbesondere in die USA, kann nicht ausgeschlossen werden; sie erfolgt auf Grundlage des EU-US Data Privacy Framework bzw. der EU-Standardvertragsklauseln.</p>
-      <h2>4. Kontaktaufnahme per E-Mail oder Telefon</h2>
-      <p>Wenn Sie per E-Mail oder Telefon Kontakt aufnehmen, werden Ihre Angaben zur Bearbeitung der Anfrage verarbeitet (Art. 6 Abs. 1 lit. b bzw. lit. f DSGVO). Die Daten werden gelöscht, sobald sie für die Bearbeitung nicht mehr erforderlich sind und keine gesetzlichen Aufbewahrungspflichten bestehen.</p>
+      <h2>4. Kontaktaufnahme per E-Mail oder LinkedIn</h2>
+      <p>Wenn Sie per E-Mail oder über eine Nachricht auf LinkedIn Kontakt aufnehmen, werden Ihre Angaben zur Bearbeitung der Anfrage verarbeitet (Art. 6 Abs. 1 lit. b bzw. lit. f DSGVO). Die Daten werden gelöscht, sobald sie für die Bearbeitung nicht mehr erforderlich sind und keine gesetzlichen Aufbewahrungspflichten bestehen.</p>
       <h2>5. Externe Links</h2>
       <p>Die Website enthält einen Link zu LinkedIn. Erst beim Anklicken werden Daten an LinkedIn übermittelt; es gelten dann die Datenschutzbestimmungen von LinkedIn.</p>
       <h2>6. Ihre Rechte</h2>
@@ -25,13 +25,13 @@ const { lang } = Astro.props as { lang: Lang };
   ) : (
     <>
       <h2>1. Controller</h2>
-      <p>{person.name}, {person.brand}, {person.street}, {person.zip} {person.city}, Germany. Email: <a href={`mailto:${person.email}`}>{person.email}</a>, phone: {person.phone}</p>
+      <p>{person.name}, {person.brand}, {person.street}, {person.zip} {person.city}, Germany. Email: <a href={`mailto:${person.email}`}>{person.email}</a></p>
       <h2>2. Principles</h2>
       <p>This website does not use cookies or any analytics or tracking tools and does not load content from third parties such as fonts, maps or videos. Personal data is processed only to the extent necessary to operate the website or to respond to your enquiry.</p>
       <h2>3. Hosting and server log files</h2>
       <p>The website is provided via Firebase Hosting by Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland. When the website is accessed, the hosting provider processes technically necessary data such as IP address, date and time of access, page requested, browser type and operating system, on the basis of Art. 6 (1) (f) GDPR. A data processing agreement is in place with Google. Transfers to third countries, in particular the USA, cannot be ruled out; they take place on the basis of the EU-US Data Privacy Framework or the EU standard contractual clauses.</p>
-      <h2>4. Contact by email or phone</h2>
-      <p>If you contact us by email or phone, your information is processed to handle your enquiry (Art. 6 (1) (b) or (f) GDPR) and deleted once it is no longer needed and no statutory retention obligations apply.</p>
+      <h2>4. Contact by email or LinkedIn</h2>
+      <p>If you contact us by email or by a message on LinkedIn, your information is processed to handle your enquiry (Art. 6 (1) (b) or (f) GDPR) and deleted once it is no longer needed and no statutory retention obligations apply.</p>
       <h2>5. External links</h2>
       <p>The website contains a link to LinkedIn. Data is only transmitted to LinkedIn once you click the link; LinkedIn’s privacy policy then applies.</p>
       <h2>6. Your rights</h2>
