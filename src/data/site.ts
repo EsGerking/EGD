@@ -317,12 +317,12 @@ export const services: ServicePage[] = [
     nav: { de: 'Projektbegleitung & Coaching', en: 'Project Support & Coaching' },
     title: { de: 'Digitale Projekte zum Erfolg führen', en: 'Leading digital projects to success' },
     description: {
-      de: 'Projektbegleitung und Coaching für digitale Projekte: Sparring für Projektverantwortliche, Lean Six Sigma, agile Methoden und Coaching von Führung und Teams.',
-      en: 'Project support and coaching for digital projects: sparring for project leads, Lean Six Sigma, agile methods and coaching for leaders and teams.',
+      de: 'Digitale Projekte zum Erfolg führen: agil, um schnell Wertschöpfung zu liefern. Sparring für Projektverantwortliche, Lean Six Sigma, agile Methoden und Coaching von Führung und Teams.',
+      en: 'Leading digital projects to success: agile, to deliver value fast. Sparring for project leads, Lean Six Sigma, agile methods and coaching for leaders and teams.',
     },
     definition: {
-      de: 'Projektbegleitung unterstützt Unternehmen dabei, digitale Vorhaben planbar umzusetzen. Sie verbindet Methodenkompetenz aus Lean Six Sigma und agilen Arbeitsweisen mit Coaching für Führungskräfte und Teams.',
-      en: 'Project support helps companies implement digital initiatives in a predictable way. It combines methodological expertise from Lean Six Sigma and agile ways of working with coaching for leaders and teams.',
+      de: 'Projektbegleitung führt digitale Vorhaben planbar zum Erfolg. Agile Arbeitsweisen sind dabei kein Selbstzweck, sondern der schnellste Weg zu Wertschöpfung. Sie werden mit Lean Six Sigma und Coaching für Führungskräfte und Teams verbunden.',
+      en: 'Project support takes digital initiatives to success in a predictable way. Agile ways of working are not an end in themselves but the fastest route to value. They are combined with Lean Six Sigma and coaching for leaders and teams.',
     },
     situation: {
       de: ['Gute Konzepte werden nur teilweise umgesetzt.', 'Projekte verzögern sich, Ziele verschieben sich.', 'Teams arbeiten mit neuen Methoden, ohne darin sicher zu sein.'],
