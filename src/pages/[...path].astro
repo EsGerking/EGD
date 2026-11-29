@@ -9,7 +9,7 @@ import Insights from '../components/Insights.astro';
 import Contact from '../components/Contact.astro';
 import Legal from '../components/Legal.astro';
 import Privacy from '../components/Privacy.astro';
-import { services, pages, href, home, projects, industry, about, insights, type Lang } from '../data/site';
+import { services, pages, href, home, homeExtra, projects, industry, industryExtra, about, insights, serviceFacts, type Lang } from '../data/site';
 
 export function getStaticPaths() {
   const out: any[] = [];
@@ -37,6 +37,8 @@ let title = '';
 let description = '';
 let jsonld: object[] = [];
 let noindex = false;
+let pageType = 'WebPage';
+const faqLd = (items: { q: string; a: string }[]) => ({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
 const site = 'https://www.egerking.com';
 
 const crumb = (name: string) => ({
@@ -50,28 +52,39 @@ const crumb = (name: string) => ({
 
 switch (kind) {
   case 'home':
-    title = home[lang].title; description = home[lang].description; break;
+    title = home[lang].title; description = home[lang].description; jsonld = [faqLd(homeExtra[lang].faq)]; break;
   case 'service':
     title = svc!.title[lang]; description = svc!.description[lang];
     jsonld = [
-      { '@context': 'https://schema.org', '@type': 'Service', name: svc!.nav[lang], description: svc!.definition[lang], provider: { '@id': `${site}/#business` }, areaServed: ['DE', 'AT', 'CH', 'EU'], url: site + path },
-      { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: svc!.faq[lang].map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+      {
+        '@context': 'https://schema.org', '@type': 'Service', '@id': `${site}${path}#service`,
+        name: svc!.nav[lang], alternateName: svc!.title[lang], serviceType: svc!.nav[lang],
+        description: svc!.definition[lang], url: site + path, inLanguage: lang,
+        provider: { '@id': `${site}/#business` }, areaServed: ['DE', 'AT', 'CH', 'EU'],
+        audience: { '@type': 'BusinessAudience', audienceType: serviceFacts[svc!.key][lang].audience },
+        hasOfferCatalog: { '@type': 'OfferCatalog', name: svc!.nav[lang], itemListElement: svc!.services[lang].map((x) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: x } })) },
+      },
+      faqLd(svc!.faq[lang]),
+      ...(svc!.process ? [{
+        '@context': 'https://schema.org', '@type': 'HowTo', name: svc!.process.title[lang], inLanguage: lang,
+        step: svc!.process.steps[lang].map((st, i) => ({ '@type': 'HowToStep', position: i + 1, name: st.t, text: st.d })),
+      }] : []),
       crumb(svc!.nav[lang]),
     ];
     break;
   case 'projects': title = projects[lang].title; description = projects[lang].description; jsonld = [crumb(title)]; break;
-  case 'industry': title = industry[lang].title; description = industry[lang].description; jsonld = [crumb(title)]; break;
-  case 'about': title = about[lang].title; description = about[lang].description; jsonld = [crumb(title)]; break;
+  case 'industry': title = industry[lang].title; description = industry[lang].description; jsonld = [crumb(title), faqLd(industryExtra[lang].faq)]; break;
+  case 'about': title = about[lang].title; description = about[lang].description; jsonld = [crumb(title)]; pageType = 'ProfilePage'; break;
   case 'insights':
     title = insights[lang].title; description = insights[lang].description;
-    jsonld = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: services.flatMap((s) => s.faq[lang]).map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }];
+    jsonld = [crumb(title)]; pageType = 'CollectionPage';
     break;
-  case 'contact': title = lang === 'de' ? 'Kontakt' : 'Contact'; description = lang === 'de' ? 'Kontakt zu Esbjörn Gerking Digital!: ein Gespräch, um zu klären, wo sich bei Strategie, KI und digitalen Projekten am schnellsten Wirkung erzielen lässt.' : 'Contact Esbjörn Gerking Digital!: one conversation to clarify where strategy, AI and digital projects can achieve impact fastest.'; break;
+  case 'contact': pageType = 'ContactPage'; jsonld = [crumb(lang === 'de' ? 'Kontakt' : 'Contact')]; title = lang === 'de' ? 'Kontakt' : 'Contact'; description = lang === 'de' ? 'Kontakt zu Esbjörn Gerking Digital!: ein Gespräch, um zu klären, wo sich bei Strategie, KI und digitalen Projekten am schnellsten Wirkung erzielen lässt.' : 'Contact Esbjörn Gerking Digital!: one conversation to clarify where strategy, AI and digital projects can achieve impact fastest.'; break;
   case 'legal': title = lang === 'de' ? 'Impressum' : 'Legal notice'; description = title; noindex = true; break;
   case 'privacy': title = lang === 'de' ? 'Datenschutzerklärung' : 'Privacy policy'; description = title; noindex = true; break;
 }
 ---
-<Base lang={lang} title={title} description={description} path={path} altPath={altPath} jsonld={jsonld} noindex={noindex}>
+<Base lang={lang} title={title} description={description} path={path} altPath={altPath} jsonld={jsonld} noindex={noindex} pageType={pageType}>
   {kind === 'home' && <Home lang={lang} />}
   {kind === 'service' && <Service lang={lang} svc={svc!} />}
   {kind === 'projects' && <Projects lang={lang} />}

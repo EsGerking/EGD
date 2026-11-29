@@ -1,10 +1,12 @@
 ---
 import CtaBand from './CtaBand.astro';
 import Photo from './Photo.astro';
-import { home, services, servicePillars, projects, qualifications, pages, href, ui, type Lang } from '../data/site';
+import { home, homeExtra, services, servicePillars, serviceFacts, factLabels, projects, qualifications, pages, href, ui, type Lang } from '../data/site';
 const { lang } = Astro.props as { lang: Lang };
 const h = home[lang];
 const t = ui[lang];
+const hx = homeExtra[lang];
+const fl = factLabels[lang];
 const svc = (k: string) => services.find((s) => s.key === k)!;
 const delivery = svc('delivery');
 const sprints = svc('sprints');
@@ -64,6 +66,28 @@ const prototypes = svc('prototypes');
 
 <section class="section">
   <div class="wrap">
+    <h2>{hx.overviewTitle}</h2>
+    <p class="section-lead">{hx.overviewLead}</p>
+    <div class="table-scroll">
+      <table class="overview">
+        <thead><tr><th scope="col">{fl.service}</th><th scope="col">{fl.audience}</th><th scope="col">{fl.duration}</th><th scope="col">{fl.outcome}</th></tr></thead>
+        <tbody>
+          {services.map((s) => (
+            <tr>
+              <th scope="row"><a href={href(lang, s.slug[lang])}>{s.nav[lang]}</a></th>
+              <td data-label={fl.audience}>{serviceFacts[s.key][lang].audience}</td>
+              <td data-label={fl.duration}>{serviceFacts[s.key][lang].duration}</td>
+              <td data-label={fl.outcome}>{serviceFacts[s.key][lang].outcome}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="wrap">
     <h2>{h.approachTitle}</h2>
     <div class="grid grid-4 steps" style="margin-top:28px">
       {h.approach.map((a) => <div class="step"><h3>{a.t}</h3><p>{a.d}</p></div>)}
@@ -71,7 +95,7 @@ const prototypes = svc('prototypes');
   </div>
 </section>
 
-<section class="section alt">
+<section class="section">
   <div class="wrap">
     <h2>{h.projectsTitle}</h2>
     <div class="grid grid-3" style="margin-top:28px">
@@ -82,7 +106,7 @@ const prototypes = svc('prototypes');
   </div>
 </section>
 
-<section class="section">
+<section class="section alt">
   <div class="wrap about-grid">
     <Photo name="portrait" lang={lang} class="portrait" sizes="(max-width: 900px) 60vw, 280px" />
     <div>
@@ -95,6 +119,13 @@ const prototypes = svc('prototypes');
       <h3>{h.credTitle}</h3>
       <ul>{qualifications[lang].slice(0, 5).map((q) => <li>{q}</li>)}</ul>
     </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap faq prose">
+    <h2>{t.faq}</h2>
+    {hx.faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
   </div>
 </section>
 
