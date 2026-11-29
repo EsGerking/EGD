@@ -1,16 +1,16 @@
 ---
 import CtaBand from './CtaBand.astro';
 import Photo from './Photo.astro';
-import { home, homeExtra, services, servicePillars, serviceFacts, factLabels, projects, qualifications, pages, href, ui, type Lang } from '../data/site';
+import ProcessGraphic from './ProcessGraphic.astro';
+import { home, homeExtra, services, serviceFacts, factLabels, projects, qualifications, pages, href, ui, type Lang } from '../data/site';
+import { areas, areaLabels, figures, processPage } from '../data/areas';
 const { lang } = Astro.props as { lang: Lang };
 const h = home[lang];
 const t = ui[lang];
 const hx = homeExtra[lang];
 const fl = factLabels[lang];
 const svc = (k: string) => services.find((s) => s.key === k)!;
-const delivery = svc('delivery');
-const sprints = svc('sprints');
-const prototypes = svc('prototypes');
+const pp = processPage[lang];
 ---
 <section class="hero">
   <div class="wrap hero-grid">
@@ -20,51 +20,52 @@ const prototypes = svc('prototypes');
       <p class="lead">{h.lead}</p>
       <div class="hero-actions">
         <a class="btn" href={href(lang, pages.contact[lang])}>{t.ctaLong}</a>
-        <a class="btn btn-ghost" href="#leistungen">{h.servicesTitle}</a>
+        <a class="btn btn-ghost" href={href(lang, processPage.slug[lang])}>{pp.nav}</a>
       </div>
     </div>
-    <div class="hero-media"><Photo name="hero" lang={lang} eager /></div>
+    <div class="hero-media"><Photo name="road" lang={lang} eager /></div>
   </div>
 </section>
 
 <section class="section">
-  <div class="wrap split">
-    <div>
-      <h2>{h.problemTitle}</h2>
-      <p class="section-lead">{h.problem}</p>
-      <a class="arrow-link" href="#leistungen">{h.servicesTitle} →</a>
-    </div>
-    <Photo name="industry" lang={lang} class="framed" />
+  <div class="wrap two-col">
+    <h2>{h.problemTitle}</h2>
+    <p class="section-lead">{h.problem}</p>
   </div>
 </section>
 
 <section class="section alt" id="leistungen">
   <div class="wrap">
-    <h2>{h.servicesTitle}</h2>
+    <h2>{areaLabels[lang].overview}</h2>
     <p class="section-lead">{h.servicesLead}</p>
-    <div class="grid grid-3" style="margin-top:28px">
-      {servicePillars[lang].map((p, i) => (
-        <div class={i === 0 ? 'card accent' : 'card'}>
-          <h3>{p.title}</h3>
-          <ul>{p.keys.map((k) => <li><a href={href(lang, svc(k).slug[lang])}>{svc(k).nav[lang]}</a></li>)}</ul>
+    <div class="grid grid-3 areas-grid" style="margin-top:28px">
+      {areas.map((a) => (
+        <div class="card area-card">
+          <h3><a href={href(lang, a.slug[lang])}>{a.nav[lang]}</a></h3>
+          <p class="area-claim">{a.claim[lang]}</p>
+          <ul>{a.services.map((k) => <li><a href={href(lang, svc(k).slug[lang])}>{svc(k).nav[lang]}</a></li>)}</ul>
         </div>
       ))}
-    </div>
-    <div class="foundation">
-      <div>
-        <h3>{h.deliveryTitle}</h3>
-        <p>{h.deliveryText}</p>
-      </div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <a class="btn" href={href(lang, delivery.slug[lang])}>{delivery.nav[lang]}</a>
-        <a class="btn" href={href(lang, sprints.slug[lang])}>{sprints.nav[lang]}</a>
-        <a class="btn" href={href(lang, prototypes.slug[lang])}>{prototypes.nav[lang]}</a>
-      </div>
     </div>
   </div>
 </section>
 
+<section class="figures">
+  <div class="wrap figures-grid">
+    {figures[lang].map((f) => <div><strong>{f.n}</strong><span>{f.l}</span></div>)}
+  </div>
+</section>
+
 <section class="section">
+  <div class="wrap">
+    <h2>{pp.h1}</h2>
+    <p class="section-lead">{pp.lead}</p>
+    <ProcessGraphic lang={lang} caption={false} />
+    <p><a class="arrow-link" href={href(lang, processPage.slug[lang])}>{pp.nav} →</a></p>
+  </div>
+</section>
+
+<section class="section alt">
   <div class="wrap">
     <h2>{hx.overviewTitle}</h2>
     <p class="section-lead">{hx.overviewLead}</p>
@@ -86,15 +87,6 @@ const prototypes = svc('prototypes');
   </div>
 </section>
 
-<section class="section alt">
-  <div class="wrap">
-    <h2>{h.approachTitle}</h2>
-    <div class="grid grid-4 steps" style="margin-top:28px">
-      {h.approach.map((a) => <div class="step"><h3>{a.t}</h3><p>{a.d}</p></div>)}
-    </div>
-  </div>
-</section>
-
 <section class="section">
   <div class="wrap">
     <h2>{h.projectsTitle}</h2>
@@ -103,6 +95,7 @@ const prototypes = svc('prototypes');
         <div class="card"><h3>{p.t}</h3><p style="color:var(--ink-2);margin:0">{p.d}</p><div class="tags">{p.tags.map((tg) => <span class="tag">{tg}</span>)}</div></div>
       ))}
     </div>
+    <p style="margin-top:20px"><a class="arrow-link" href={href(lang, pages.industry[lang])}>{lang === 'de' ? 'Branchen: Maschinenbau und Industrie' : 'Industries: manufacturing and industry'} →</a></p>
   </div>
 </section>
 

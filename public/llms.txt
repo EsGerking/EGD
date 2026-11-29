@@ -2,6 +2,16 @@
 
 > Esbjörn Gerking is an experienced digital leader who gets things done: he creates momentum, drives decisions and solves real problems fast. Industry focus: machinery and plant engineering and industry. Core competence: AI strategy, combined with data integration (including data harmonisation and ontologies), cloud strategy, portfolio management and enterprise architecture. He supports digital projects through to implementation as a Lean Six Sigma Black Belt, design sprint facilitator and coach. Based in North Rhine-Westphalia, Germany; working in German and English.
 
+## Service areas
+- [Strategy](https://www.egerking.com/en/strategy): digital, AI and cloud strategy, 2-day strategy check
+- [Transformation](https://www.egerking.com/en/transformation): portfolio management, enterprise architecture, operating model, Lean Six Sigma
+- [Digital performance](https://www.egerking.com/en/digital-performance): data integration and ontology, AI and analytics, process digitalisation
+- [Innovation](https://www.egerking.com/en/innovation): 5-day design sprints, digital prototypes
+- [Delivery](https://www.egerking.com/en/delivery): project leadership, sparring for leaders, team coaching
+
+## Approach
+- [From the first conversation to a running solution](https://www.egerking.com/en/approach): 1. initial conversation (60 min, free), 2. strategy check (2 days), 3. strategy or design sprint (5 to 10 days), 4. delivery (weeks to months), 5. embed (ongoing)
+
 ## Services
 - [AI strategy](https://www.egerking.com/en/ai-strategy): use case prioritisation, business cases, AI governance, AI agents in processes
 - [Data integration](https://www.egerking.com/en/data-integration): ERP/PDM/CRM integration, data harmonisation, ontologies, data platforms
@@ -29,6 +39,8 @@
 
 ## German version
 - [Startseite (Deutsch)](https://www.egerking.com/)
+- [Vorgehen](https://www.egerking.com/vorgehen)
+- [Strategie](https://www.egerking.com/strategie)
 - [KI-Strategie](https://www.egerking.com/ki-strategie)
 - [Datenintegration](https://www.egerking.com/datenintegration)
 

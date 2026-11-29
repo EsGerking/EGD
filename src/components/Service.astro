@@ -3,16 +3,18 @@ import CtaBand from './CtaBand.astro';
 import Photo from './Photo.astro';
 import { serviceImage } from '../data/images';
 import { services, ui, href, serviceFacts, factLabels, type Lang, type ServicePage } from '../data/site';
+import { areas, areaByService } from '../data/areas';
 const { lang, svc } = Astro.props as { lang: Lang; svc: ServicePage };
 const t = ui[lang];
-const others = services.filter((s) => s.key !== svc.key);
+const area = areas.find((a) => a.key === areaByService[svc.key])!;
+const others = [...area.services.filter((k) => k !== svc.key), ...services.map((s) => s.key).filter((k) => k !== svc.key && !area.services.includes(k))].map((k) => services.find((s) => s.key === k)!);
 const facts = serviceFacts[svc.key]?.[lang];
 const fl = factLabels[lang];
 ---
 <section class="page-head has-media">
   <div class="wrap head-grid">
     <div>
-      <p class="breadcrumb"><a href={href(lang, '')}>{lang === 'de' ? 'Start' : 'Home'}</a> / {t.services} / {svc.nav[lang]}</p>
+      <p class="breadcrumb"><a href={href(lang, '')}>{lang === 'de' ? 'Start' : 'Home'}</a> / <a href={href(lang, area.slug[lang])}>{area.nav[lang]}</a> / {svc.nav[lang]}</p>
       <h1>{svc.title[lang]}</h1>
     </div>
     <Photo name={serviceImage[svc.key]} lang={lang} eager class="head-photo" />

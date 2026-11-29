@@ -224,7 +224,7 @@ export const services: ServicePage[] = [
   {
     key: 'strategy',
     slug: { de: 'strategieberatung', en: 'strategy-consulting' },
-    nav: { de: 'Strategie', en: 'Strategy' },
+    nav: { de: 'Strategieberatung', en: 'Strategy consulting' },
     title: { de: 'Strategie- und Digitalberatung', en: 'Strategy consulting and digital strategy' },
     description: {
       de: 'Digital Beratung und Strategieberatung mit Fokus auf Umsetzung: Unternehmens- und Digitalstrategie, Standortbestimmung, Handlungsfelder und Roadmap, unter anderem für Maschinenbau und Industrie.',
@@ -422,19 +422,6 @@ export const services: ServicePage[] = [
   },
 ];
 
-export const servicePillars = {
-  de: [
-    { title: 'KI, Daten & Cloud', keys: ['ai', 'data', 'cloud'] },
-    { title: 'Strategie & Portfolio', keys: ['strategy', 'portfolio'] },
-    { title: 'Enterprise Architecture', keys: ['ea'] },
-  ],
-  en: [
-    { title: 'AI, Data & Cloud', keys: ['ai', 'data', 'cloud'] },
-    { title: 'Strategy & Portfolio', keys: ['strategy', 'portfolio'] },
-    { title: 'Enterprise Architecture', keys: ['ea'] },
-  ],
-};
-
 export const home = {
   de: {
     title: 'Digital Leadership, KI und Umsetzung',
@@ -445,7 +432,7 @@ export const home = {
     problemTitle: 'Ausgangslage',
     problem: 'Viele parallele Vorhaben, KI-Piloten ohne messbaren Nutzen, Daten, die nicht zusammenpassen. Was fehlt, ist selten die nächste Idee, sondern jemand, der Prioritäten setzt, Entscheidungen herbeiführt und die Umsetzung in Gang bringt.',
     servicesTitle: 'Leistungen',
-    servicesLead: 'Drei Handlungsfelder, ein Anspruch: sichtbare Ergebnisse in kurzer Zeit.',
+    servicesLead: 'Fünf Leistungsbereiche, ein Anspruch: sichtbare Ergebnisse in kurzer Zeit.',
     deliveryTitle: 'Digitale Projekte zum Erfolg führen',
     deliveryText: 'Vom ersten Workshop bis zur laufenden Lösung: Projektführung, Coaching, Design Sprints, digitale Prototypen und Lean Six Sigma bringen Strategie schnell in die Umsetzung.',
     approachTitle: 'So entsteht Momentum',
@@ -470,7 +457,7 @@ export const home = {
     problemTitle: 'Starting point',
     problem: 'Many parallel initiatives, AI pilots without measurable value, data that does not fit together. What is missing is rarely the next idea, but someone who sets priorities, drives decisions and gets delivery going.',
     servicesTitle: 'Services',
-    servicesLead: 'Three fields of action, one standard: visible results in a short time.',
+    servicesLead: 'Five service areas, one standard: visible results in a short time.',
     deliveryTitle: 'Leading digital projects to success',
     deliveryText: 'From the first workshop to a running solution: project leadership, coaching, design sprints, digital prototypes and Lean Six Sigma put strategy into practice fast.',
     approachTitle: 'How momentum is created',
@@ -646,10 +633,10 @@ export const homeExtra = {
     overviewTitle: 'Leistungen im Überblick',
     overviewLead: 'Was jede Leistung liefert, für wen sie gedacht ist und wie schnell sie wirkt.',
     faq: [
-      { q: 'Wofür steht Esbjörn Gerking Digital!?', a: 'Für Digital Leadership mit Umsetzung: KI-, Daten- und Cloud-Strategie, Portfoliomanagement, Enterprise Architecture und die Begleitung digitaler Projekte bis zur laufenden Lösung. Seit 2005.' },
+      { q: 'Wofür steht Esbjörn Gerking Digital!?', a: 'Für Digital Leadership mit Umsetzung in fünf Bereichen: Strategie, Transformation, Digital Performance, Innovation und Umsetzung. Dazu gehören KI-, Daten- und Cloud-Strategie, Portfoliomanagement, Enterprise Architecture, Design Sprints und die Begleitung digitaler Projekte bis zur laufenden Lösung. Seit 2005.' },
       { q: 'Für welche Unternehmen arbeitet Esbjörn Gerking?', a: 'Für mittelständische und große Unternehmen, die Strategie und digitale Lösungen zusammenbringen wollen, im DACH-Raum und international. Branchenschwerpunkt sind Maschinenbau und Industrie.' },
       { q: 'Wie schnell gibt es erste Ergebnisse?', a: 'Ein Strategie-Check dauert 2 Tage, eine KI-, Daten- oder Cloud-Strategie 5 bis 10 Arbeitstage und ein Design Sprint 5 Tage. Danach liegen Entscheidungen und ein Umsetzungsplan vor.' },
-      { q: 'Wie läuft die Zusammenarbeit ab?', a: 'In vier Schritten: Klären, Entscheiden, Liefern, Verankern. Kunden arbeiten direkt mit Esbjörn Gerking, bei Bedarf ergänzt um Entwickler und Softwarearchitekten für die Umsetzung.' },
+      { q: 'Wie läuft die Zusammenarbeit ab?', a: 'In fünf Schritten: Erstgespräch, Strategie-Check in 2 Tagen, Strategie oder Design Sprint in 5 bis 10 Tagen, Umsetzung und Verankerung. Kunden arbeiten direkt mit Esbjörn Gerking, bei Bedarf ergänzt um Entwickler und Softwarearchitekten.' },
       { q: 'Wie beginnt eine Zusammenarbeit?', a: 'Mit einem unverbindlichen Gespräch, angefragt per E-Mail oder über LinkedIn. Darin wird geklärt, wo sich am schnellsten Wirkung erzielen lässt.' },
     ],
   },
@@ -657,10 +644,10 @@ export const homeExtra = {
     overviewTitle: 'Services at a glance',
     overviewLead: 'What each service delivers, who it is for and how fast it takes effect.',
     faq: [
-      { q: 'What does Esbjörn Gerking Digital! stand for?', a: 'Digital leadership with delivery: AI, data and cloud strategy, portfolio management, enterprise architecture and support for digital projects through to a running solution. Since 2005.' },
+      { q: 'What does Esbjörn Gerking Digital! stand for?', a: 'Digital leadership with delivery in five areas: strategy, transformation, digital performance, innovation and delivery. This includes AI, data and cloud strategy, portfolio management, enterprise architecture, design sprints and support for digital projects through to a running solution. Since 2005.' },
       { q: 'Which companies does Esbjörn Gerking work for?', a: 'Mid-sized and large companies that want to bring strategy and digital solutions together, in the DACH region and internationally. The industry focus is manufacturing and industry.' },
       { q: 'How quickly are first results available?', a: 'A strategy check takes 2 days, an AI, data or cloud strategy 5 to 10 working days and a design sprint 5 days. Decisions and an implementation plan are then in place.' },
-      { q: 'How does the collaboration work?', a: 'In four steps: clarify, decide, deliver, embed. Clients work directly with Esbjörn Gerking, supplemented by developers and software architects for delivery where needed.' },
+      { q: 'How does the collaboration work?', a: 'In five steps: initial conversation, 2-day strategy check, strategy or design sprint in 5 to 10 days, delivery and embedding. Clients work directly with Esbjörn Gerking, supplemented by developers and software architects where needed.' },
       { q: 'How does a collaboration start?', a: 'With an initial conversation, requested by email or via LinkedIn, which clarifies where impact can be achieved fastest.' },
     ],
   },

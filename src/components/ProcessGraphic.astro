@@ -1,0 +1,26 @@
+---
+// Five-step process graphic as real HTML (readable for search engines and
+// AI crawlers, scales with the layout). Steps 1-3 and 4-5 form two phases.
+import { processPage } from '../data/areas';
+import type { Lang } from '../data/site';
+interface Props { lang: Lang; caption?: boolean }
+const { lang, caption = true } = Astro.props;
+const p = processPage[lang];
+---
+<figure class="pgraph">
+  {caption && <figcaption>{p.figure}</figcaption>}
+  <ol class="pgraph-steps">
+    {p.steps.map((s, i) => (
+      <li class={i === 0 ? 'is-first' : i > 2 ? 'is-later' : ''}>
+        <span class="pgraph-num" aria-hidden="true">{i + 1}</span>
+        <strong>{s.t}</strong>
+        <span class="pgraph-badge">{s.badge}</span>
+        <span class="pgraph-text">{s.d}</span>
+      </li>
+    ))}
+  </ol>
+  <div class="pgraph-phases" aria-hidden="true">
+    <span>{p.phases[0]}</span>
+    <span>{p.phases[1]}</span>
+  </div>
+</figure>

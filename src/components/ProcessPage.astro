@@ -1,0 +1,61 @@
+---
+import CtaBand from './CtaBand.astro';
+import ProcessGraphic from './ProcessGraphic.astro';
+import { processPage, areas } from '../data/areas';
+import { href, ui, type Lang } from '../data/site';
+const { lang } = Astro.props as { lang: Lang };
+const p = processPage[lang];
+const t = ui[lang];
+---
+<section class="page-head">
+  <div class="wrap">
+    <p class="breadcrumb"><a href={href(lang, '')}>{lang === 'de' ? 'Start' : 'Home'}</a> / {p.nav}</p>
+    <h1>{p.h1}</h1>
+    <p class="lead">{p.lead}</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <ProcessGraphic lang={lang} />
+  </div>
+</section>
+<section class="section alt">
+  <div class="wrap">
+    <h2>{p.tableTitle}</h2>
+    <div class="table-scroll">
+      <table class="overview">
+        <thead><tr>{p.cols.map((c) => <th scope="col">{c}</th>)}</tr></thead>
+        <tbody>
+          {p.steps.map((s, i) => (
+            <tr>
+              <th scope="row">{i + 1}. {s.t}</th>
+              <td data-label={p.cols[1]}>{s.badge}</td>
+              <td data-label={p.cols[2]}>{s.d}</td>
+              <td data-label={p.cols[3]}>{s.result}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <h2>{lang === 'de' ? 'Wo der Einstieg passt' : 'Where to start'}</h2>
+    <div class="grid grid-3" style="margin-top:24px">
+      {areas.map((a) => (
+        <a class="card area-link" href={href(lang, a.slug[lang])}>
+          <h3>{a.nav[lang]}</h3>
+          <p>{a.claim[lang]}</p>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+<section class="section alt">
+  <div class="wrap faq prose">
+    <h2>{t.faq}</h2>
+    {p.faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+  </div>
+</section>
+<CtaBand lang={lang} />
