@@ -184,10 +184,12 @@ export const services: ServicePage[] = [
       de: [
         { q: 'Was ist eine Ontologie in der Datenintegration?', a: 'Eine Ontologie beschreibt die wichtigsten Begriffe eines Unternehmens, etwa Kunde, Produkt oder Auftrag, und wie sie zusammenhängen. Sie macht Daten aus verschiedenen Systemen vergleichbar und für KI nutzbar.' },
         { q: 'Braucht jedes Unternehmen eine Datenplattform?', a: 'Nicht zwingend. Entscheidend ist, welche Fragen die Daten beantworten sollen. Daraus ergibt sich, ob eine zentrale Plattform, gezielte Schnittstellen oder eine Kombination sinnvoll ist.' },
+        { q: 'Wie lange dauert die Entwicklung einer Datenstrategie?', a: 'In der Regel 5 bis 10 Arbeitstage bis zu einem abgestimmten Zielbild für die Datenintegration, je nach Zahl der beteiligten Systeme.' },
       ],
       en: [
         { q: 'What is an ontology in data integration?', a: 'An ontology describes a company’s key concepts, such as customer, product or order, and how they relate. It makes data from different systems comparable and usable for AI.' },
         { q: 'Does every company need a data platform?', a: 'Not necessarily. What matters is which questions the data should answer. That determines whether a central platform, targeted interfaces or a combination makes sense.' },
+        { q: 'How long does it take to develop a data strategy?', a: 'Typically 5 to 10 working days to an agreed target picture for data integration, depending on the number of systems involved.' },
       ],
     },
   },
@@ -217,8 +219,8 @@ export const services: ServicePage[] = [
       en: ['Agreed cloud target picture', 'Migration plan with sequence and effort', 'Transparency on costs and responsibilities'],
     },
     faq: {
-      de: [{ q: 'Muss alles in die Cloud?', a: 'Nein. Eine Cloud-Strategie legt fest, was sinnvoll in die Cloud geht und was nicht. Entscheidend sind Nutzen, Kosten, Sicherheit und regulatorische Anforderungen.' }],
-      en: [{ q: 'Does everything have to move to the cloud?', a: 'No. A cloud strategy defines what makes sense to move to the cloud and what does not, based on value, cost, security and regulatory requirements.' }],
+      de: [{ q: 'Muss alles in die Cloud?', a: 'Nein. Eine Cloud-Strategie legt fest, was sinnvoll in die Cloud geht und was nicht. Entscheidend sind Nutzen, Kosten, Sicherheit und regulatorische Anforderungen.' }, { q: 'Wie lange dauert die Entwicklung einer Cloud-Strategie?', a: 'In der Regel 5 bis 10 Arbeitstage bis zu Zielbild und Migrationspfad, je nach Größe der Systemlandschaft.' }],
+      en: [{ q: 'Does everything have to move to the cloud?', a: 'No. A cloud strategy defines what makes sense to move to the cloud and what does not, based on value, cost, security and regulatory requirements.' }, { q: 'How long does it take to develop a cloud strategy?', a: 'Typically 5 to 10 working days to a target picture and migration path, depending on the size of the system landscape.' }],
     },
   },
   {
@@ -247,8 +249,8 @@ export const services: ServicePage[] = [
       en: ['Clear fields of action with goals', 'Multi-year roadmap', 'Basis for investment decisions'],
     },
     faq: {
-      de: [{ q: 'Was ist der Unterschied zwischen Unternehmens- und Digitalstrategie?', a: 'Die Unternehmensstrategie legt Ziele und Märkte fest. Die Digitalstrategie beschreibt, wie digitale Lösungen, Daten und Technologie diese Ziele unterstützen.' }],
-      en: [{ q: 'What is the difference between corporate and digital strategy?', a: 'Corporate strategy defines goals and markets. Digital strategy describes how digital solutions, data and technology support these goals.' }],
+      de: [{ q: 'Was ist der Unterschied zwischen Unternehmens- und Digitalstrategie?', a: 'Die Unternehmensstrategie legt Ziele und Märkte fest. Die Digitalstrategie beschreibt, wie digitale Lösungen, Daten und Technologie diese Ziele unterstützen.' }, { q: 'Was ist ein Strategie-Check?', a: 'Eine Standortbestimmung in 2 Tagen: Ausgangslage, Portfolio-Sicht und die drei wichtigsten Handlungsfelder. Er ist ein schneller Einstieg, bevor größere Vorhaben beginnen.' }],
+      en: [{ q: 'What is the difference between corporate and digital strategy?', a: 'Corporate strategy defines goals and markets. Digital strategy describes how digital solutions, data and technology support these goals.' }, { q: 'What is a strategy check?', a: 'An assessment in 2 days: starting point, portfolio view and the three most important fields of action. It is a fast way in before larger initiatives start.' }],
     },
   },
   {
@@ -277,8 +279,8 @@ export const services: ServicePage[] = [
       en: ['Prioritised portfolio with clear decisions', 'Transparency on budget and capacity', 'Regular, traceable steering process'],
     },
     faq: {
-      de: [{ q: 'Wie viele Projekte sind zu viele?', a: 'Das hängt von der verfügbaren Kapazität ab. Ein Portfolio ist überlastet, wenn Projekte regelmäßig auf Ressourcen warten oder Prioritäten ständig wechseln.' }],
-      en: [{ q: 'How many projects are too many?', a: 'That depends on available capacity. A portfolio is overloaded when projects regularly wait for resources or priorities keep changing.' }],
+      de: [{ q: 'Wie viele Projekte sind zu viele?', a: 'Das hängt von der verfügbaren Kapazität ab. Ein Portfolio ist überlastet, wenn Projekte regelmäßig auf Ressourcen warten oder Prioritäten ständig wechseln.' }, { q: 'Was bringt Portfoliomanagement?', a: 'Weniger parallele Vorhaben, klare Prioritäten nach Nutzen, Aufwand und Risiko und ein Budget, das dort eingesetzt wird, wo es die größte Wirkung hat.' }],
+      en: [{ q: 'How many projects are too many?', a: 'That depends on available capacity. A portfolio is overloaded when projects regularly wait for resources or priorities keep changing.' }, { q: 'What does portfolio management deliver?', a: 'Fewer parallel initiatives, clear priorities by value, effort and risk, and a budget that is spent where it has the greatest impact.' }],
     },
   },
   {
@@ -307,8 +309,8 @@ export const services: ServicePage[] = [
       en: ['Transparent application landscape', 'Target architecture with migration steps', 'Traceable architecture decisions'],
     },
     faq: {
-      de: [{ q: 'Lohnt sich Enterprise Architecture auch für mittelständische Unternehmen?', a: 'Ja, in angepasster Form. Schon eine Capability Map und wenige klare Architekturprinzipien verbessern Investitionsentscheidungen spürbar.' }],
-      en: [{ q: 'Is enterprise architecture worthwhile for mid-sized companies?', a: 'Yes, in an adapted form. A capability map and a few clear architecture principles already improve investment decisions noticeably.' }],
+      de: [{ q: 'Lohnt sich Enterprise Architecture auch für mittelständische Unternehmen?', a: 'Ja, in angepasster Form. Schon eine Capability Map und wenige klare Architekturprinzipien verbessern Investitionsentscheidungen spürbar.' }, { q: 'Was ist eine Capability Map?', a: 'Eine Capability Map beschreibt, was ein Unternehmen fachlich können muss, unabhängig von Organisation und Systemen. Sie zeigt, wo Investitionen in IT den größten Beitrag leisten.' }],
+      en: [{ q: 'Is enterprise architecture worthwhile for mid-sized companies?', a: 'Yes, in an adapted form. A capability map and a few clear architecture principles already improve investment decisions noticeably.' }, { q: 'What is a capability map?', a: 'A capability map describes what a company must be able to do in business terms, independent of organisation and systems. It shows where IT investments contribute most.' }],
     },
   },
   {
@@ -337,8 +339,8 @@ export const services: ServicePage[] = [
       en: ['Clear goals, milestones and responsibilities', 'Measurable process improvements', 'Teams that apply new methods confidently'],
     },
     faq: {
-      de: [{ q: 'Was bringt Lean Six Sigma in digitalen Projekten?', a: 'Lean Six Sigma schafft eine faktenbasierte Sicht auf Prozesse. So wird vor der Digitalisierung geklärt, welcher Prozess verbessert werden soll und woran der Erfolg gemessen wird.' }],
-      en: [{ q: 'What does Lean Six Sigma add to digital projects?', a: 'Lean Six Sigma creates a fact-based view of processes. This clarifies before digitalisation which process is to be improved and how success will be measured.' }],
+      de: [{ q: 'Was bringt Lean Six Sigma in digitalen Projekten?', a: 'Lean Six Sigma schafft eine faktenbasierte Sicht auf Prozesse. So wird vor der Digitalisierung geklärt, welcher Prozess verbessert werden soll und woran der Erfolg gemessen wird.' }, { q: 'Wann lohnt sich eine Projektbegleitung?', a: 'Wenn sich Projekte verzögern, Ziele verschieben oder Teams mit neuen Methoden arbeiten, ohne darin sicher zu sein. Eine erfahrene Begleitung schafft Klarheit, Tempo und Verbindlichkeit.' }],
+      en: [{ q: 'What does Lean Six Sigma add to digital projects?', a: 'Lean Six Sigma creates a fact-based view of processes. This clarifies before digitalisation which process is to be improved and how success will be measured.' }, { q: 'When is project support worthwhile?', a: 'When projects are delayed, goals keep shifting or teams work with new methods without being confident in them. Experienced support creates clarity, pace and commitment.' }],
     },
   },
   {
@@ -367,8 +369,8 @@ export const services: ServicePage[] = [
       en: ['Tested prototype (product, service or process)', 'Insights from real user tests', 'Shared team decision on how to proceed'],
     },
     faq: {
-      de: [{ q: 'Für welche Themen eignet sich ein Design Sprint?', a: 'Für klar umrissene Fragen zu Produkten, Services, Prozessen oder digitalen Lösungen, bei denen schnell eine fundierte Entscheidung gebraucht wird.' }],
-      en: [{ q: 'Which topics are suitable for a design sprint?', a: 'Clearly defined questions about products, services, processes or digital solutions where a well-founded decision is needed quickly.' }],
+      de: [{ q: 'Für welche Themen eignet sich ein Design Sprint?', a: 'Für klar umrissene Fragen zu Produkten, Services, Prozessen oder digitalen Lösungen, bei denen schnell eine fundierte Entscheidung gebraucht wird.' }, { q: 'Wie lange dauert ein Design Sprint?', a: '5 Tage. Hinzu kommen Vor- und Nachbereitung, damit Fragestellung, Team und Testpersonen vorab feststehen und die Ergebnisse danach umgesetzt werden.' }],
+      en: [{ q: 'Which topics are suitable for a design sprint?', a: 'Clearly defined questions about products, services, processes or digital solutions where a well-founded decision is needed quickly.' }, { q: 'How long does a design sprint take?', a: '5 days, plus preparation and follow-up so that the question, team and test users are set beforehand and the results are acted on afterwards.' }],
     },
   },
   {
@@ -589,5 +591,117 @@ export const insights = {
     title: 'Insights: questions on AI, data and digital transformation',
     description: 'Answers to common questions on AI strategy, data integration, cloud strategy, portfolio management and enterprise architecture.',
     lead: 'Short answers to questions that frequently come up in projects.',
+  },
+};
+
+// "Auf einen Blick": answer-first facts per service (BLUF), shown as a table
+// on each service page and in the overview table on the home page.
+export interface Facts { audience: string; duration: string; format: string; outcome: string }
+
+export const factLabels = {
+  de: { title: 'Auf einen Blick', service: 'Leistung', audience: 'Für wen', duration: 'Dauer', format: 'Format', outcome: 'Ergebnis' },
+  en: { title: 'At a glance', service: 'Service', audience: 'For whom', duration: 'Duration', format: 'Format', outcome: 'Result' },
+};
+
+export const serviceFacts: Record<string, Record<Lang, Facts>> = {
+  ai: {
+    de: { audience: 'Geschäftsführung, CIO/CDO, Bereichsleitung', duration: '5 bis 10 Arbeitstage bis zur abgestimmten Roadmap', format: 'Workshops mit Management und Fachbereichen, Analyse von Daten und Prozessen', outcome: 'Priorisierte Use Cases, Business Cases, Roadmap und KI-Governance' },
+    en: { audience: 'Management, CIO/CDO, heads of department', duration: '5 to 10 working days to an agreed roadmap', format: 'Workshops with management and business units, analysis of data and processes', outcome: 'Prioritised use cases, business cases, roadmap and AI governance' },
+  },
+  data: {
+    de: { audience: 'CIO/CDO, IT-Leitung, Fachbereiche mit Datenverantwortung', duration: '5 bis 10 Arbeitstage bis zum abgestimmten Zielbild', format: 'Analyse der Systemlandschaft (z. B. ERP, CRM, PDM), Workshops', outcome: 'Zielbild für Datenintegration, gemeinsames Datenmodell (Ontologie) und Umsetzungsplan' },
+    en: { audience: 'CIO/CDO, IT management, business units with data responsibility', duration: '5 to 10 working days to an agreed target picture', format: 'Analysis of the system landscape (e.g. ERP, CRM, PDM), workshops', outcome: 'Target picture for data integration, shared data model (ontology) and implementation plan' },
+  },
+  cloud: {
+    de: { audience: 'CIO, IT-Leitung, Geschäftsführung', duration: '5 bis 10 Arbeitstage bis zu Zielbild und Migrationspfad', format: 'Bestandsaufnahme, Workshops, Bewertung von Nutzen, Kosten und Risiken', outcome: 'Cloud-Strategie, Zielbild und Migrationspfad' },
+    en: { audience: 'CIO, IT management, executive management', duration: '5 to 10 working days to target picture and migration path', format: 'Inventory, workshops, assessment of value, cost and risk', outcome: 'Cloud strategy, target picture and migration path' },
+  },
+  strategy: {
+    de: { audience: 'Geschäftsführung, Vorstand, Strategieverantwortliche', duration: 'Strategie-Check in 2 Tagen, Strategieentwicklung je nach Umfang', format: 'Workshops mit dem Management, Standortbestimmung', outcome: 'Klare Ziele, die drei wichtigsten Handlungsfelder und ein Umsetzungsplan' },
+    en: { audience: 'Executive management, board, strategy owners', duration: 'Strategy check in 2 days, strategy development depending on scope', format: 'Workshops with management, assessment of the current position', outcome: 'Clear goals, the three most important fields of action and an implementation plan' },
+  },
+  portfolio: {
+    de: { audience: 'Geschäftsführung, PMO, CIO', duration: 'Erste Portfolio-Sicht im Strategie-Check (2 Tage), Aufbau danach schrittweise', format: 'Bestandsaufnahme der Vorhaben, Bewertungsworkshops, Steuerungsrunden', outcome: 'Priorisiertes Portfolio mit klaren Entscheidungen und gezielter Budgetzuordnung' },
+    en: { audience: 'Executive management, PMO, CIO', duration: 'First portfolio view in the strategy check (2 days), then built up step by step', format: 'Inventory of initiatives, evaluation workshops, steering meetings', outcome: 'Prioritised portfolio with clear decisions and targeted budget allocation' },
+  },
+  ea: {
+    de: { audience: 'CIO, IT-Leitung, Architekturverantwortliche', duration: 'Start mit einer Capability Map, Ausbau schrittweise je nach Umfang', format: 'Workshops, Analyse der Systemlandschaft, Aufbau eines Architekturgremiums', outcome: 'Capability Map, Zielarchitektur und klare Architekturentscheidungen' },
+    en: { audience: 'CIO, IT management, architecture owners', duration: 'Start with a capability map, then expanded step by step depending on scope', format: 'Workshops, analysis of the system landscape, set-up of an architecture board', outcome: 'Capability map, target architecture and clear architecture decisions' },
+  },
+  delivery: {
+    de: { audience: 'Projekt- und Programmverantwortliche, Führungskräfte, Teams', duration: 'Laufend, nach Bedarf', format: 'Sparring, Projektführung, Coaching von Führung und Teams', outcome: 'Projekte, die liefern, und Teams, die sicher mit neuen Methoden arbeiten' },
+    en: { audience: 'Project and programme owners, leaders, teams', duration: 'Ongoing, as needed', format: 'Sparring, project leadership, coaching of leaders and teams', outcome: 'Projects that deliver and teams that work confidently with new methods' },
+  },
+  sprints: {
+    de: { audience: 'Verantwortliche für Produkte, Services und Prozesse mit einer konkreten Fragestellung', duration: '5 Tage', format: 'Moderierter Workshop mit interdisziplinärem Team und Test mit echten Nutzern', outcome: 'Getesteter Prototyp und eine fundierte Entscheidung über das weitere Vorgehen' },
+    en: { audience: 'Owners of products, services and processes with a specific question', duration: '5 days', format: 'Facilitated workshop with a cross-functional team and a test with real users', outcome: 'Tested prototype and a well-founded decision on how to proceed' },
+  },
+  prototypes: {
+    de: { audience: 'Unternehmen, die aus einer Idee schnell eine einsatzfähige Lösung machen wollen', duration: 'Workshop oder Sprint (bis zu 5 Tage), danach Ausbau in Iterationen', format: 'Workshop, Design Sprint oder Bootcamp, Entwicklung mit Entwicklern und Softwarearchitekten', outcome: 'Einsatzfähige digitale Lösung im Markt oder im Betrieb' },
+    en: { audience: 'Companies that want to turn an idea into a working solution fast', duration: 'Workshop or sprint (up to 5 days), then development in iterations', format: 'Workshop, design sprint or bootcamp, development with developers and software architects', outcome: 'Working digital solution in the market or in operation' },
+  },
+};
+
+// Home page: overview table and FAQ (answer first, short and quotable).
+export const homeExtra = {
+  de: {
+    overviewTitle: 'Leistungen im Überblick',
+    overviewLead: 'Was jede Leistung liefert, für wen sie gedacht ist und wie schnell sie wirkt.',
+    faq: [
+      { q: 'Wofür steht Esbjörn Gerking Digital!?', a: 'Für Digital Leadership mit Umsetzung: KI-, Daten- und Cloud-Strategie, Portfoliomanagement, Enterprise Architecture und die Begleitung digitaler Projekte bis zur laufenden Lösung. Seit 2005.' },
+      { q: 'Für welche Unternehmen arbeitet Esbjörn Gerking?', a: 'Für mittelständische und große Unternehmen, die Strategie und digitale Lösungen zusammenbringen wollen, im DACH-Raum und international. Branchenschwerpunkt sind Maschinenbau und Industrie.' },
+      { q: 'Wie schnell gibt es erste Ergebnisse?', a: 'Ein Strategie-Check dauert 2 Tage, eine KI-, Daten- oder Cloud-Strategie 5 bis 10 Arbeitstage und ein Design Sprint 5 Tage. Danach liegen Entscheidungen und ein Umsetzungsplan vor.' },
+      { q: 'Wie läuft die Zusammenarbeit ab?', a: 'In vier Schritten: Klären, Entscheiden, Liefern, Verankern. Kunden arbeiten direkt mit Esbjörn Gerking, bei Bedarf ergänzt um Entwickler und Softwarearchitekten für die Umsetzung.' },
+      { q: 'Wie beginnt eine Zusammenarbeit?', a: 'Mit einem unverbindlichen Gespräch per E-Mail oder Telefon. Darin wird geklärt, wo sich am schnellsten Wirkung erzielen lässt.' },
+    ],
+  },
+  en: {
+    overviewTitle: 'Services at a glance',
+    overviewLead: 'What each service delivers, who it is for and how fast it takes effect.',
+    faq: [
+      { q: 'What does Esbjörn Gerking Digital! stand for?', a: 'Digital leadership with delivery: AI, data and cloud strategy, portfolio management, enterprise architecture and support for digital projects through to a running solution. Since 2005.' },
+      { q: 'Which companies does Esbjörn Gerking work for?', a: 'Mid-sized and large companies that want to bring strategy and digital solutions together, in the DACH region and internationally. The industry focus is manufacturing and industry.' },
+      { q: 'How quickly are first results available?', a: 'A strategy check takes 2 days, an AI, data or cloud strategy 5 to 10 working days and a design sprint 5 days. Decisions and an implementation plan are then in place.' },
+      { q: 'How does the collaboration work?', a: 'In four steps: clarify, decide, deliver, embed. Clients work directly with Esbjörn Gerking, supplemented by developers and software architects for delivery where needed.' },
+      { q: 'How does a collaboration start?', a: 'With an initial conversation by email or phone, which clarifies where impact can be achieved fastest.' },
+    ],
+  },
+};
+
+// Industry page: challenge table and FAQ.
+export const industryExtra = {
+  de: {
+    tableTitle: 'Typische Herausforderungen und was hilft',
+    cols: ['Herausforderung', 'Wie es sich zeigt', 'Was hilft'],
+    rows: [
+      ['Zu viele Initiativen, zu wenig Wirkung', 'Viele parallele Projekte, wenig Fortschritt, verteiltes Budget', 'Priorisiertes Portfolio mit klaren Entscheidungen'],
+      ['KI ohne Richtung', 'Piloten und Tools ohne Business Case', 'KI-Strategie mit Use-Case-Roadmap und Governance'],
+      ['Daten in Silos', 'ERP, CRM und PDM sprechen nicht miteinander', 'Zielbild für Datenintegration und gemeinsames Datenmodell'],
+      ['Cloud ohne Plan', 'Gewachsene Landschaft, steigende Kosten', 'Cloud-Strategie und Migrationspfad'],
+      ['IT-Landschaft passt nicht zur Strategie', 'Systeme und Prozesse wachsen unkoordiniert', 'Enterprise Architecture als Steuerungsinstrument'],
+      ['Strategie bleibt auf Folien', 'Gute Pläne, schwache Umsetzung', 'Projektführung, Coaching und digitale Prototypen'],
+    ],
+    faq: [
+      { q: 'Wo bringt KI im Maschinenbau den schnellsten Nutzen?', a: 'Häufig dort, wo viel Wissen in Dokumenten und Systemen steckt: bei Angebotserstellung, Variantenkonfiguration, technischer Dokumentation und Serviceeinsätzen. Voraussetzung sind verlässlich integrierte Daten aus ERP, PDM und CRM.' },
+      { q: 'Warum ist Datenintegration in der Industrie so wichtig?', a: 'Weil Konstruktion, Vertrieb, Fertigung und Service oft mit unterschiedlichen Daten arbeiten. Erst ein gemeinsames Datenmodell macht Prozesse durchgängig und KI-Anwendungen zuverlässig.' },
+      { q: 'Wie startet ein Industrieunternehmen am besten?', a: 'Mit einem Strategie-Check in 2 Tagen oder einer KI-, Daten- oder Cloud-Strategie in 5 bis 10 Arbeitstagen. Danach liegen Prioritäten und ein Umsetzungsplan vor.' },
+    ],
+  },
+  en: {
+    tableTitle: 'Typical challenges and what helps',
+    cols: ['Challenge', 'How it shows', 'What helps'],
+    rows: [
+      ['Too many initiatives, too little impact', 'Many parallel projects, little progress, scattered budget', 'Prioritised portfolio with clear decisions'],
+      ['AI without direction', 'Pilots and tools without a business case', 'AI strategy with use case roadmap and governance'],
+      ['Data in silos', 'ERP, CRM and PDM do not talk to each other', 'Target picture for data integration and a shared data model'],
+      ['Cloud without a plan', 'Evolved landscape, rising costs', 'Cloud strategy and migration path'],
+      ['IT landscape does not fit the strategy', 'Systems and processes grow uncoordinated', 'Enterprise architecture as a steering instrument'],
+      ['Strategy stays on slides', 'Good plans, weak delivery', 'Project leadership, coaching and digital prototypes'],
+    ],
+    faq: [
+      { q: 'Where does AI deliver value fastest in manufacturing?', a: 'Often where a lot of knowledge sits in documents and systems: quotation, variant configuration, technical documentation and field service. This requires reliably integrated data from ERP, PDM and CRM.' },
+      { q: 'Why is data integration so important in industry?', a: 'Because engineering, sales, production and service often work with different data. Only a shared data model makes processes consistent and AI applications reliable.' },
+      { q: 'What is the best way for an industrial company to start?', a: 'With a strategy check in 2 days or an AI, data or cloud strategy in 5 to 10 working days. Priorities and an implementation plan are then in place.' },
+    ],
   },
 };

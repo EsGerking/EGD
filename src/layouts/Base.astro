@@ -10,9 +10,10 @@ interface Props {
   altPath: string; // same page in the other language
   jsonld?: object[];
   noindex?: boolean;
+  pageType?: string; // schema.org WebPage subtype, e.g. AboutPage, ContactPage, ProfilePage
 }
 
-const { lang, title, description, path, altPath, jsonld = [], noindex = false } = Astro.props;
+const { lang, title, description, path, altPath, jsonld = [], noindex = false, pageType = 'WebPage' } = Astro.props;
 const t = ui[lang];
 const other: Lang = lang === 'de' ? 'en' : 'de';
 const site = 'https://www.egerking.com';
@@ -21,33 +22,82 @@ const deUrl = site + (lang === 'de' ? path : altPath).replace(/^\/$/, '');
 const enUrl = site + (lang === 'en' ? path : altPath);
 const fullTitle = path === '/' || path === '/en' ? `${title} | ${person.brand}` : `${title} | ${person.short}`;
 
+const today = new Date().toISOString().slice(0, 10);
 const orgLd = {
   '@context': 'https://schema.org',
   '@graph': [
     {
+      '@type': 'WebSite',
+      '@id': `${site}/#website`,
+      url: site,
+      name: person.brand,
+      alternateName: 'EGD!',
+      inLanguage: ['de', 'en'],
+      publisher: { '@id': `${site}/#business` },
+    },
+    {
+      '@type': pageType,
+      '@id': `${canonical}#webpage`,
+      url: canonical,
+      name: fullTitle,
+      description,
+      inLanguage: lang,
+      isPartOf: { '@id': `${site}/#website` },
+      about: { '@id': `${site}/#business` },
+      author: { '@id': `${site}/#person` },
+      dateModified: today,
+      primaryImageOfPage: `${site}/img/og.jpg`,
+      ...(pageType === 'ProfilePage' ? { mainEntity: { '@id': `${site}/#person` } } : {}),
+    },
+    {
       '@type': 'Person',
       '@id': `${site}/#person`,
       name: person.name,
-      url: site,
+      url: site + (lang === 'de' ? '/ueber-mich' : '/en/about'),
       jobTitle: lang === 'de' ? 'Digital Leader für Strategie, KI und Umsetzung' : 'Digital leader for strategy, AI and delivery',
+      description: lang === 'de' ? 'Erfahrener Digital Leader für KI-, Daten- und Cloud-Strategie, Portfoliomanagement, Enterprise Architecture und die Umsetzung digitaler Projekte. Branchenschwerpunkt Maschinenbau und Industrie.' : 'Experienced digital leader for AI, data and cloud strategy, portfolio management, enterprise architecture and delivery of digital projects. Industry focus: manufacturing and industry.',
       sameAs: [person.linkedin],
       image: `${site}/img/portrait-800.webp`,
-      knowsAbout: ['AI strategy', 'Data integration', 'Ontology', 'Cloud strategy', 'Enterprise architecture', 'Portfolio management', 'Lean Six Sigma', 'Design sprints', 'Manufacturing'],
-      hasCredential: ['Lean Six Sigma Black Belt', 'M.A. Digital Management (Hyper Island)', 'Design Sprint Facilitator'],
+      knowsLanguage: ['de', 'en'],
+      knowsAbout: ['Digital strategy', 'AI strategy', 'Data integration', 'Ontology', 'Cloud strategy', 'Enterprise architecture', 'Portfolio management', 'Lean Six Sigma', 'Design sprints', 'Digital prototypes', 'Manufacturing', 'Industry'],
+      alumniOf: [
+        { '@type': 'CollegeOrUniversity', name: 'Hyper Island' },
+        { '@type': 'CollegeOrUniversity', name: 'Universität zu Köln' },
+      ],
+      hasCredential: [
+        { '@type': 'EducationalOccupationalCredential', credentialCategory: 'degree', name: 'M.A. Digital Management', recognizedBy: { '@type': 'CollegeOrUniversity', name: 'Hyper Island' } },
+        { '@type': 'EducationalOccupationalCredential', credentialCategory: 'certificate', name: 'Lean Six Sigma Black Belt' },
+        { '@type': 'EducationalOccupationalCredential', credentialCategory: 'certificate', name: 'Design Sprint Facilitator' },
+        { '@type': 'EducationalOccupationalCredential', credentialCategory: 'certificate', name: 'Innovation Management (ISO 56002)' },
+        { '@type': 'EducationalOccupationalCredential', credentialCategory: 'certificate', name: 'Coach (DVNLP)' },
+      ],
       worksFor: { '@id': `${site}/#business` },
     },
     {
       '@type': 'ProfessionalService',
       '@id': `${site}/#business`,
       name: person.brand,
+      alternateName: 'EGD!',
       url: site,
+      logo: `${site}/favicon.svg`,
+      image: `${site}/img/og.jpg`,
+      description: lang === 'de' ? 'Digital Leadership mit Umsetzung: KI-, Daten- und Cloud-Strategie, Portfoliomanagement, Enterprise Architecture, Design Sprints und digitale Prototypen.' : 'Digital leadership with delivery: AI, data and cloud strategy, portfolio management, enterprise architecture, design sprints and digital prototypes.',
       email: person.email,
       telephone: person.phone,
       founder: { '@id': `${site}/#person` },
       foundingDate: '2005',
+      sameAs: [person.linkedin],
       address: { '@type': 'PostalAddress', streetAddress: person.street, postalCode: person.zip, addressLocality: person.city, addressCountry: person.country },
       areaServed: ['DE', 'AT', 'CH', 'EU'],
       knowsLanguage: ['de', 'en'],
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: t.services,
+        itemListElement: services.map((s) => ({
+          '@type': 'Offer',
+          itemOffered: { '@type': 'Service', '@id': `${site}${href(lang, s.slug[lang])}#service`, name: s.nav[lang], url: site + href(lang, s.slug[lang]) },
+        })),
+      },
     },
   ],
 };

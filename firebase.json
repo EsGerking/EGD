@@ -8,7 +8,11 @@
     "redirects": [
       { "source": "/digital-beratung", "destination": "/strategieberatung", "type": 301 },
       { "source": "/start", "destination": "/", "type": 301 },
-      { "source": "/blank", "destination": "/", "type": 301 }
+      { "source": "/blank", "destination": "/", "type": 301 },
+      { "source": "/home", "destination": "/", "type": 301 },
+      { "source": "/index", "destination": "/", "type": 301 },
+      { "source": "/sitemap.xml", "destination": "/sitemap-index.xml", "type": 301 },
+      { "source": "/pages-sitemap.xml", "destination": "/sitemap-index.xml", "type": 301 }
     ],
     "headers": [
       { "source": "**/*.@(css|js|svg|png|jpg|webp|woff2)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },

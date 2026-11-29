@@ -2,10 +2,12 @@
 import CtaBand from './CtaBand.astro';
 import Photo from './Photo.astro';
 import { serviceImage } from '../data/images';
-import { services, ui, href, type Lang, type ServicePage } from '../data/site';
+import { services, ui, href, serviceFacts, factLabels, type Lang, type ServicePage } from '../data/site';
 const { lang, svc } = Astro.props as { lang: Lang; svc: ServicePage };
 const t = ui[lang];
 const others = services.filter((s) => s.key !== svc.key);
+const facts = serviceFacts[svc.key]?.[lang];
+const fl = factLabels[lang];
 ---
 <section class="page-head has-media">
   <div class="wrap head-grid">
@@ -19,6 +21,17 @@ const others = services.filter((s) => s.key !== svc.key);
 <section class="section">
   <div class="wrap">
     <p class="definition">{svc.definition[lang]}</p>
+    {facts && (
+      <table class="facts">
+        <caption>{fl.title}</caption>
+        <tbody>
+          <tr><th scope="row">{fl.audience}</th><td>{facts.audience}</td></tr>
+          <tr><th scope="row">{fl.duration}</th><td>{facts.duration}</td></tr>
+          <tr><th scope="row">{fl.format}</th><td>{facts.format}</td></tr>
+          <tr><th scope="row">{fl.outcome}</th><td>{facts.outcome}</td></tr>
+        </tbody>
+      </table>
+    )}
     {svc.process && (
       <figure class="process" aria-label={svc.process.title[lang]}>
         <figcaption>{svc.process.title[lang]}</figcaption>

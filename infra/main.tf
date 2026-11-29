@@ -31,6 +31,8 @@ resource "google_firebase_hosting_site" "site" {
   site_id  = var.site_id
 }
 
+# The apex domain redirects (301) to www, the canonical host of the old Wix
+# site and of all page canonicals, so search rankings carry over.
 resource "google_firebase_hosting_custom_domain" "domains" {
   provider              = google-beta
   for_each              = toset(var.custom_domains)
@@ -38,6 +40,7 @@ resource "google_firebase_hosting_custom_domain" "domains" {
   site_id               = google_firebase_hosting_site.site.site_id
   custom_domain         = each.value
   wait_dns_verification = false
+  redirect_target       = contains(var.custom_domains, "www.${each.value}") ? "www.${each.value}" : null
 }
 
 # --- Keyless deploys from GitHub Actions (Workload Identity Federation) ---

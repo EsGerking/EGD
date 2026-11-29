@@ -13,6 +13,15 @@
 - [Design sprints](https://www.egerking.com/en/design-sprints): five-day sprints with prototype and user test
 - [Digital prototypes](https://www.egerking.com/en/digital-prototypes): prototypes from workshops, design sprints and bootcamps, developed into market-ready digital products with developers and software architects
 
+## Formats and durations
+| Format | Duration | Result |
+|---|---|---|
+| Strategy check | 2 days | Current position, portfolio view, three most important fields of action |
+| AI, data or cloud strategy | 5 to 10 working days | Target picture, roadmap, business case, governance |
+| Design sprint | 5 days | Tested prototype and a well-founded decision |
+| Digital prototype | Workshop or sprint (up to 5 days), then iterations | Working digital solution in the market or in operation |
+| Project support and coaching | Ongoing | Projects that deliver, confident teams |
+
 ## About
 - [About Esbjörn Gerking](https://www.egerking.com/en/about): M.A. Digital Management (Hyper Island), Lean Six Sigma Black Belt, Design Sprint Facilitator, ISO 56002, DVNLP coach. Own practice since 2005.
 - [Manufacturing and industry](https://www.egerking.com/en/manufacturing-industry)

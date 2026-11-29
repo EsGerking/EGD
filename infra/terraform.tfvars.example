@@ -1,5 +1,5 @@
 project_id         = "YOUR-GCP-PROJECT-ID"
 site_id            = "egerking"
-custom_domains     = [] # later: ["www.egerking.com", "egerking.com"]
+custom_domains     = [] # later: ["egerking.com", "www.egerking.com"] (apex redirects to www)
 billing_account    = "" # e.g. "XXXXXX-XXXXXX-XXXXXX" to enable the cost budget
 monthly_budget_eur = 10
