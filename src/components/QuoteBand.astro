@@ -1,0 +1,15 @@
+---
+// Full-bleed aerial photo with a guiding statement, as a calm pause between sections.
+import { images } from '../data/images';
+import type { Lang } from '../data/site';
+interface Props { image: string; lang: Lang; quote: { q: string; a: string } }
+const { image, quote } = Astro.props;
+const img = images[image];
+---
+<section class="quote-band">
+  <img class="qb-img" src={`/img/${img.file}-1600.webp`} srcset={`/img/${img.file}-800.webp 800w, /img/${img.file}-1600.webp 1600w`} sizes="100vw" width="1600" height="1066" alt="" loading="lazy" decoding="async" />
+  <figure class="wrap qb-text">
+    <blockquote><p>{quote.q}</p></blockquote>
+    <figcaption>{quote.a}</figcaption>
+  </figure>
+</section>
