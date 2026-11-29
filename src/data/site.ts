@@ -34,22 +34,22 @@ export const person = {
 
 export const qualifications: Record<Lang, string[]> = {
   de: [
-    'M.A. Digital Management, Hyper Island (2020)',
+    'M.A. Digital Management, Hyper Island',
     'Studium der Volks- und Betriebswirtschaftslehre, Universität zu Köln',
-    'Lean Six Sigma Black Belt (2015)',
-    'Design Sprint Facilitator (2020)',
-    'Innovationsmanagement nach ISO 56002 (2021)',
-    'Coach nach DVNLP (2017), NLP Master (2018)',
-    'Design and Facilitating Learning Spaces, KAOSPILOT (2019)',
+    'Lean Six Sigma Black Belt',
+    'Design Sprint Facilitator',
+    'Innovationsmanagement nach ISO 56002',
+    'Coach nach DVNLP, NLP Master',
+    'Design and Facilitating Learning Spaces, KAOSPILOT',
   ],
   en: [
-    'M.A. Digital Management, Hyper Island (2020)',
+    'M.A. Digital Management, Hyper Island',
     'Studies in economics and business administration, University of Cologne',
-    'Lean Six Sigma Black Belt (2015)',
-    'Design Sprint Facilitator (2020)',
-    'Innovation Management according to ISO 56002 (2021)',
-    'Certified coach (DVNLP, 2017), NLP Master (2018)',
-    'Design and Facilitating Learning Spaces, KAOSPILOT (2019)',
+    'Lean Six Sigma Black Belt',
+    'Design Sprint Facilitator',
+    'Innovation Management according to ISO 56002',
+    'Certified coach (DVNLP), NLP Master',
+    'Design and Facilitating Learning Spaces, KAOSPILOT',
   ],
 };
 
