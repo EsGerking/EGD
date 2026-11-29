@@ -347,7 +347,11 @@ a:hover { color: var(--accent); }
 .hs { position: relative; height: 100svh; min-height: 560px; max-height: 1000px; overflow: hidden; background: var(--navy); color: #fff; }
 .hs-radio { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .hs-track { display: flex; height: 100%; transition: transform 0.9s ease; }
-.hs:focus-within .hs-track, .hs:focus-within .hs-dot::before { animation-play-state: paused; }
+/* Keyboard focus inside the carousel stops the autoplay and shows the first
+   slide (where the focusable buttons are) instead of freezing mid-transition. */
+.hs:focus-within .hs-track { animation: none; transform: translateX(0); }
+.hs:focus-within .hs-dot::before { animation: none; }
+.hs:focus-within:not(:has(.hs-radio:checked)) .hs-dot-0::before { background: #fff; transform: scale(1.35); }
 .hs-slide { position: relative; height: 100%; display: flex; align-items: center; }
 .hs-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .hs-slide::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(19,41,75,0.78) 0%, rgba(19,41,75,0.45) 55%, rgba(19,41,75,0.15) 100%); }
