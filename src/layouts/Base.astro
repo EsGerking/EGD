@@ -33,7 +33,7 @@ const orgLd = {
       sameAs: [person.linkedin],
       image: `${site}/img/portrait-800.webp`,
       knowsAbout: ['AI strategy', 'Data integration', 'Ontology', 'Cloud strategy', 'Enterprise architecture', 'Portfolio management', 'Lean Six Sigma', 'Design sprints', 'Manufacturing'],
-      hasCredential: ['Lean Six Sigma Black Belt', 'M.A. Digital Management (Hyper Island)', 'Design Sprint Facilitator (AJ&Smart)'],
+      hasCredential: ['Lean Six Sigma Black Belt', 'M.A. Digital Management (Hyper Island)', 'Design Sprint Facilitator'],
       worksFor: { '@id': `${site}/#business` },
     },
     {
@@ -53,8 +53,10 @@ const orgLd = {
 };
 const allLd = [orgLd, ...jsonld];
 const navServices = services.map((s) => ({ label: s.nav[lang], url: href(lang, s.slug[lang]) }));
-const nav = [
+const navIndustries = [
   { label: lang === 'de' ? 'Maschinenbau & Industrie' : 'Manufacturing & Industry', url: href(lang, pages.industry[lang]) },
+];
+const nav = [
   { label: lang === 'de' ? 'Projekte' : 'Projects', url: href(lang, pages.projects[lang]) },
   { label: lang === 'de' ? 'Über' : 'About', url: href(lang, pages.about[lang]) },
   { label: 'Insights', url: href(lang, pages.insights[lang]) },
@@ -106,7 +108,16 @@ const isActive = (u: string) => path === u;
               </ul>
             </div>
             <ul class="nav-main">
-              {nav.map((n) => <li><a href={n.url} aria-current={isActive(n.url) ? 'page' : undefined}>{n.label}</a></li>)}
+              {nav.slice(0, 1).map((n) => <li><a href={n.url} aria-current={isActive(n.url) ? 'page' : undefined}>{n.label}</a></li>)}
+            </ul>
+            <div class="nav-group">
+              <span class="nav-label">{lang === 'de' ? 'Branchen' : 'Industries'}</span>
+              <ul>
+                {navIndustries.map((n) => <li><a href={n.url} aria-current={isActive(n.url) ? 'page' : undefined}>{n.label}</a></li>)}
+              </ul>
+            </div>
+            <ul class="nav-main">
+              {nav.slice(1).map((n) => <li><a href={n.url} aria-current={isActive(n.url) ? 'page' : undefined}>{n.label}</a></li>)}
             </ul>
             <div class="nav-actions">
               <a class="lang" href={altPath} hreflang={other} lang={other}>{t.otherLang}</a>
@@ -123,7 +134,7 @@ const isActive = (u: string) => path === u;
       <div class="wrap footer-grid">
         <div>
           <p class="footer-brand">{person.brand}</p>
-          <p>{lang === 'de' ? 'Momentum für Strategie, KI und digitale Projekte in Maschinenbau und Industrie.' : 'Momentum for strategy, AI and digital projects in manufacturing and industry.'}</p>
+          <p>{lang === 'de' ? 'Momentum für Strategie, KI und digitale Projekte.' : 'Momentum for strategy, AI and digital projects.'}</p>
         </div>
         <div>
           <p class="footer-head">{t.services}</p>

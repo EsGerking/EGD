@@ -39,7 +39,7 @@ export const qualifications: Record<Lang, string[]> = {
     'M.A. Digital Management, Hyper Island (2020)',
     'Studium der Volks- und Betriebswirtschaftslehre, Universität zu Köln',
     'Lean Six Sigma Black Belt (2015)',
-    'Design Sprint Facilitator, AJ&Smart (2020)',
+    'Design Sprint Facilitator (2020)',
     'Innovationsmanagement nach ISO 56002 (2021)',
     'Coach nach DVNLP (2017), NLP Master (2018)',
     'Design and Facilitating Learning Spaces, KAOSPILOT (2019)',
@@ -48,7 +48,7 @@ export const qualifications: Record<Lang, string[]> = {
     'M.A. Digital Management, Hyper Island (2020)',
     'Studies in economics and business administration, University of Cologne',
     'Lean Six Sigma Black Belt (2015)',
-    'Design Sprint Facilitator, AJ&Smart (2020)',
+    'Design Sprint Facilitator (2020)',
     'Innovation Management according to ISO 56002 (2021)',
     'Certified coach (DVNLP, 2017), NLP Master (2018)',
     'Design and Facilitating Learning Spaces, KAOSPILOT (2019)',
@@ -121,10 +121,10 @@ export const services: ServicePage[] = [
     key: 'ai',
     slug: { de: 'ki-strategie', en: 'ai-strategy' },
     nav: { de: 'KI-Strategie', en: 'AI Strategy' },
-    title: { de: 'KI-Strategie für Industrieunternehmen', en: 'AI strategy for industrial companies' },
+    title: { de: 'KI-Strategie mit messbarer Wirkung', en: 'AI strategy with measurable impact' },
     description: {
-      de: 'KI-Strategie entwickeln: Use Cases priorisieren, Business Cases bewerten, Governance festlegen und KI in Geschäftsprozesse überführen. Beratung für Maschinenbau und Industrie.',
-      en: 'Developing an AI strategy: prioritising use cases, assessing business cases, defining governance and bringing AI into business processes. Advisory for manufacturing and industry.',
+      de: 'KI-Strategie entwickeln: Use Cases priorisieren, Business Cases bewerten, Governance festlegen und KI in Geschäftsprozesse überführen, auch in Maschinenbau und Industrie.',
+      en: 'Developing an AI strategy: prioritising use cases, assessing business cases, defining governance and bringing AI into business processes, including in manufacturing and industry.',
     },
     definition: {
       de: 'Eine KI-Strategie legt fest, wo künstliche Intelligenz im Unternehmen messbaren Nutzen stiftet, in welcher Reihenfolge Anwendungsfälle umgesetzt werden und welche Daten, Rollen und Regeln dafür nötig sind. Sie verbindet die Unternehmensstrategie mit konkreten, finanzierbaren Vorhaben.',
@@ -145,12 +145,12 @@ export const services: ServicePage[] = [
     faq: {
       de: [
         { q: 'Wie startet man eine KI-Strategie?', a: 'Mit einer Standortbestimmung: Welche Ziele verfolgt das Unternehmen, welche Daten liegen vor und welche Prozesse haben das größte Potenzial? Daraus entsteht eine priorisierte Liste von Anwendungsfällen, die in eine Roadmap überführt wird.' },
-        { q: 'Wie lange dauert die Entwicklung einer KI-Strategie?', a: 'Je nach Größe und Ausgangslage in der Regel vier bis acht Wochen bis zu einer abgestimmten Roadmap.' },
+        { q: 'Wie lange dauert die Entwicklung einer KI-Strategie?', a: 'Je nach Größe und Ausgangslage in der Regel 5 bis 10 Arbeitstage bis zu einer abgestimmten Roadmap. Das gilt ebenso für eine Daten- oder Cloud-Strategie.' },
         { q: 'Welche Rolle spielen KI-Agenten?', a: 'KI-Agenten können wiederkehrende Aufgaben in Prozessen übernehmen, etwa im Vertrieb oder Service. Voraussetzung sind verlässliche Daten und klar definierte Regeln. Sie werden deshalb als Teil der KI-Strategie geplant, nicht isoliert.' },
       ],
       en: [
         { q: 'How do you start an AI strategy?', a: 'With an assessment: what goals does the company pursue, what data is available and which processes offer the most potential? This results in a prioritised list of use cases that is turned into a roadmap.' },
-        { q: 'How long does it take to develop an AI strategy?', a: 'Depending on size and starting point, typically four to eight weeks until an agreed roadmap is in place.' },
+        { q: 'How long does it take to develop an AI strategy?', a: 'Depending on size and starting point, typically 5 to 10 working days until an agreed roadmap is in place. The same applies to a data or cloud strategy.' },
         { q: 'What role do AI agents play?', a: 'AI agents can take over recurring tasks in processes such as sales or service. They require reliable data and clearly defined rules, so they are planned as part of the AI strategy rather than in isolation.' },
       ],
     },
@@ -227,8 +227,8 @@ export const services: ServicePage[] = [
     nav: { de: 'Strategie', en: 'Strategy' },
     title: { de: 'Strategieberatung und Digitalstrategie', en: 'Strategy consulting and digital strategy' },
     description: {
-      de: 'Strategieberatung für Maschinenbau und Industrie: Unternehmens- und Digitalstrategie, Standortbestimmung, Handlungsfelder und Roadmap.',
-      en: 'Strategy consulting for manufacturing and industry: corporate and digital strategy, assessment, fields of action and roadmap.',
+      de: 'Strategieberatung mit Fokus auf Umsetzung: Unternehmens- und Digitalstrategie, Standortbestimmung, Handlungsfelder und Roadmap, unter anderem für Maschinenbau und Industrie.',
+      en: 'Strategy consulting focused on delivery: corporate and digital strategy, assessment, fields of action and roadmap, including for manufacturing and industry.',
     },
     definition: {
       de: 'Eine Digitalstrategie übersetzt die Unternehmensstrategie in konkrete digitale Vorhaben. Sie beantwortet, welche Geschäftsmodelle, Prozesse und Systeme sich verändern müssen und in welcher Reihenfolge investiert wird.',
@@ -347,20 +347,20 @@ export const services: ServicePage[] = [
     nav: { de: 'Design Sprints', en: 'Design Sprints' },
     title: { de: 'Design Sprints und Konzept-Sprints', en: 'Design sprints and concept sprints' },
     description: {
-      de: 'Design Sprint Moderation: in vier Tagen von der Fragestellung zum getesteten Prototyp für Produkte, Services und Prozesse.',
-      en: 'Design sprint facilitation: from question to tested prototype in four days for products, services and processes.',
+      de: 'Design Sprint Moderation: in fünf Tagen von der Fragestellung zum getesteten Prototyp für Produkte, Services und Prozesse.',
+      en: 'Design sprint facilitation: from question to tested prototype in five days for products, services and processes.',
     },
     definition: {
-      de: 'Ein Design Sprint ist ein strukturierter Workshop über vier Tage, in dem ein Team eine konkrete Fragestellung bearbeitet, einen Prototyp entwickelt und ihn mit echten Nutzern testet. Das Ergebnis ist eine fundierte Entscheidung über das weitere Vorgehen.',
-      en: 'A design sprint is a structured four-day workshop in which a team works on a specific question, develops a prototype and tests it with real users. The result is a well-founded decision on how to proceed.',
+      de: 'Ein Design Sprint ist ein strukturierter Workshop über fünf Tage, in dem ein Team eine konkrete Fragestellung bearbeitet, einen Prototyp entwickelt und ihn mit echten Nutzern testet. Das Ergebnis ist eine fundierte Entscheidung über das weitere Vorgehen.',
+      en: 'A design sprint is a structured five-day workshop in which a team works on a specific question, develops a prototype and tests it with real users. The result is a well-founded decision on how to proceed.',
     },
     situation: {
       de: ['Eine neue Idee soll geprüft werden, bevor Budget gebunden wird.', 'Abstimmungen ziehen sich über Wochen.', 'Unterschiedliche Bereiche haben unterschiedliche Vorstellungen von der Lösung.'],
       en: ['A new idea needs to be validated before budget is committed.', 'Alignment drags on for weeks.', 'Different departments have different ideas of the solution.'],
     },
     services: {
-      de: ['Tag 1: Problem, Ziel und Rahmen definieren, Ideen sammeln', 'Tag 2: Lösung auswählen und Storyboard erstellen', 'Tag 3: Prototyp bauen und Tests vorbereiten', 'Tag 4: Test mit echten Nutzern und Ableitung der nächsten Schritte', 'Vorbereitung und Nachbereitung'],
-      en: ['Day 1: define problem, goal and scope, collect ideas', 'Day 2: select a solution and create a storyboard', 'Day 3: build the prototype and prepare tests', 'Day 4: test with real users and derive next steps', 'Preparation and follow-up'],
+      de: ['Tag 1: Problem, Ziel und Rahmen definieren', 'Tag 2: Lösungsideen entwickeln und skizzieren', 'Tag 3: Lösung auswählen und Storyboard erstellen', 'Tag 4: Prototyp bauen und Tests vorbereiten', 'Tag 5: Test mit echten Nutzern und Ableitung der nächsten Schritte', 'Vorbereitung und Nachbereitung'],
+      en: ['Day 1: define problem, goal and scope', 'Day 2: develop and sketch solution ideas', 'Day 3: select a solution and create a storyboard', 'Day 4: build the prototype and prepare tests', 'Day 5: test with real users and derive next steps', 'Preparation and follow-up'],
     },
     results: {
       de: ['Getesteter Prototyp (Produkt, Service oder Prozess)', 'Erkenntnisse aus echten Nutzertests', 'Gemeinsame Entscheidung des Teams über das weitere Vorgehen'],
@@ -437,11 +437,11 @@ export const servicePillars = {
 
 export const home = {
   de: {
-    title: 'Digital Leadership, KI und Umsetzung für Maschinenbau und Industrie',
-    description: 'Esbjörn Gerking bringt digitale Vorhaben in Maschinenbau und Industrie in Bewegung: KI-Strategie, Datenintegration, Cloud, Portfoliomanagement und Enterprise Architecture, mit Fokus auf schnelle, messbare Ergebnisse.',
-    eyebrow: 'Digital Leadership für Maschinenbau und Industrie',
+    title: 'Digital Leadership, KI und Umsetzung',
+    description: 'Esbjörn Gerking bringt digitale Vorhaben in Bewegung: KI-Strategie, Datenintegration, Cloud, Portfoliomanagement und Enterprise Architecture, mit Fokus auf schnelle, messbare Ergebnisse. Branchenschwerpunkt: Maschinenbau und Industrie.',
+    eyebrow: 'Digital Leadership',
     h1: 'Aus Strategie wird Momentum.',
-    lead: 'Esbjörn Gerking ist erfahrener Digital Leader für Maschinenbau und Industrie. Wo er Verantwortung übernimmt, kommen Vorhaben in Bewegung: Prioritäten werden klar, Teams liefern, und echte Probleme werden schnell gelöst. Die Grundlage dafür sind KI, Daten und Cloud, ein fokussiertes Portfolio und eine tragfähige Architektur.',
+    lead: 'Esbjörn Gerking ist erfahrener Digital Leader. Wo er Verantwortung übernimmt, kommen Vorhaben in Bewegung: Prioritäten werden klar, Teams liefern, und echte Probleme werden schnell gelöst. Besonders zu Hause ist er in Maschinenbau und Industrie. Die Grundlage sind KI, Daten und Cloud, ein fokussiertes Portfolio und eine tragfähige Architektur.',
     problemTitle: 'Ausgangslage',
     problem: 'Viele parallele Vorhaben, KI-Piloten ohne messbaren Nutzen, Daten, die nicht zusammenpassen. Was fehlt, ist selten die nächste Idee, sondern jemand, der Prioritäten setzt, Entscheidungen herbeiführt und die Umsetzung in Gang bringt.',
     servicesTitle: 'Leistungen',
@@ -459,14 +459,14 @@ export const home = {
     credText: 'Über 20 Jahre in Strategie, Digitalisierung und Umsetzung: in Führungsrollen, in Industrieunternehmen und in der ERP-Beratung.',
     projectsTitle: 'Aktuelle Projekte',
     aboutTitle: 'Über Esbjörn Gerking',
-    aboutText: 'Erfahrener Digital Leader mit Schwerpunkt Maschinenbau und Industrie. Verbindet Strategie, Technologie und Umsetzung und bringt Vorhaben schnell zu messbaren Ergebnissen. Lean Six Sigma Black Belt, M.A. Digital Management (Hyper Island).',
+    aboutText: 'Erfahrener Digital Leader. Verbindet Strategie, Technologie und Umsetzung und bringt Vorhaben schnell zu messbaren Ergebnissen, mit Branchenschwerpunkt Maschinenbau und Industrie. Lean Six Sigma Black Belt, M.A. Digital Management (Hyper Island).',
   },
   en: {
-    title: 'Digital leadership, AI and delivery for manufacturing and industry',
-    description: 'Esbjörn Gerking gets digital initiatives in manufacturing and industry moving: AI strategy, data integration, cloud, portfolio management and enterprise architecture, focused on fast, measurable results.',
-    eyebrow: 'Digital leadership for manufacturing and industry',
+    title: 'Digital leadership, AI and delivery',
+    description: 'Esbjörn Gerking gets digital initiatives moving: AI strategy, data integration, cloud, portfolio management and enterprise architecture, focused on fast, measurable results. Industry focus: manufacturing and industry.',
+    eyebrow: 'Digital leadership',
     h1: 'Turning strategy into momentum.',
-    lead: 'Esbjörn Gerking is an experienced digital leader for manufacturing and industry. Where he takes responsibility, initiatives start moving: priorities become clear, teams deliver, and real problems are solved fast. The foundation is AI, data and cloud, a focused portfolio and a sound architecture.',
+    lead: 'Esbjörn Gerking is an experienced digital leader. Where he takes responsibility, initiatives start moving: priorities become clear, teams deliver, and real problems are solved fast. He is particularly at home in manufacturing and industry. The foundation is AI, data and cloud, a focused portfolio and a sound architecture.',
     problemTitle: 'Starting point',
     problem: 'Many parallel initiatives, AI pilots without measurable value, data that does not fit together. What is missing is rarely the next idea, but someone who sets priorities, drives decisions and gets delivery going.',
     servicesTitle: 'Services',
@@ -484,7 +484,7 @@ export const home = {
     credText: 'More than 20 years in strategy, digitalisation and delivery: in leadership roles, in industrial companies and in ERP consulting.',
     projectsTitle: 'Current projects',
     aboutTitle: 'About Esbjörn Gerking',
-    aboutText: 'Experienced digital leader with a focus on manufacturing and industry. Connects strategy, technology and delivery and brings initiatives to measurable results fast. Lean Six Sigma Black Belt, M.A. Digital Management (Hyper Island).',
+    aboutText: 'Experienced digital leader. Connects strategy, technology and delivery and brings initiatives to measurable results fast, with an industry focus on manufacturing and industry. Lean Six Sigma Black Belt, M.A. Digital Management (Hyper Island).',
   },
 };
 
@@ -541,8 +541,8 @@ export const industry = {
 export const about = {
   de: {
     title: 'Über Esbjörn Gerking',
-    description: 'Esbjörn Gerking: erfahrener Digital Leader für Strategie, KI und Umsetzung in Maschinenbau und Industrie. Lean Six Sigma Black Belt, M.A. Digital Management.',
-    lead: 'Esbjörn Gerking ist ein erfahrener Leader in der digitalen Welt, mit Schwerpunkt Maschinenbau und Industrie. Sein Anspruch: Dinge erledigt bekommen. Wo er einsteigt, entsteht Momentum, Entscheidungen fallen und echte Probleme werden schnell gelöst. Kernkompetenz ist KI in Verbindung mit Daten, Cloud, Portfolio und Architektur.',
+    description: 'Esbjörn Gerking: erfahrener Digital Leader für Strategie, KI und Umsetzung. Lean Six Sigma Black Belt, M.A. Digital Management. Branchenschwerpunkt Maschinenbau und Industrie.',
+    lead: 'Esbjörn Gerking ist ein erfahrener Leader in der digitalen Welt. Sein Anspruch: Dinge erledigt bekommen. Wo er einsteigt, entsteht Momentum, Entscheidungen fallen und echte Probleme werden schnell gelöst. Kernkompetenz ist KI in Verbindung mit Daten, Cloud, Portfolio und Architektur, mit Branchenschwerpunkt Maschinenbau und Industrie.',
     body: [
       'Seit 2005 begleitet er unter der Marke Esbjörn Gerking Digital! Unternehmen bei Strategie-, Digitalisierungs- und Innovationsvorhaben. Dazu kommen Stationen im Projektmanagement und Controlling sowie als Projektmanager und Lean-Koordinator in Industrieunternehmen, als Berater und Projektleiter für Digitalisierung in der ERP-Beratung und als Berater bei Lumen Partners.',
       'In leitenden Rollen hat er Teams geführt, Projekte und Kunden verantwortet sowie die Entwicklung neuer Lösungen und Services gesteuert. Heute liegt der Schwerpunkt auf Digitalstrategie, Enterprise Architecture, KI-Einführung sowie Datenharmonisierung und Ontologien.',
@@ -560,8 +560,8 @@ export const about = {
   },
   en: {
     title: 'About Esbjörn Gerking',
-    description: 'Esbjörn Gerking: experienced digital leader for strategy, AI and delivery in manufacturing and industry. Lean Six Sigma Black Belt, M.A. Digital Management.',
-    lead: 'Esbjörn Gerking is an experienced leader in the digital world, with a focus on manufacturing and industry. His standard: getting things done. Where he steps in, momentum builds, decisions are made and real problems are solved fast. His core competence is AI combined with data, cloud, portfolio and architecture.',
+    description: 'Esbjörn Gerking: experienced digital leader for strategy, AI and delivery. Lean Six Sigma Black Belt, M.A. Digital Management. Industry focus: manufacturing and industry.',
+    lead: 'Esbjörn Gerking is an experienced leader in the digital world. His standard: getting things done. Where he steps in, momentum builds, decisions are made and real problems are solved fast. His core competence is AI combined with data, cloud, portfolio and architecture, with an industry focus on manufacturing and industry.',
     body: [
       'Since 2005 he has supported companies with strategy, digitalisation and innovation initiatives under the Esbjörn Gerking Digital! brand. His career also includes roles in project management and controlling and as project manager and lean coordinator in industrial companies, as consultant and project manager for digital transformation in ERP consulting, and as a consultant at Lumen Partners.',
       'In leadership roles he has managed teams, been responsible for projects and clients, and steered the development of new solutions and services. Today his focus is on digital strategy, enterprise architecture, AI adoption, and data harmonisation and ontologies.',
