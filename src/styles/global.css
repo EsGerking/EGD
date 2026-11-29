@@ -289,4 +289,4 @@ ul { padding-left: 1.2em; }
   .pgraph-phases { display: none; }
 }
 .mega ul { display: block; position: static; border: 0; box-shadow: none; padding: 0; min-width: 0; background: transparent; }
-.pgraph-steps strong { min-height: 2.6em; } @media (max-width: 900px) { .pgraph-steps strong { min-height: 0; } }
+.pgraph-steps strong { min-height: 2.7em; line-height: 1.35; } @media (max-width: 900px) { .pgraph-steps strong { min-height: 0; } }
