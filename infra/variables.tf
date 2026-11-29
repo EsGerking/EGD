@@ -16,9 +16,21 @@ variable "site_id" {
 }
 
 variable "github_repository" {
-  description = "GitHub repository allowed to deploy (owner/name)."
+  description = "GitHub repository allowed to deploy (owner/name). Informational; trust is pinned to the immutable IDs below."
   type        = string
   default     = "EsGerking/EGD"
+}
+
+variable "github_repository_id" {
+  description = "Immutable numeric ID of the GitHub repository allowed to deploy (gh api repos/OWNER/NAME --jq .id)."
+  type        = string
+  default     = "1475023017"
+}
+
+variable "github_repository_owner_id" {
+  description = "Immutable numeric ID of the repository owner (gh api repos/OWNER/NAME --jq .owner.id)."
+  type        = string
+  default     = "77051143"
 }
 
 variable "custom_domains" {

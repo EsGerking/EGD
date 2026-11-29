@@ -71,22 +71,25 @@ resource "google_iam_workload_identity_pool" "github" {
 }
 
 resource "google_iam_workload_identity_pool_provider" "github" {
-  # checkov:skip=CKV_GCP_125:False positive. The check cannot resolve ${var.github_repository} inside the sub claim; the condition pins repo, environment, ref and event (see docs/risiken.md R-04).
+  # checkov:skip=CKV_GCP_125:False positive. The check does not recognise repository_id; the condition pins repository and owner IDs, environment, ref and event (see docs/risiken.md R-04).
   project                            = var.project_id
   workload_identity_pool_id          = google_iam_workload_identity_pool.github.workload_identity_pool_id
   workload_identity_pool_provider_id = "github-oidc"
   display_name                       = "GitHub OIDC"
   attribute_mapping = {
     "google.subject"        = "assertion.sub"
-    "attribute.repository"  = "assertion.repository"
-    "attribute.ref"         = "assertion.ref"
-    "attribute.event_name"  = "assertion.event_name"
-    "attribute.environment" = "assertion.environment"
+    "attribute.repository"    = "assertion.repository"
+    "attribute.repository_id" = "assertion.repository_id"
+    "attribute.ref"           = "assertion.ref"
+    "attribute.event_name"    = "assertion.event_name"
+    "attribute.environment"   = "assertion.environment"
   }
   # Only push jobs on main of this repository that run in the GitHub environment
   # "production" (human approval, see deploy.yml) may obtain deploy credentials;
-  # pull request jobs (even from the same repository) are rejected.
-  attribute_condition = "assertion.sub == 'repo:${var.github_repository}:environment:production' && assertion.ref == 'refs/heads/main' && assertion.event_name == 'push'"
+  # pull request jobs (even from the same repository) are rejected. Trust is
+  # pinned to the immutable repository and owner IDs instead of the sub string,
+  # which depends on name casing and on the repository's OIDC sub template.
+  attribute_condition = "assertion.repository_id == '${var.github_repository_id}' && assertion.repository_owner_id == '${var.github_repository_owner_id}' && assertion.environment == 'production' && assertion.ref == 'refs/heads/main' && assertion.event_name == 'push'"
   oidc {
     issuer_uri = "https://token.actions.githubusercontent.com"
   }
@@ -95,7 +98,7 @@ resource "google_iam_workload_identity_pool_provider" "github" {
 resource "google_service_account_iam_member" "github_impersonation" {
   service_account_id = google_service_account.deployer.name
   role               = "roles/iam.workloadIdentityUser"
-  member             = "principalSet://iam.googleapis.com/${google_iam_workload_identity_pool.github.name}/attribute.repository/${var.github_repository}"
+  member             = "principalSet://iam.googleapis.com/${google_iam_workload_identity_pool.github.name}/attribute.repository_id/${var.github_repository_id}"
 }
 
 data "google_project" "this" {
