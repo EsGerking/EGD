@@ -690,3 +690,36 @@ export const industryExtra = {
     ],
   },
 };
+
+// Startseite im Look and Feel nach Vorlage: Karussell und Zitat-Bänder.
+// Die Zitate sind Leitsätze von Esbjörn Gerking (keine Ich-Form).
+export const homeLook = {
+  de: {
+    carousel: 'Leistungsbereiche im Überblick',
+    slide: 'Folie',
+    of: 'von',
+    more: 'Mehr zu',
+    next: 'Weiter',
+    stripWorkshop: 'Workshops und Design Sprints',
+    stripTeam: 'Zusammenarbeit mit Teams',
+    stripIndustry: 'Einblicke aus der Industrie',
+    quotes: [
+      { q: 'Gute Strategie erkennt man daran, dass sie Entscheidungen im Alltag leichter macht.', a: 'Esbjörn Gerking' },
+      { q: 'KI schafft dort Wert, wo Daten, Prozesse und Verantwortung zusammenpassen.', a: 'Esbjörn Gerking' },
+    ],
+  },
+  en: {
+    carousel: 'Service areas at a glance',
+    slide: 'Slide',
+    of: 'of',
+    more: 'More on',
+    next: 'Continue',
+    stripWorkshop: 'Workshops and design sprints',
+    stripTeam: 'Working with teams',
+    stripIndustry: 'Insights from industry',
+    quotes: [
+      { q: 'Good strategy shows in how much easier it makes everyday decisions.', a: 'Esbjörn Gerking' },
+      { q: 'AI creates value where data, processes and ownership fit together.', a: 'Esbjörn Gerking' },
+    ],
+  },
+};

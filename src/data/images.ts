@@ -29,6 +29,16 @@ export const images: Record<string, Img> = {
   prototypes: { file: 'prototypes', source: 'own', alt: { de: 'Skizzen und Entwürfe für einen Prototyp auf dem Tisch', en: 'Sketches and drafts for a prototype on a table' } },
   portrait: { file: 'portrait', source: 'own', alt: { de: 'Esbjörn Gerking', en: 'Esbjörn Gerking' } },
   // Aerial photos for area pages and photo bands (Unsplash, photographers in the legal notice).
+  // Industrie, Teamarbeit, Workshop (Wunsch Esbjörn 29.11.), Lizenz auf unsplash.com geprüft
+  indLine: { file: 'ind-line', source: 'unsplash', url: unsplash('1717386255773-1e3037c81788'), page: 'https://unsplash.com/photos/pWUyHVJgLhg', credit: 'Homa Appliances', alt: { de: 'Automatisierte Fertigungslinie in einer modernen Produktionshalle', en: 'Automated production line in a modern factory hall' } },
+  indCnc: { file: 'ind-cnc', source: 'unsplash', url: unsplash('1787039467622-ddec5c24320c'), page: 'https://unsplash.com/photos/O6YIDLs4AZE', credit: 'Orbitol Intelligence', alt: { de: 'Maschinenhalle mit CNC-Bearbeitungszentren', en: 'Machine hall with CNC machining centres' } },
+  indHall: { file: 'ind-hall', source: 'unsplash', url: unsplash('1787422429941-b1966d776195'), page: 'https://unsplash.com/photos/iE8gGyIrAAw', credit: 'PJ Wallace', alt: { de: 'Industriehalle mit Werkbänken und Mittelgang', en: 'Industrial hall with workbenches and a central aisle' } },
+  teamTable: { file: 'team-table', source: 'unsplash', url: unsplash('1568992687947-868a62a9f521'), page: 'https://unsplash.com/photos/5U_28ojjgms', credit: 'Redd Francisco', alt: { de: 'Team im Gespräch an einem großen Tisch im Büro', en: 'Team in conversation at a large office table' } },
+  teamLaptop: { file: 'team-laptop', source: 'unsplash', url: unsplash('1758873268695-1b55590e507a'), page: 'https://unsplash.com/photos/Y32qbykD69g', credit: 'Vitaly Gariev', alt: { de: 'Team arbeitet gemeinsam an einem Bildschirm', en: 'Team working together at a screen' } },
+  teamMeeting: { file: 'team-meeting', source: 'unsplash', url: unsplash('1758691737124-05c5bffe46f0'), page: 'https://unsplash.com/photos/yd_RKGH_RH4', credit: 'Vitaly Gariev', alt: { de: 'Gemischtes Team bespricht Ergebnisse am Laptop', en: 'Mixed team discussing results at a laptop' } },
+  wsWall: { file: 'ws-wall', source: 'unsplash', url: unsplash('1758691736872-61a1f75fe2d5'), page: 'https://unsplash.com/photos/TSyD0nGc0Bs', credit: 'Vitaly Gariev', alt: { de: 'Workshop: Team an einer Glaswand mit Haftnotizen', en: 'Workshop: team at a glass wall with sticky notes' } },
+  wsSketch: { file: 'ws-sketch', source: 'unsplash', url: unsplash('1587440871875-191322ee64b0'), page: 'https://unsplash.com/photos/qC2n6RQU4Vw', credit: 'UX Indonesia', alt: { de: 'Skizzen und Haftnotizen auf dem Tisch während eines Workshops', en: 'Sketches and sticky notes on a table during a workshop' } },
+  wsNotes: { file: 'ws-notes', source: 'unsplash', url: unsplash('1735639013995-086e648eaa38'), page: 'https://unsplash.com/photos/fQOyF0D0cDU', credit: 'Jakub Żerdzicki', alt: { de: 'Whiteboard mit bunten Haftnotizen und Pfeilen', en: 'Whiteboard with coloured sticky notes and arrows' } },
   road: { file: 'a-road', source: 'unsplash', url: unsplash('1758475006789-c599edb58e72'), page: 'https://unsplash.com/photos/g9KyGSXo6Yo', credit: 'Stan Versluis', alt: { de: 'Kurvige Straße durch einen Wald von oben', en: 'Winding road through a forest from above' } },
   areaStrategy: { file: 'a-strategy', source: 'unsplash', url: unsplash('1508916319692-80a99da75692'), page: 'https://unsplash.com/photos/Jt9syHEhrPE', credit: 'Deva Darshan', alt: { de: 'Autobahnkreuz von oben', en: 'Motorway interchange from above' } },
   areaTransformation: { file: 'a-transformation', source: 'unsplash', url: unsplash('1508233620467-f79f1e317a05'), page: 'https://unsplash.com/photos/zS4lUqLEiNA', credit: 'Jack Anstey', alt: { de: 'Serpentinenstraße in einer Berglandschaft von oben', en: 'Switchback road in a mountain landscape from above' } },
@@ -44,4 +54,13 @@ export const images: Record<string, Img> = {
 
 export const serviceImage: Record<string, string> = {
   ai: 'ai', data: 'data', cloud: 'cloud', strategy: 'strategy', portfolio: 'portfolio', ea: 'ea', delivery: 'delivery', sprints: 'sprints', prototypes: 'prototypes',
+};
+
+// Bildleisten (drei Fotos) auf den Bereichsseiten: Menschen, Workshops, Industrie.
+export const areaGallery: Record<string, string[]> = {
+  strategy: ['teamMeeting', 'wsNotes', 'teamTable'],
+  transformation: ['teamTable', 'delivery', 'teamLaptop'],
+  performance: ['indLine', 'teamLaptop', 'indCnc'],
+  innovation: ['sprints', 'wsSketch', 'prototypes'],
+  delivery: ['delivery', 'indHall', 'teamMeeting'],
 };

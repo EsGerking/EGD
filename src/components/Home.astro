@@ -2,7 +2,10 @@
 import CtaBand from './CtaBand.astro';
 import Photo from './Photo.astro';
 import ProcessGraphic from './ProcessGraphic.astro';
-import { home, homeExtra, services, serviceFacts, factLabels, projects, qualifications, pages, href, ui, type Lang } from '../data/site';
+import HeroCarousel from './HeroCarousel.astro';
+import QuoteBand from './QuoteBand.astro';
+import PhotoStrip from './PhotoStrip.astro';
+import { home, homeExtra, homeLook, services, serviceFacts, factLabels, projects, qualifications, pages, href, ui, type Lang } from '../data/site';
 import { areas, areaLabels, figures, processPage } from '../data/areas';
 const { lang } = Astro.props as { lang: Lang };
 const h = home[lang];
@@ -12,43 +15,39 @@ const fl = factLabels[lang];
 const svc = (k: string) => services.find((s) => s.key === k)!;
 const pp = processPage[lang];
 ---
-<section class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <p class="eyebrow">{h.eyebrow}</p>
-      <h1>{h.h1}</h1>
-      <p class="lead">{h.lead}</p>
-      <div class="hero-actions">
-        <a class="btn" href={href(lang, pages.contact[lang])}>{t.ctaLong}</a>
-        <a class="btn btn-ghost" href={href(lang, processPage.slug[lang])}>{pp.nav}</a>
-      </div>
-    </div>
-    <div class="hero-media"><Photo name="road" lang={lang} eager /></div>
-  </div>
-</section>
+<HeroCarousel lang={lang} />
 
-<section class="section">
+<section class="section tint" id="start">
   <div class="wrap two-col">
     <h2>{h.problemTitle}</h2>
     <p class="section-lead">{h.problem}</p>
   </div>
 </section>
 
-<section class="section alt" id="leistungen">
-  <div class="wrap">
-    <h2>{areaLabels[lang].overview}</h2>
-    <p class="section-lead">{h.servicesLead}</p>
-    <div class="grid grid-3 areas-grid" style="margin-top:28px">
-      {areas.map((a) => (
-        <div class="card area-card">
-          <h3><a href={href(lang, a.slug[lang])}>{a.nav[lang]}</a></h3>
-          <p class="area-claim">{a.claim[lang]}</p>
-          <ul>{a.services.map((k) => <li><a href={href(lang, svc(k).slug[lang])}>{svc(k).nav[lang]}</a></li>)}</ul>
-        </div>
-      ))}
+<section class="section" id="leistungen">
+  <div class="wrap two-col">
+    <div>
+      <h2>{areaLabels[lang].overview}</h2>
+      <p class="side-note">{h.servicesLead}</p>
     </div>
+    <ol class="area-list">
+      {areas.map((a, i) => (
+        <li>
+          <span class="area-num">{String(i + 1).padStart(2, '0')}</span>
+          <div>
+            <h3><a href={href(lang, a.slug[lang])}>{a.nav[lang]}</a></h3>
+            <p>{a.claim[lang]}</p>
+            <p class="area-svcs">{a.services.map((k, j) => <>{j > 0 && ' · '}<a href={href(lang, svc(k).slug[lang])}>{svc(k).nav[lang]}</a></>)}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
   </div>
 </section>
+
+<PhotoStrip lang={lang} names={['wsWall', 'sprints', 'wsSketch']} title={homeLook[lang].stripWorkshop} />
+
+<QuoteBand image="forest" lang={lang} quote={homeLook[lang].quotes[0]} />
 
 <section class="figures">
   <div class="wrap figures-grid">
@@ -58,14 +57,18 @@ const pp = processPage[lang];
 
 <section class="section">
   <div class="wrap">
-    <h2>{pp.h1}</h2>
-    <p class="section-lead">{pp.lead}</p>
+    <div class="two-col">
+      <h2>{pp.h1}</h2>
+      <p class="section-lead">{pp.lead}</p>
+    </div>
     <ProcessGraphic lang={lang} caption={false} />
     <p><a class="arrow-link" href={href(lang, processPage.slug[lang])}>{pp.nav} →</a></p>
   </div>
 </section>
 
-<section class="section alt">
+<PhotoStrip lang={lang} names={['teamMeeting', 'delivery', 'teamTable']} title={homeLook[lang].stripTeam} />
+
+<section class="section tint">
   <div class="wrap">
     <h2>{hx.overviewTitle}</h2>
     <p class="section-lead">{hx.overviewLead}</p>
@@ -87,6 +90,8 @@ const pp = processPage[lang];
   </div>
 </section>
 
+<QuoteBand image="mountain" lang={lang} quote={homeLook[lang].quotes[1]} />
+
 <section class="section">
   <div class="wrap">
     <h2>{h.projectsTitle}</h2>
@@ -99,7 +104,9 @@ const pp = processPage[lang];
   </div>
 </section>
 
-<section class="section alt">
+<PhotoStrip lang={lang} names={['indLine', 'indCnc', 'indHall']} title={homeLook[lang].stripIndustry} />
+
+<section class="section tint">
   <div class="wrap about-grid">
     <Photo name="portrait" lang={lang} class="portrait" sizes="(max-width: 900px) 60vw, 280px" />
     <div>
