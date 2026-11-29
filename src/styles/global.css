@@ -479,3 +479,13 @@ a:hover { color: var(--accent); }
 .page-head.has-media:has(.portrait-head)::after { display: none; }
 .page-head.has-media .portrait-head .portrait { position: static; width: 100%; height: auto; aspect-ratio: 4 / 5; }
 @media (max-width: 900px) { .page-head.has-media .head-grid.portrait-head { grid-template-columns: 1fr; gap: 28px; } .page-head.has-media .portrait-head .portrait { max-width: 240px; } }
+
+/* Photo strip: people, workshops, industry */
+.photo-strip { padding: 0 0 112px; }
+.photo-strip.on-tint { background: var(--tint); }
+.strip-title { margin-bottom: 24px; }
+.strip-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 16px; }
+.strip-grid figure { margin: 0; overflow: hidden; }
+.strip-grid img { display: block; width: 100%; height: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.strip-grid figure:first-child img { aspect-ratio: auto; min-height: 100%; }
+@media (max-width: 720px) { .photo-strip { padding-bottom: 64px; } .strip-grid { grid-template-columns: 1fr 1fr; } .strip-grid figure:first-child { grid-column: 1 / -1; } .strip-grid figure:first-child img { aspect-ratio: 3 / 2; } }

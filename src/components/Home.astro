@@ -4,6 +4,7 @@ import Photo from './Photo.astro';
 import ProcessGraphic from './ProcessGraphic.astro';
 import HeroCarousel from './HeroCarousel.astro';
 import QuoteBand from './QuoteBand.astro';
+import PhotoStrip from './PhotoStrip.astro';
 import { home, homeExtra, homeLook, services, serviceFacts, factLabels, projects, qualifications, pages, href, ui, type Lang } from '../data/site';
 import { areas, areaLabels, figures, processPage } from '../data/areas';
 const { lang } = Astro.props as { lang: Lang };
@@ -44,6 +45,8 @@ const pp = processPage[lang];
   </div>
 </section>
 
+<PhotoStrip lang={lang} names={['wsWall', 'sprints', 'wsSketch']} title={homeLook[lang].stripWorkshop} />
+
 <QuoteBand image="forest" lang={lang} quote={homeLook[lang].quotes[0]} />
 
 <section class="figures">
@@ -62,6 +65,8 @@ const pp = processPage[lang];
     <p><a class="arrow-link" href={href(lang, processPage.slug[lang])}>{pp.nav} →</a></p>
   </div>
 </section>
+
+<PhotoStrip lang={lang} names={['teamMeeting', 'delivery', 'teamTable']} title={homeLook[lang].stripTeam} />
 
 <section class="section tint">
   <div class="wrap">
@@ -98,6 +103,8 @@ const pp = processPage[lang];
     <p style="margin-top:20px"><a class="arrow-link" href={href(lang, pages.industry[lang])}>{lang === 'de' ? 'Branchen: Maschinenbau und Industrie' : 'Industries: manufacturing and industry'} →</a></p>
   </div>
 </section>
+
+<PhotoStrip lang={lang} names={['indLine', 'indCnc', 'indHall']} title={homeLook[lang].stripIndustry} />
 
 <section class="section tint">
   <div class="wrap about-grid">

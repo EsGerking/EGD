@@ -1,0 +1,23 @@
+---
+// Row of three photos (people, workshops, industry) to break up text-heavy pages.
+// The first photo is wider; on mobile the row becomes a stack.
+import { images } from '../data/images';
+import type { Lang } from '../data/site';
+interface Props { names: string[]; lang: Lang; title?: string }
+const { names, lang, title } = Astro.props;
+---
+<section class="photo-strip" aria-label={title}>
+  <div class="wrap">
+    {title && <h2 class="strip-title">{title}</h2>}
+    <div class="strip-grid">
+      {names.map((n) => {
+        const img = images[n];
+        return (
+          <figure>
+            <img src={`/img/${img.file}-800.webp`} srcset={`/img/${img.file}-800.webp 800w, /img/${img.file}-1600.webp 1600w`} sizes="(max-width: 720px) 100vw, 40vw" width="800" height="533" alt={img.alt[lang]} loading="lazy" decoding="async" />
+          </figure>
+        );
+      })}
+    </div>
+  </div>
+</section>

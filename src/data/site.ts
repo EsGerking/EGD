@@ -700,6 +700,9 @@ export const homeLook = {
     of: 'von',
     more: 'Mehr zu',
     next: 'Weiter',
+    stripWorkshop: 'Workshops und Design Sprints',
+    stripTeam: 'Zusammenarbeit mit Teams',
+    stripIndustry: 'Einblicke aus der Industrie',
     quotes: [
       { q: 'Gute Strategie erkennt man daran, dass sie Entscheidungen im Alltag leichter macht.', a: 'Esbjörn Gerking' },
       { q: 'KI schafft dort Wert, wo Daten, Prozesse und Verantwortung zusammenpassen.', a: 'Esbjörn Gerking' },
@@ -711,6 +714,9 @@ export const homeLook = {
     of: 'of',
     more: 'More on',
     next: 'Continue',
+    stripWorkshop: 'Workshops and design sprints',
+    stripTeam: 'Working with teams',
+    stripIndustry: 'Insights from industry',
     quotes: [
       { q: 'Good strategy shows in how much easier it makes everyday decisions.', a: 'Esbjörn Gerking' },
       { q: 'AI creates value where data, processes and ownership fit together.', a: 'Esbjörn Gerking' },

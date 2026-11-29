@@ -1,6 +1,8 @@
 ---
 import CtaBand from './CtaBand.astro';
 import Photo from './Photo.astro';
+import PhotoStrip from './PhotoStrip.astro';
+import { areaGallery } from '../data/images';
 import ProcessGraphic from './ProcessGraphic.astro';
 import { areas, areaLabels, processPage, type Area } from '../data/areas';
 import { services, serviceFacts, factLabels, href, ui, type Lang } from '../data/site';
@@ -31,6 +33,7 @@ const others = areas.filter((a) => a.key !== area.key);
     </div>
   </div>
 </section>
+<PhotoStrip lang={lang} names={areaGallery[area.key]} />
 <section class="section alt">
   <div class="wrap">
     <h2>{al.services}</h2>
