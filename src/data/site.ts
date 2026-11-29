@@ -227,13 +227,13 @@ export const services: ServicePage[] = [
     key: 'strategy',
     slug: { de: 'strategieberatung', en: 'strategy-consulting' },
     nav: { de: 'Strategie', en: 'Strategy' },
-    title: { de: 'Strategieberatung und Digitalstrategie', en: 'Strategy consulting and digital strategy' },
+    title: { de: 'Strategie- und Digitalberatung', en: 'Strategy consulting and digital strategy' },
     description: {
-      de: 'Strategieberatung mit Fokus auf Umsetzung: Unternehmens- und Digitalstrategie, Standortbestimmung, Handlungsfelder und Roadmap, unter anderem für Maschinenbau und Industrie.',
+      de: 'Digital Beratung und Strategieberatung mit Fokus auf Umsetzung: Unternehmens- und Digitalstrategie, Standortbestimmung, Handlungsfelder und Roadmap, unter anderem für Maschinenbau und Industrie.',
       en: 'Strategy consulting focused on delivery: corporate and digital strategy, assessment, fields of action and roadmap, including for manufacturing and industry.',
     },
     definition: {
-      de: 'Eine Digitalstrategie übersetzt die Unternehmensstrategie in konkrete digitale Vorhaben. Sie beantwortet, welche Geschäftsmodelle, Prozesse und Systeme sich verändern müssen und in welcher Reihenfolge investiert wird.',
+      de: 'Digitalberatung bringt Unternehmensstrategie und digitale Lösungen zusammen. Kern ist die Digitalstrategie: Sie übersetzt die Unternehmensstrategie in konkrete digitale Vorhaben und beantwortet, welche Geschäftsmodelle, Prozesse und Systeme sich verändern müssen und in welcher Reihenfolge investiert wird.',
       en: 'A digital strategy translates corporate strategy into concrete digital initiatives. It answers which business models, processes and systems need to change and in which order investments are made.',
     },
     situation: {
