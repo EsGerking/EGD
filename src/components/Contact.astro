@@ -10,7 +10,6 @@ const subject = encodeURIComponent(lang === 'de' ? 'Anfrage über egerking.com' 
     <div class="card">
       <dl>
         <dt>{lang === 'de' ? 'E-Mail' : 'Email'}</dt><dd><a href={`mailto:${person.email}?subject=${subject}`}>{person.email}</a></dd>
-        <dt>{lang === 'de' ? 'Telefon' : 'Phone'}</dt><dd><a href={`tel:${person.phoneHref}`}>{person.phone}</a></dd>
         <dt>LinkedIn</dt><dd><a href={person.linkedin} rel="noopener">Esbjörn Gerking</a></dd>
       </dl>
     </div>

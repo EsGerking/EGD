@@ -83,7 +83,6 @@ const orgLd = {
       image: `${site}/img/og.jpg`,
       description: lang === 'de' ? 'Digital Leadership mit Umsetzung: KI-, Daten- und Cloud-Strategie, Portfoliomanagement, Enterprise Architecture, Design Sprints und digitale Prototypen.' : 'Digital leadership with delivery: AI, data and cloud strategy, portfolio management, enterprise architecture, design sprints and digital prototypes.',
       email: person.email,
-      telephone: person.phone,
       founder: { '@id': `${site}/#person` },
       foundingDate: '2005',
       sameAs: [person.linkedin],
@@ -194,7 +193,6 @@ const isActive = (u: string) => path === u;
           <p class="footer-head">{t.contactTitle}</p>
           <ul>
             <li><a href={`mailto:${person.email}`}>{person.email}</a></li>
-            <li><a href={`tel:${person.phoneHref}`}>{person.phone}</a></li>
             <li><a href={person.linkedin} rel="noopener">LinkedIn</a></li>
           </ul>
         </div>
