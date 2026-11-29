@@ -8,6 +8,8 @@ locals {
     "serviceusage.googleapis.com",
     "cloudresourcemanager.googleapis.com",
     "billingbudgets.googleapis.com",
+    # Needed by the pipeline identities to read and set IAM on the billing account.
+    "cloudbilling.googleapis.com",
   ]
 }
 
