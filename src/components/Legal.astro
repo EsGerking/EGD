@@ -11,7 +11,7 @@ const { lang } = Astro.props as { lang: Lang };
     <h2>{lang === 'de' ? 'Angaben gemäß § 5 DDG' : 'Information pursuant to § 5 DDG'}</h2>
     <p>{person.name}<br />{person.brand}<br />{person.street}<br />{person.zip} {person.city}<br />{lang === 'de' ? 'Deutschland' : 'Germany'}</p>
     <h2>{lang === 'de' ? 'Kontakt' : 'Contact'}</h2>
-    <p>{lang === 'de' ? 'Telefon' : 'Phone'}: {person.phone}<br />{lang === 'de' ? 'E-Mail' : 'Email'}: <a href={`mailto:${person.email}`}>{person.email}</a></p>
+    <p>{lang === 'de' ? 'E-Mail' : 'Email'}: <a href={`mailto:${person.email}`}>{person.email}</a><br />LinkedIn: <a href={person.linkedin} rel="noopener">Esbjörn Gerking</a></p>
     <h2>{lang === 'de' ? 'Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV' : 'Responsible for content pursuant to § 18 (2) MStV'}</h2>
     <p>{person.name}, {lang === 'de' ? 'Anschrift wie oben' : 'address as above'}</p>
     {lang === 'de' ? (
