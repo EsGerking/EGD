@@ -35,5 +35,5 @@ cd infra && tofu fmt -check -recursive && tofu init -backend=false && tofu valid
 - Keine neuen Abhängigkeiten ohne Prüfung (existiert, gepflegt, nicht brandneu, Lizenz erlaubt, notwendig, keine kritischen Schwachstellen); nenne Name, Version, Lizenz und Grund im PR.
 - Niemals Prüfungen überspringen oder abschwächen, um grün zu werden. Melde stattdessen das Problem.
 - Keine echten personenbezogenen Daten außer den bewusst veröffentlichten Impressumsangaben, keine Secrets. Lies keine `.env`- oder Schlüsseldateien.
-- Kein `tofu apply`, kein `firebase deploy` aus einer Agenten-Session. Infrastruktur und Live-Deploy laufen über Mensch bzw. Pipeline.
+- Kein `tofu apply`, kein `firebase deploy` aus einer Agenten-Session. Infrastruktur und Live-Deploy laufen nur über die Pipeline (`infra.yml`, `deploy.yml`) mit Klick-Freigabe des Inhabers (ADR 0003, Richtlinie §9.4). Dem Inhaber keine lokalen Terminal-Befehle als Weg vorschlagen.
 - Ergebnisse ehrlich berichten: Was fehlschlägt, steht im PR.

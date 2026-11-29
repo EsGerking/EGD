@@ -1,0 +1,93 @@
+name: Infrastructure (OpenTofu)
+
+# Guideline §9.4: infrastructure changes only through the pipeline.
+# - Pull requests: `tofu plan` with a read-only identity; the plan is shown in the job summary.
+# - Push to main: `tofu apply` with the infra identity, only after a human approves the
+#   "production" environment in GitHub (Review deployments -> production -> Approve).
+on:
+  pull_request:
+    paths: ['infra/**', '.github/workflows/infra.yml']
+  push:
+    branches: [main]
+    paths: ['infra/**', '.github/workflows/infra.yml']
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: infra-${{ github.event_name }}
+  cancel-in-progress: false
+
+env:
+  TF_IN_AUTOMATION: 'true'
+  TF_VAR_project_id: ${{ vars.GCP_PROJECT_ID }}
+  TF_VAR_billing_account: ${{ vars.GCP_BILLING_ACCOUNT }}
+
+jobs:
+  plan:
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && vars.GCP_WIF_PROVIDER != ''
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: infra
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Require settings
+        run: |
+          test -n "$TF_VAR_billing_account" || { echo "::error::Repository variable GCP_BILLING_ACCOUNT is missing; without it the plan would remove the cost budget."; exit 1; }
+      - uses: google-github-actions/auth@c200f3691d83b41bf9bbd8638997a462592937ed # v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}-plan
+          service_account: github-infra-plan@${{ vars.GCP_PROJECT_ID }}.iam.gserviceaccount.com
+      - uses: opentofu/setup-opentofu@9d84900f3238fab8cd84ce47d658d25dd008be2f # v1
+        with:
+          tofu_version: 1.8.8
+          tofu_wrapper: false
+      - run: tofu init -input=false -backend-config="bucket=${TF_VAR_project_id}-tofu-state"
+      - name: Plan (read-only, no state lock)
+        run: |
+          set -o pipefail
+          tofu plan -input=false -lock=false -no-color -out=tfplan | tee plan.txt
+          {
+            echo '## OpenTofu plan'
+            echo
+            grep -E '^(Plan:|No changes\.)' plan.txt || true
+            echo
+            echo '<details><summary>Full plan</summary>'
+            echo
+            echo '```'
+            tofu show -no-color tfplan
+            echo '```'
+            echo '</details>'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  apply:
+    if: github.event_name == 'push' && vars.GCP_WIF_PROVIDER != ''
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+    defaults:
+      run:
+        working-directory: infra
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Require settings
+        run: |
+          test -n "$TF_VAR_billing_account" || { echo "::error::Repository variable GCP_BILLING_ACCOUNT is missing; without it the apply would remove the cost budget."; exit 1; }
+      - uses: google-github-actions/auth@c200f3691d83b41bf9bbd8638997a462592937ed # v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: github-infra@${{ vars.GCP_PROJECT_ID }}.iam.gserviceaccount.com
+      - uses: opentofu/setup-opentofu@9d84900f3238fab8cd84ce47d658d25dd008be2f # v1
+        with:
+          tofu_version: 1.8.8
+          tofu_wrapper: false
+      - run: tofu init -input=false -backend-config="bucket=${TF_VAR_project_id}-tofu-state"
+      - name: Plan
+        run: |
+          set -o pipefail
+          tofu plan -input=false -no-color -out=tfplan | tee plan.txt
+          { echo '## OpenTofu apply'; echo; grep -E '^(Plan:|No changes\.)' plan.txt || true; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Apply
+        run: tofu apply -input=false -no-color tfplan
