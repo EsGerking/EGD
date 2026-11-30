@@ -4,6 +4,11 @@
 // via a clone of the first slide). The dots are radio buttons: choosing one
 // stops the autoplay and shows that slide; arrow keys move between them.
 // Keyboard focus stops the autoplay on the first slide; prefers-reduced-motion shows the first slide only.
+// Touch screens (pointer: coarse) get a native swipe carousel instead: the
+// track becomes a horizontal scroll-snap container, the dots are anchor links
+// to the slides, and the active dot follows the scroll position through a
+// scroll-driven animation where supported. Without JavaScript, autoplay and
+// swiping cannot be combined, so touch screens swipe and do not autoplay.
 import { images } from '../data/images';
 import { home, homeLook, pages, href, ui, type Lang } from '../data/site';
 import { areas, processPage } from '../data/areas';
@@ -41,9 +46,25 @@ ${slides.map((_, i) => `.hs-dot-${i}::before{animation-delay:${i * per}s}`).join
 .hs-radio:checked~.hs-dots .hs-dot::before{animation:none;background:transparent;transform:none}
 ${slides.map((_, i) => `#hs-${i}:checked~.hs-track{animation:none;transform:${pos(i)}}#hs-${i}:checked~.hs-dots .hs-dot-${i}::before{background:#fff;transform:scale(1.35)}#hs-${i}:focus-visible~.hs-dots .hs-dot-${i}{outline:2px solid #fff;outline-offset:3px}`).join('')}
 `;
+// Touch: dot i is active while the scroll position is within half a slide of i.
+const half = 50 / (n - 1);
+const touchCss = `
+@media (pointer: coarse){
+${slides.map((_, i) => {
+  const c = (i * 100) / (n - 1);
+  const a = Math.max(0, c - half).toFixed(3);
+  const b = Math.min(100, c + half).toFixed(3);
+  const on = 'background:#fff;transform:scale(1.35)';
+  const off = 'background:transparent;transform:none';
+  const kf = i === 0 ? `0%,${b}%{${on}}${(+b + 0.001).toFixed(3)}%,100%{${off}}`
+    : i === n - 1 ? `0%,${(+a - 0.001).toFixed(3)}%{${off}}${a}%,100%{${on}}`
+    : `0%,${(+a - 0.001).toFixed(3)}%{${off}}${a}%,${b}%{${on}}${(+b + 0.001).toFixed(3)}%,100%{${off}}`;
+  return `@keyframes hs-pg-${i}{${kf}}.hs-pg-${i}::before{animation:hs-pg-${i} linear both;animation-timeline:--hs}`;
+}).join('')}
+}`;
 const all = [...slides, { ...slides[0], clone: true }];
 ---
-<style is:inline set:html={css}></style>
+<style is:inline set:html={css + touchCss}></style>
 <section class="hs" aria-roledescription="carousel" aria-label={hl.carousel}>
   {slides.map((_, i) => <input class="hs-radio" type="radio" name="hs" id={`hs-${i}`} aria-label={`${hl.slide} ${i + 1} ${hl.of} ${n}: ${slides[i].label}`} />)}
   <div class="hs-track">
@@ -51,7 +72,7 @@ const all = [...slides, { ...slides[0], clone: true }];
       const img = images[s.image];
       const clone = 'clone' in s;
       return (
-        <div class="hs-slide" role="group" aria-roledescription="slide" aria-label={`${(i % n) + 1} ${hl.of} ${n}`} aria-hidden={clone ? 'true' : undefined}>
+        <div class="hs-slide" id={clone ? undefined : `hs-s${i}`} role="group" aria-roledescription="slide" aria-label={`${(i % n) + 1} ${hl.of} ${n}`} aria-hidden={clone ? 'true' : undefined}>
           <img
             class="hs-img"
             src={`/img/${img.file}-1600.webp`}
@@ -90,6 +111,9 @@ const all = [...slides, { ...slides[0], clone: true }];
   </div>
   <div class="hs-dots">
     {slides.map((s, i) => <label for={`hs-${i}`} class={`hs-dot hs-dot-${i}`} title={s.label}><span class="sr">{s.label}</span></label>)}
+  </div>
+  <div class="hs-pager">
+    {slides.map((s, i) => <a href={`#hs-s${i}`} class={`hs-dot hs-pg-${i}`} title={s.label}><span class="sr">{`${hl.slide} ${i + 1} ${hl.of} ${n}: ${s.label}`}</span></a>)}
   </div>
   <a class="hs-next" href="#start" aria-label={hl.next}><span aria-hidden="true">↓</span></a>
 </section>

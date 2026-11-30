@@ -372,6 +372,19 @@ a:hover { color: var(--accent); }
   .hs-track, .hs-dot::before { animation: none !important; }
   .hs:not(:has(.hs-radio:checked)) .hs-dot-0::before { background: #fff; }
 }
+/* Touch screens: native swipe (scroll snap) instead of the autoplay track.
+   The dot state and the scroll timeline are set in HeroCarousel.astro. */
+.hs-pager { display: none; }
+@media (pointer: coarse) {
+  .hs { timeline-scope: --hs; }
+  .hs-track { width: 100% !important; animation: none !important; transform: none !important; transition: none; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-behavior: smooth; overscroll-behavior-x: contain; scrollbar-width: none; -webkit-overflow-scrolling: touch; scroll-timeline: --hs x; }
+  .hs-track::-webkit-scrollbar { display: none; }
+  .hs-slide { flex: 0 0 100%; width: 100% !important; scroll-snap-align: start; scroll-snap-stop: always; }
+  .hs-slide[aria-hidden='true'] { display: none; }
+  .hs-dots { display: none; }
+  .hs-pager { position: absolute; z-index: 2; left: 0; right: 0; bottom: 26px; display: flex; justify-content: center; gap: 4px; }
+  .hs-pager .hs-dot { width: 40px; height: 40px; }
+}
 @media (max-width: 720px) {
   .hs { height: 88svh; min-height: 520px; }
   .hs-text { padding-top: 120px; padding-bottom: 80px; }
